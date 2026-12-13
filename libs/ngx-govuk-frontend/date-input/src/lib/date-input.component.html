@@ -1,59 +1,33 @@
-<div class="govuk-date-input" [id]="commonFormInput.inputId()">
-  <div class="govuk-date-input__item">
-    <div class="govuk-form-group">
-      <label
-        class="govuk-label govuk-date-input__label"
-        [attr.for]="getInputId('day')"
-      >
-        Day
-      </label>
-      <input
-        class="govuk-input govuk-date-input__input govuk-input--width-2"
-        [ngClass]="commonFormInput.extraClasses()"
-        [class.govuk-input--error]="hasFieldError('day')"
-        [attr.id]="getInputId('day')"
-        type="text"
-        inputmode="numeric"
-        [formControl]="dateForm.controls.day"
-      />
+<div
+  class="govuk-date-input"
+  [attr.id]="baseId()"
+  (focusout)="onFocusOut($event)"
+>
+  @for (field of fields; track field.part) {
+    <div class="govuk-date-input__item">
+      <div class="govuk-form-group">
+        <label
+          class="govuk-label govuk-date-input__label"
+          [for]="fieldId(field.part)"
+        >
+          {{ field.label }}
+        </label>
+        <input
+          #fieldInput
+          class="govuk-input govuk-date-input__input"
+          [class.govuk-input--width-2]="field.part !== 'year'"
+          [class.govuk-input--width-4]="field.part === 'year'"
+          [ngClass]="commonFormInput.extraClasses()"
+          [class.govuk-input--error]="erroredParts().has(field.part)"
+          [attr.aria-invalid]="erroredParts().has(field.part) ? 'true' : null"
+          [id]="fieldId(field.part)"
+          type="text"
+          inputmode="numeric"
+          [value]="parts()[field.part]"
+          [disabled]="disabled()"
+          (input)="onFieldInput(field.part, fieldInput.value)"
+        />
+      </div>
     </div>
-  </div>
-  <div class="govuk-date-input__item">
-    <div class="govuk-form-group">
-      <label
-        class="govuk-label govuk-date-input__label"
-        [attr.for]="getInputId('month')"
-      >
-        Month
-      </label>
-      <input
-        class="govuk-input govuk-date-input__input govuk-input--width-2"
-        [ngClass]="commonFormInput.extraClasses()"
-        [class.govuk-input--error]="hasFieldError('month')"
-        [attr.id]="getInputId('month')"
-        type="text"
-        inputmode="numeric"
-        [formControl]="dateForm.controls.month"
-      />
-    </div>
-  </div>
-  <div class="govuk-date-input__item">
-    <div class="govuk-form-group">
-      <label
-        class="govuk-label govuk-date-input__label"
-        [attr.for]="getInputId('year')"
-      >
-        Year
-      </label>
-      <input
-        class="govuk-input govuk-date-input__input govuk-input--width-4"
-        [ngClass]="commonFormInput.extraClasses()"
-        [class.govuk-input--error]="hasFieldError('year')"
-        [attr.id]="getInputId('year')"
-        type="text"
-        inputmode="numeric"
-        [formControl]="dateForm.controls.year"
-      />
-    </div>
-  </div>
+  }
 </div>
