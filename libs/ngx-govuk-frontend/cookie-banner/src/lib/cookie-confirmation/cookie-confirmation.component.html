@@ -10,7 +10,10 @@
         <div class="govuk-cookie-banner__content">
           <p class="govuk-body">
             You've accepted additional cookies. You can
-            <a class="govuk-link" (click)="changeSettings.emit()"
+            <a
+              class="govuk-link"
+              [href]="settingsHref()"
+              (click)="changeSettings.emit()"
               >change your cookie settings</a
             >
             at any time.

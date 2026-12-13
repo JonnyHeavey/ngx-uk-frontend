@@ -28,7 +28,9 @@
       <ngx-govuk-button (click)="reject.emit()"
         >Reject analytics cookies</ngx-govuk-button
       >
-      <a class="govuk-link" (click)="view.emit()">View cookies</a>
+      <a class="govuk-link" [href]="viewHref()" (click)="view.emit()"
+        >View cookies</a
+      >
     </ngx-govuk-button-group>
   </div>
 </div>

@@ -57,6 +57,7 @@ import { GovUKNotificationBannerComponent } from 'ngx-govuk-frontend/notificatio
 
 ### Inputs
 
-| Name    | Type     | Description                                     |
-| ------- | -------- | ----------------------------------------------- |
-| `title` | `string` | Required. The title of the notification banner. |
+| Name      | Type     | Description                                                                                                                                                   |
+| --------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`   | `string` | Required. The title of the notification banner.                                                                                                               |
+| `titleId` | `string` | The id of the title element, which `aria-labelledby` names. When you set none, the banner generates a unique one, so two banners on a page never share an id. |

@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  output,
+} from '@angular/core';
 import {
   GovUKButtonComponent,
   GovUKButtonGroupComponent,
@@ -17,7 +22,10 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GovUKCookieConfirmationComponent {
-  /** Event emitted when the user wants to change their cookie settings. */
+  /** The address of the page where users change their cookie settings. Defaults to `/cookies`. */
+  readonly settingsHref = input('/cookies');
+
+  /** Event emitted when the user follows the link to change their cookie settings. */
   readonly changeSettings = output<void>();
 
   /** Event emitted when the user wants to hide the confirmation banner. */

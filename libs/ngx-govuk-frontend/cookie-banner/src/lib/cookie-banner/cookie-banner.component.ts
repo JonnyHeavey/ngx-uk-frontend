@@ -25,12 +25,15 @@ export class GovUKCookieBannerComponent {
   /** The name of the application or service using the cookie banner. This input is required. */
   readonly appName = input.required<string>();
 
+  /** The address of the page that explains the cookies and lets users choose. Defaults to `/cookies`. */
+  readonly viewHref = input('/cookies');
+
   /** Event emitted when the user accepts cookies. */
   readonly accept = output<void>();
 
   /** Event emitted when the user rejects cookies. */
   readonly reject = output<void>();
 
-  /** Event emitted when the user chooses to view cookie settings. */
+  /** Event emitted when the user follows the link to view cookies. The browser then goes to `viewHref`. */
   readonly view = output<void>();
 }

@@ -29,13 +29,17 @@ import {
 ### Basic cookie banner example
 
 ```html
-<ngx-govuk-cookie-banner *ngIf="showCookieBanner" heading="Cookies on this service" text="We use cookies to make this service work and collect analytics information. To accept or reject cookies, turn on JavaScript in your browser settings or reload this page." (accept)="onAcceptCookies()" (reject)="onRejectCookies()"> </ngx-govuk-cookie-banner>
+@if (showCookieBanner) {
+<ngx-govuk-cookie-banner appName="this service" viewHref="/cookies" (accept)="onAcceptCookies()" (reject)="onRejectCookies()" />
+}
 ```
 
 ### Confirmation message example
 
 ```html
-<ngx-govuk-cookie-confirmation *ngIf="showConfirmation" [confirmationType]="cookieConfirmationType" (hide)="hideConfirmation()"> </ngx-govuk-cookie-confirmation>
+@if (showConfirmation) {
+<ngx-govuk-cookie-confirmation settingsHref="/cookies" (hide)="hideConfirmation()" />
+}
 ```
 
 ```typescript
@@ -47,18 +51,15 @@ import { Component } from '@angular/core';
 export class MyComponent {
   showCookieBanner = true;
   showConfirmation = false;
-  cookieConfirmationType: 'accepted' | 'rejected' = 'accepted';
 
   onAcceptCookies() {
     this.showCookieBanner = false;
-    this.cookieConfirmationType = 'accepted';
     this.showConfirmation = true;
     // Add logic to set cookies
   }
 
   onRejectCookies() {
     this.showCookieBanner = false;
-    this.cookieConfirmationType = 'rejected';
     this.showConfirmation = true;
     // Add logic to reject cookies
   }
@@ -68,3 +69,27 @@ export class MyComponent {
   }
 }
 ```
+
+## Keyboard and links
+
+"Accept analytics cookies", "Reject analytics cookies" and "Hide cookie message" are buttons. "View cookies" and "change your cookie settings" are links with an address, so they sit in the tab order and Enter follows them. The browser goes to the address after the output emits; set the address with `viewHref` or `settingsHref`, as in the GOV.UK Design System.
+
+## API Reference
+
+### `GovUKCookieBannerComponent`
+
+| Name       | Type     | Description                                                                  |
+| ---------- | -------- | ---------------------------------------------------------------------------- |
+| `appName`  | `string` | Required. The name of the service, used in the heading and the region label. |
+| `viewHref` | `string` | The address of the "View cookies" link. Defaults to `/cookies`.              |
+| `accept`   | output   | Emits when the user accepts analytics cookies.                               |
+| `reject`   | output   | Emits when the user rejects analytics cookies.                               |
+| `view`     | output   | Emits when the user follows "View cookies".                                  |
+
+### `GovUKCookieConfirmationComponent`
+
+| Name             | Type     | Description                                                                    |
+| ---------------- | -------- | ------------------------------------------------------------------------------ |
+| `settingsHref`   | `string` | The address of the "change your cookie settings" link. Defaults to `/cookies`. |
+| `changeSettings` | output   | Emits when the user follows "change your cookie settings".                     |
+| `hide`           | output   | Emits when the user presses "Hide cookie message".                             |
