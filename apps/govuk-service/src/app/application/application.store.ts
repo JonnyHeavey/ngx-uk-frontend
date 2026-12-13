@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { GovUKCookieChoice } from 'ngx-govuk-frontend/cookie-banner';
 import { APPLICATION_REFERENCE } from './application-reference';
-import { ApplicationStatus } from './application-statuses';
+import { ApplicationStatus, canWithdraw } from './application-statuses';
 import {
   APPLICATION_TASKS,
   TaskAnswers,
@@ -186,6 +186,25 @@ export class ApplicationStore {
       lastSubmittedReference: application.reference,
     });
     return application;
+  }
+
+  /**
+   * Withdraws the sent application with the reference number while it is not
+   * decided, which changes its status to withdrawn. Returns whether it did;
+   * for an application already decided or withdrawn, or a reference the user
+   * has no application with, it changes nothing and returns `false`.
+   */
+  withdrawApplication(reference: string): boolean {
+    const application = this.findApplication(reference);
+    if (application === null || !canWithdraw(application.status)) {
+      return false;
+    }
+    this.update({
+      submittedApplications: this.submittedApplications().map((sent) =>
+        sent === application ? { ...sent, status: 'withdrawn' } : sent,
+      ),
+    });
+    return true;
   }
 
   /** The status the task list shows for a task. */

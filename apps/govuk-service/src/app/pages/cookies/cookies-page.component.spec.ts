@@ -115,5 +115,33 @@ describe('CookiesPageComponent', () => {
         "You've set your cookie preferences.",
       );
     });
+
+    it('shows it as a success banner, announced and focused', async () => {
+      const harness = await open();
+      harness.click(id);
+
+      await harness.submit();
+
+      const banner = successBanner(harness);
+      expect(banner?.classList).toContain('govuk-notification-banner--success');
+      expect(banner?.getAttribute('role')).toBe('alert');
+      expect(document.activeElement).toBe(banner);
+    });
+  });
+
+  it('shows a new success banner, focused again, each time the user saves', async () => {
+    const harness = await open();
+    await harness.submit();
+    const first = successBanner(harness);
+    harness.click(YES);
+
+    await harness.submit();
+
+    const second = successBanner(harness);
+    expect(
+      harness.page.querySelectorAll('.govuk-notification-banner'),
+    ).toHaveLength(1);
+    expect(second).not.toBe(first);
+    expect(document.activeElement).toBe(second);
   });
 });

@@ -12,6 +12,8 @@ import {
 } from 'ngx-govuk-frontend/breadcrumbs';
 import { GovUKInsetTextComponent } from 'ngx-govuk-frontend/inset-text';
 import {
+  GovUKSummaryListActionComponent,
+  GovUKSummaryListCardActionsComponent,
   GovUKSummaryListCardComponent,
   GovUKSummaryListComponent,
   GovUKSummaryListItemComponent,
@@ -20,21 +22,30 @@ import {
 import { GovUKTagComponent } from 'ngx-govuk-frontend/tag';
 import { map } from 'rxjs';
 import { summariseAnswers } from '../../application/answer-summary';
-import { APPLICATION_STATUSES } from '../../application/application-statuses';
+import {
+  APPLICATION_STATUSES,
+  canWithdraw,
+} from '../../application/application-statuses';
 import {
   APPLICATIONS_PATH,
   START_PATH,
+  withdrawApplicationPath,
 } from '../../application/application-tasks';
 import { ApplicationStore } from '../../application/application.store';
 import { submittedDate } from '../../application/submitted-date';
 
-/** One sent application: its status, what that means, and every answer it was sent with. */
+/**
+ * One sent application: its status, what that means, and every answer it was
+ * sent with. While it is not decided, its status card offers to withdraw it.
+ */
 @Component({
   imports: [
     RouterLink,
     GovUKBreadcrumbDirective,
     GovUKBreadcrumbsComponent,
     GovUKInsetTextComponent,
+    GovUKSummaryListActionComponent,
+    GovUKSummaryListCardActionsComponent,
     GovUKSummaryListCardComponent,
     GovUKSummaryListComponent,
     GovUKSummaryListItemComponent,
@@ -69,6 +80,9 @@ export class ApplicationDetailPageComponent {
     return {
       reference: application.reference,
       status: APPLICATION_STATUSES[application.status],
+      withdrawPath: canWithdraw(application.status)
+        ? withdrawApplicationPath(application.reference)
+        : null,
       sentOn: submittedDate(application.submittedAt),
       sections: summariseAnswers(application.answers),
     };

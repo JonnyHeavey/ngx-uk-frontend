@@ -7,6 +7,7 @@ import {
   applicationSubmittedGuard,
   everyTaskCompletedGuard,
   signedInGuard,
+  withdrawableGuard,
 } from './application/journey.guards';
 import { returnTo } from './question-page/return-path';
 import { pageTitle, SERVICE_NAME } from './service-name';
@@ -94,6 +95,15 @@ export const appRoutes: Route[] = [
       ),
   },
   {
+    path: 'applications/:reference/withdraw',
+    title: withdrawApplicationTitle,
+    canActivate: [signedInGuard, withdrawableGuard],
+    loadComponent: () =>
+      import('./pages/withdraw-application/withdraw-application-page.component').then(
+        (m) => m.WithdrawApplicationPageComponent,
+      ),
+  },
+  {
     path: 'guidance',
     title: pageTitle('Keeping bees: guidance'),
     loadComponent: () =>
@@ -125,6 +135,15 @@ function applicationTitle(...[route]: Parameters<ResolveFn<string>>): string {
   return inject(ApplicationStore).findApplication(reference) === null
     ? pageTitle('Page not found')
     : pageTitle(`Application ${reference}`);
+}
+
+/** The title of the page that withdraws an application, which its guard opens only for one the user has. */
+function withdrawApplicationTitle(
+  ...[route]: Parameters<ResolveFn<string>>
+): string {
+  return pageTitle(
+    `Withdraw application ${route.paramMap.get('reference') ?? ''}`,
+  );
 }
 
 /**

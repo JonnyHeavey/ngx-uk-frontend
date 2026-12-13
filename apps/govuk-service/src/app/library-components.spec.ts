@@ -21,20 +21,6 @@ const WORKSPACE_ROOT = resolve(__dirname, '../../../..');
 const LIBRARY_ROOT = join(WORKSPACE_ROOT, 'libs/ngx-govuk-frontend');
 const APP_ROOT = __dirname;
 
-/**
- * Library selectors with no place in this service where a real service would
- * use them. Each is reported to the engineer; using it on a page fails the
- * spec until it is taken off this list.
- */
-const WITHOUT_A_HOME: ReadonlyMap<string, string> = new Map([
-  [
-    'ngx-govuk-summary-list-card-actions',
-    'Card actions act on a whole card, such as removing one of several ' +
-      'repeated items. The service has no repeated items, and each answer ' +
-      'row already has its own "Change" link.',
-  ],
-]);
-
 function filesUnder(
   directory: string,
   keep: (path: string) => boolean,
@@ -136,19 +122,9 @@ describe('ngx-govuk-frontend components in the service', () => {
   });
 
   it('uses every library selector in a template of the service', () => {
-    const missing = selectors.filter(
-      (selector) => !used.has(selector) && !WITHOUT_A_HOME.has(selector),
-    );
+    const missing = selectors.filter((selector) => !used.has(selector));
 
     expect(missing).toEqual([]);
-  });
-
-  it('lists as without a home only library selectors the service does not use', () => {
-    const stale = [...WITHOUT_A_HOME.keys()].filter(
-      (selector) => !selectors.includes(selector) || used.has(selector),
-    );
-
-    expect(stale).toEqual([]);
   });
 });
 

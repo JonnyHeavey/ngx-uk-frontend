@@ -104,3 +104,8 @@ export const APPLICATIONS_PATH = '/applications';
 export function applicationPath(reference: string): string {
   return `${APPLICATIONS_PATH}/${encodeURIComponent(reference)}`;
 }
+
+/** The address of the page where the user confirms they want to withdraw a sent application. */
+export function withdrawApplicationPath(reference: string): string {
+  return `${applicationPath(reference)}/withdraw`;
+}

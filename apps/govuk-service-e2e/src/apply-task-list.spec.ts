@@ -65,7 +65,7 @@ test.describe('A question page opened in a new session', () => {
           name: 'Your beekeeping licence application',
         }),
       ).toBeVisible();
-      expect(new URL(page.url()).pathname).toBe('/apply');
+      await expect(page).toHaveURL((url) => url.pathname === '/apply');
     });
   }
 });

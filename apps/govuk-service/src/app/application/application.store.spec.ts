@@ -264,6 +264,84 @@ describe('ApplicationStore', () => {
     });
   });
 
+  describe('withdrawApplication', () => {
+    const statusOf = (store: ApplicationStore, reference: string) =>
+      store.findApplication(reference)?.status;
+
+    it.each([
+      ['submitted', 'BKL-DEMO-8923'],
+      ['in review', 'BKL-DEMO-6789'],
+    ])(
+      'withdraws an application that is %s and returns true',
+      (_status, reference) => {
+        const store = loadStore();
+
+        expect(store.withdrawApplication(reference)).toBe(true);
+
+        expect(statusOf(store, reference)).toBe('withdrawn');
+      },
+    );
+
+    it('leaves the other applications as they were', () => {
+      const store = loadStore();
+
+      store.withdrawApplication('BKL-DEMO-6789');
+
+      expect(
+        store
+          .submittedApplications()
+          .filter(({ reference }) => reference !== 'BKL-DEMO-6789'),
+      ).toEqual(
+        SAMPLE_APPLICATIONS.filter(
+          ({ reference }) => reference !== 'BKL-DEMO-6789',
+        ),
+      );
+    });
+
+    it.each([
+      ['approved', 'BKL-DEMO-2345'],
+      ['refused', 'BKL-DEMO-3456'],
+    ])(
+      'changes nothing and returns false for an application that is %s',
+      (status, reference) => {
+        const store = loadStore();
+
+        expect(store.withdrawApplication(reference)).toBe(false);
+
+        expect(statusOf(store, reference)).toBe(status);
+      },
+    );
+
+    it('changes nothing and returns false for an application already withdrawn', () => {
+      const store = loadStore();
+      store.withdrawApplication('BKL-DEMO-6789');
+      const before = store.submittedApplications();
+
+      expect(store.withdrawApplication('BKL-DEMO-6789')).toBe(false);
+
+      expect(store.submittedApplications()).toBe(before);
+    });
+
+    it('changes nothing and returns false for a reference the user has no application with', () => {
+      const store = loadStore();
+
+      expect(store.withdrawApplication('BKL-NONE-NONE')).toBe(false);
+
+      expect(store.submittedApplications()).toEqual(SAMPLE_APPLICATIONS);
+    });
+
+    it('withdraws an application the user sent this session', () => {
+      const store = loadStoreWithReferences('BKL-AAAA-AAAA');
+      complete(store, ...EVERY_TASK);
+      store.submitApplication();
+
+      expect(store.withdrawApplication('BKL-AAAA-AAAA')).toBe(true);
+
+      expect(statusOf(store, 'BKL-AAAA-AAAA')).toBe('withdrawn');
+      expect(store.lastSubmittedApplication()?.status).toBe('withdrawn');
+    });
+  });
+
   describe('after a reload', () => {
     it('keeps the application and its answers', () => {
       const before = loadStore();
@@ -289,6 +367,14 @@ describe('ApplicationStore', () => {
       ]);
       expect(after.lastSubmittedApplication()).toEqual(application);
       expect(after.isApplicationStarted()).toBe(false);
+    });
+
+    it('keeps an application withdrawn', () => {
+      loadStore().withdrawApplication('BKL-DEMO-6789');
+
+      expect(loadStore().findApplication('BKL-DEMO-6789')?.status).toBe(
+        'withdrawn',
+      );
     });
 
     it('keeps the user signed in', () => {

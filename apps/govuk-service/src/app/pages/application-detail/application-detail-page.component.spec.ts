@@ -55,10 +55,16 @@ describe('ApplicationDetailPageComponent', () => {
 
       expect(
         [...page.querySelectorAll('.govuk-summary-card__title')].map(text),
-      ).toEqual(['About you', 'Your apiary', 'Your bees', 'Site plan']);
-      expect(text(page.querySelector('.govuk-summary-card'))).toContain(
-        'Full name Sam Sample',
-      );
+      ).toEqual([
+        'Application status',
+        'About you',
+        'Your apiary',
+        'Your bees',
+        'Site plan',
+      ]);
+      expect(
+        text(page.querySelectorAll('.govuk-summary-card').item(1)),
+      ).toContain('Full name Sam Sample');
     });
 
     it('leads back to the list from its breadcrumbs', async () => {
@@ -73,6 +79,60 @@ describe('ApplicationDetailPageComponent', () => {
         ['Home', '/'],
         ['Your applications', '/applications'],
       ]);
+    });
+  });
+
+  describe('withdrawing', () => {
+    function withdrawAction(page: HTMLElement): HTMLAnchorElement | null {
+      return page.querySelector('.govuk-summary-card__actions a');
+    }
+
+    it.each([
+      ['submitted', 'BKL-DEMO-8923'],
+      ['in review', 'BKL-DEMO-6789'],
+    ])(
+      'offers to withdraw an application that is %s from its status card',
+      async (_status, reference) => {
+        const page = await open(reference);
+
+        const action = withdrawAction(page);
+        expect(text(action)).toBe(`Withdraw application ${reference}`);
+        expect(text(action?.querySelector('.govuk-visually-hidden'))).toBe(
+          `application ${reference}`,
+        );
+        expect(action?.getAttribute('href')).toBe(
+          `/applications/${reference}/withdraw`,
+        );
+        expect(
+          text(action?.closest('.govuk-summary-card')?.querySelector('h2')),
+        ).toBe('Application status');
+      },
+    );
+
+    it.each([
+      ['approved', 'BKL-DEMO-2345'],
+      ['refused', 'BKL-DEMO-3456'],
+    ])(
+      'offers no withdrawal for an application that is %s',
+      async (_status, reference) => {
+        const page = await open(reference);
+
+        expect(page.querySelector('.govuk-summary-card__actions')).toBeNull();
+      },
+    );
+
+    it('shows a withdrawn application as withdrawn, with no withdrawal', async () => {
+      TestBed.inject(ApplicationStore).withdrawApplication('BKL-DEMO-6789');
+
+      const page = await open('BKL-DEMO-6789');
+
+      const tag = page.querySelector('.govuk-tag');
+      expect(text(tag)).toBe('Withdrawn');
+      expect(tag?.classList).toContain('govuk-tag--grey');
+      expect(text(page.querySelector('.govuk-inset-text'))).toBe(
+        'You withdrew this application. To keep bees at this apiary, send a new application.',
+      );
+      expect(page.querySelector('.govuk-summary-card__actions')).toBeNull();
     });
   });
 

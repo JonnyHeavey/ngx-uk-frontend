@@ -80,7 +80,7 @@ test.describe('Your bees', () => {
     await expectNoAxeViolations();
     await saveAndContinue(page);
 
-    expect(new URL(page.url()).pathname).toBe('/apply');
+    await expect(page).toHaveURL((url) => url.pathname === '/apply');
     await expect(taskRow(page, 'Your bees')).toContainText('Completed');
   });
 });

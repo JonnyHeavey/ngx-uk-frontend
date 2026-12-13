@@ -19,7 +19,7 @@ async function expectCookiesPage(page: Page): Promise<void> {
   await expect(
     page.getByRole('heading', { level: 1, name: 'Cookies' }),
   ).toBeVisible();
-  expect(new URL(page.url()).pathname).toBe('/cookies');
+  await expect(page).toHaveURL((url) => url.pathname === '/cookies');
   await expect(page).toHaveTitle(`Cookies – ${SERVICE_NAME}`);
 }
 
@@ -130,10 +130,19 @@ test.describe('Cookies page', () => {
       page,
       expectNoAxeViolations,
     }) => {
-      const banner = page.getByRole('region', { name: 'Success' });
+      const banner = page.getByRole('alert', { name: 'Success' });
       await expect(banner).toContainText("You've set your cookie preferences.");
+      await expect(banner).toHaveClass(
+        /\bgovuk-notification-banner--success\b/,
+      );
       await expect(cookieMessage(page)).toHaveCount(0);
       await expectNoAxeViolations();
+    });
+
+    test('moves focus to the success banner, so it is read out', async ({
+      page,
+    }) => {
+      await expect(page.getByRole('alert', { name: 'Success' })).toBeFocused();
     });
 
     test('keeps the choice after a reload, without the cookie banner', async ({
@@ -144,9 +153,7 @@ test.describe('Cookies page', () => {
       await expectCookiesPage(page);
       await expect(page.getByRole('radio', { name: 'Yes' })).toBeChecked();
       await expect(cookieMessage(page)).toHaveCount(0);
-      await expect(page.getByRole('region', { name: 'Success' })).toHaveCount(
-        0,
-      );
+      await expect(page.getByRole('alert', { name: 'Success' })).toHaveCount(0);
     });
   });
 });

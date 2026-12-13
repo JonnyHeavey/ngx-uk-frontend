@@ -90,7 +90,7 @@ export const SAMPLE_APPLICATIONS: readonly SubmittedApplication[] = (
     {
       reference: 'BKL-DEMO-5678',
       submittedAt: '2026-07-07T12:00:00.000Z',
-      status: 'approved',
+      status: 'withdrawn',
       street: '4 Drone Hill',
       town: 'Swarmsby',
       postcode: 'ZZ4 4DD',

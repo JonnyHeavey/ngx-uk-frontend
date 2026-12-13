@@ -1,12 +1,15 @@
 <div
+  #banner
   class="govuk-notification-banner"
-  role="region"
+  [class.govuk-notification-banner--success]="isSuccess()"
+  [attr.role]="role()"
   [attr.aria-labelledby]="resolvedTitleId()"
   data-module="govuk-notification-banner"
+  [attr.data-disable-auto-focus]="disableAutoFocus() ? 'true' : null"
 >
   <div class="govuk-notification-banner__header">
     <h2 class="govuk-notification-banner__title" [id]="resolvedTitleId()">
-      {{ title() }}
+      {{ resolvedTitle() }}
     </h2>
   </div>
   <div class="govuk-notification-banner__content">

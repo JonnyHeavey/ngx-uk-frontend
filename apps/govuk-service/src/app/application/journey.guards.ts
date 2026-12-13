@@ -1,6 +1,12 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { SIGN_IN_PATH, START_PATH, TASK_LIST_PATH } from './application-tasks';
+import { canWithdraw } from './application-statuses';
+import {
+  applicationPath,
+  SIGN_IN_PATH,
+  START_PATH,
+  TASK_LIST_PATH,
+} from './application-tasks';
 import { ApplicationStore } from './application.store';
 
 /**
@@ -50,3 +56,18 @@ export const signedInGuard = redirectUnless(
   (store) => store.isSignedIn(),
   SIGN_IN_PATH,
 );
+
+/**
+ * Guards the page that withdraws an application: opened for an application
+ * that is decided or already withdrawn, or for a reference the user has no
+ * application with, it sends the user to that application's page, which shows
+ * its status or that it is not found.
+ */
+export const withdrawableGuard: CanActivateFn = (route) => {
+  const reference = route.paramMap.get('reference') ?? '';
+  const application = inject(ApplicationStore).findApplication(reference);
+  return (
+    (application !== null && canWithdraw(application.status)) ||
+    inject(Router).parseUrl(applicationPath(reference))
+  );
+};

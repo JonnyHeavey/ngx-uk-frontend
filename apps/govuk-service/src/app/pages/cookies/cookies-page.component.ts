@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   effect,
   inject,
   signal,
@@ -70,8 +71,18 @@ export class CookiesPageComponent {
     }),
   });
 
-  /** Whether the user has saved their settings on this visit to the page. */
-  protected readonly saved = signal(false);
+  /** How many times the user has saved their settings on this visit to the page. */
+  private readonly saveCount = signal(0);
+
+  /**
+   * The success banner to show: none before the user saves, then one per
+   * save. The template tracks it by the count, so each save renders a new
+   * banner, which is announced and takes focus as the first one did.
+   */
+  protected readonly successBanner = computed(() => {
+    const count = this.saveCount();
+    return count === 0 ? [] : [count];
+  });
 
   constructor() {
     // The cookie banner can answer while this page is open, so the radios follow the saved answer.
@@ -85,6 +96,6 @@ export class CookiesPageComponent {
 
   protected onSubmit(): void {
     this.store.setCookieChoice(this.form.controls.analytics.value);
-    this.saved.set(true);
+    this.saveCount.update((count) => count + 1);
   }
 }

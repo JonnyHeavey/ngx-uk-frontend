@@ -31,7 +31,7 @@ test.describe('Sign in', () => {
         name: 'Sign in to see your applications',
       }),
     ).toBeVisible();
-    expect(new URL(page.url()).pathname).toBe('/sign-in');
+    await expect(page).toHaveURL((url) => url.pathname === '/sign-in');
     await expect(page).toHaveTitle('Sign in – Apply for a beekeeping licence');
     await expectNoAxeViolations();
   });
@@ -72,7 +72,7 @@ test.describe('Sign in', () => {
     test('then opens the list once both are given', async ({ page }) => {
       await signIn(page);
 
-      expect(new URL(page.url()).pathname).toBe('/applications');
+      await expect(page).toHaveURL((url) => url.pathname === '/applications');
     });
   });
 });
@@ -133,7 +133,7 @@ test.describe('Your applications', () => {
     await pagination.getByRole('link', { name: 'Next' }).click();
 
     await expect(references(page)).toHaveText(SECOND_PAGE);
-    expect(new URL(page.url()).searchParams.get('page')).toBe('2');
+    await expect(page).toHaveURL((url) => url.searchParams.get('page') === '2');
     await expect(
       pagination.getByRole('link', { name: 'Page 2' }),
     ).toHaveAttribute('aria-current', 'page');
@@ -142,7 +142,7 @@ test.describe('Your applications', () => {
     await pagination.getByRole('link', { name: 'Page 1' }).click();
 
     await expect(references(page)).toHaveText(FIRST_PAGE);
-    expect(new URL(page.url()).searchParams.get('page')).toBe('1');
+    await expect(page).toHaveURL((url) => url.searchParams.get('page') === '1');
   });
 
   test('a row opens the application, and its breadcrumb leads back', async ({
@@ -154,11 +154,14 @@ test.describe('Your applications', () => {
     await expect(
       page.getByRole('heading', { level: 1, name: 'BKL-DEMO-6789' }),
     ).toBeVisible();
-    expect(new URL(page.url()).pathname).toBe('/applications/BKL-DEMO-6789');
+    await expect(page).toHaveURL(
+      (url) => url.pathname === '/applications/BKL-DEMO-6789',
+    );
     await expect(page.locator('main .govuk-tag').first()).toHaveText(
       'In review',
     );
     await expect(page.locator('.govuk-summary-card__title')).toHaveText([
+      'Application status',
       'About you',
       'Your apiary',
       'Your bees',
@@ -177,7 +180,83 @@ test.describe('Your applications', () => {
     await expect(
       page.getByRole('heading', { level: 1, name: 'Your applications' }),
     ).toBeVisible();
-    expect(new URL(page.url()).pathname).toBe('/applications');
+    await expect(page).toHaveURL((url) => url.pathname === '/applications');
+  });
+
+  test.describe('withdrawing an application not decided yet', () => {
+    test.beforeEach(async ({ page }) => {
+      await page.getByRole('link', { name: 'BKL-DEMO-6789' }).click();
+      await page
+        .getByRole('link', { name: 'Withdraw application BKL-DEMO-6789' })
+        .click();
+    });
+
+    test('asks the user to confirm', async ({
+      page,
+      expectNoAxeViolations,
+    }) => {
+      await expect(
+        page.getByRole('heading', {
+          level: 1,
+          name: 'Are you sure you want to withdraw application BKL-DEMO-6789?',
+        }),
+      ).toBeVisible();
+      await expect(page).toHaveURL(
+        (url) => url.pathname === '/applications/BKL-DEMO-6789/withdraw',
+      );
+      await expect(page).toHaveTitle(
+        'Withdraw application BKL-DEMO-6789 – Apply for a beekeeping licence',
+      );
+      await expectNoAxeViolations();
+    });
+
+    test('shows it as withdrawn on its page and in the list once confirmed', async ({
+      page,
+      expectNoAxeViolations,
+    }) => {
+      await page.getByRole('button', { name: 'Withdraw application' }).click();
+
+      await expect(
+        page.getByRole('heading', { level: 1, name: 'BKL-DEMO-6789' }),
+      ).toBeVisible();
+      await expect(page.locator('main .govuk-tag').first()).toHaveText(
+        'Withdrawn',
+      );
+      await expect(page.locator('.govuk-summary-card__actions')).toHaveCount(0);
+      await expectNoAxeViolations();
+
+      await page
+        .getByRole('navigation', { name: 'Breadcrumb' })
+        .getByRole('link', { name: 'Your applications' })
+        .click();
+
+      await expect(
+        page
+          .getByRole('row')
+          .filter({ hasText: 'BKL-DEMO-6789' })
+          .locator('.govuk-tag'),
+      ).toHaveText('Withdrawn');
+    });
+
+    test('leaves it as it was after "Cancel"', async ({ page }) => {
+      await page.getByRole('link', { name: 'Cancel' }).click();
+
+      await expect(page).toHaveURL(
+        (url) => url.pathname === '/applications/BKL-DEMO-6789',
+      );
+      await expect(page.locator('main .govuk-tag').first()).toHaveText(
+        'In review',
+      );
+    });
+  });
+
+  test('offers no withdrawal for a decided application', async ({ page }) => {
+    await page.getByRole('link', { name: 'BKL-DEMO-4567' }).click();
+
+    await expect(page.locator('main .govuk-tag').first()).toHaveText(
+      'Approved',
+    );
+    await expect(page.getByRole('link', { name: /^Withdraw/ })).toHaveCount(0);
   });
 
   test('keeps the user signed in after a reload', async ({ page }) => {

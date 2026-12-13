@@ -25,16 +25,27 @@
       <span class="govuk-caption-l">Your application</span>
       <h1 class="govuk-heading-l">{{ shown.reference }}</h1>
 
-      <ngx-govuk-summary-list>
-        <ngx-govuk-summary-list-item key="Status">
-          <ng-template ngxGovUkSummaryListValue>
-            <ngx-govuk-tag [color]="shown.status.tagColor">{{
-              shown.status.label
-            }}</ngx-govuk-tag>
-          </ng-template>
-        </ngx-govuk-summary-list-item>
-        <ngx-govuk-summary-list-item key="Sent" [value]="shown.sentOn" />
-      </ngx-govuk-summary-list>
+      <ngx-govuk-summary-list-card title="Application status">
+        @if (shown.withdrawPath; as withdrawPath) {
+          <ngx-govuk-summary-list-card-actions>
+            <ngx-govuk-summary-list-action
+              [routerLink]="withdrawPath"
+              [visuallyHiddenText]="'application ' + shown.reference"
+              >Withdraw</ngx-govuk-summary-list-action
+            >
+          </ngx-govuk-summary-list-card-actions>
+        }
+        <ngx-govuk-summary-list>
+          <ngx-govuk-summary-list-item key="Status">
+            <ng-template ngxGovUkSummaryListValue>
+              <ngx-govuk-tag [color]="shown.status.tagColor">{{
+                shown.status.label
+              }}</ngx-govuk-tag>
+            </ng-template>
+          </ngx-govuk-summary-list-item>
+          <ngx-govuk-summary-list-item key="Sent" [value]="shown.sentOn" />
+        </ngx-govuk-summary-list>
+      </ngx-govuk-summary-list-card>
 
       <ngx-govuk-inset-text>{{
         shown.status.description

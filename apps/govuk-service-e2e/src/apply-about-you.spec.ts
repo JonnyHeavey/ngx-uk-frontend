@@ -52,7 +52,7 @@ test.describe('Task list', () => {
         name: 'Your beekeeping licence application',
       }),
     ).toBeVisible();
-    expect(new URL(page.url()).pathname).toBe('/apply');
+    await expect(page).toHaveURL((url) => url.pathname === '/apply');
   });
 
   test('opens from the start button', async ({ page }) => {
@@ -156,7 +156,7 @@ test.describe('About you', () => {
       page,
       expectNoAxeViolations,
     }) => {
-      expect(new URL(page.url()).pathname).toBe('/apply');
+      await expect(page).toHaveURL((url) => url.pathname === '/apply');
       await expect(taskRow(page, 'About you')).toContainText('Completed');
       await expect(
         page.getByText('You have completed 1 of 4 sections.'),

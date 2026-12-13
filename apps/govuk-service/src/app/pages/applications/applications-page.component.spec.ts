@@ -136,7 +136,17 @@ describe('ApplicationsPageComponent', () => {
         [...page.querySelectorAll('#statuses .govuk-summary-list__key')].map(
           (key) => key.textContent?.trim(),
         ),
-      ).toEqual(['Submitted', 'In review', 'Approved', 'Refused']);
+      ).toEqual(['Submitted', 'In review', 'Approved', 'Refused', 'Withdrawn']);
+    });
+
+    it('shows an application the user withdrew as withdrawn', async () => {
+      TestBed.inject(ApplicationStore).withdrawApplication('BKL-DEMO-8923');
+
+      const page = await open();
+
+      const firstRowTag = page.querySelector('tbody .govuk-tag');
+      expect(firstRowTag?.textContent?.trim()).toBe('Withdrawn');
+      expect(firstRowTag?.classList).toContain('govuk-tag--grey');
     });
   });
 

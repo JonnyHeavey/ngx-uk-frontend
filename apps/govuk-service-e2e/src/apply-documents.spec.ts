@@ -41,7 +41,7 @@ test.describe('Upload a site plan', () => {
     });
 
     test('completes the task', async ({ page }) => {
-      expect(new URL(page.url()).pathname).toBe('/apply');
+      await expect(page).toHaveURL((url) => url.pathname === '/apply');
       await expect(taskRow(page, 'Site plan')).toContainText('Completed');
     });
 

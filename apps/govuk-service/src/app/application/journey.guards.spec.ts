@@ -94,27 +94,69 @@ describe('journey guards', () => {
     });
   });
 
-  describe.each(['/applications', '/applications/BKL-DEMO-2345'])(
-    'the page %s',
-    (url) => {
-      it('sends the user to the sign-in page before they have signed in', async () => {
+  describe.each([
+    '/applications',
+    '/applications/BKL-DEMO-2345',
+    '/applications/BKL-DEMO-8923/withdraw',
+  ])('the page %s', (url) => {
+    it('sends the user to the sign-in page before they have signed in', async () => {
+      const harness = await RouterTestingHarness.create();
+
+      await harness.navigateByUrl(url);
+
+      expect(TestBed.inject(Router).url).toBe('/sign-in');
+    });
+
+    it('opens once the user has signed in', async () => {
+      TestBed.inject(ApplicationStore).signIn();
+      const harness = await RouterTestingHarness.create();
+
+      await harness.navigateByUrl(url);
+
+      expect(TestBed.inject(Router).url).toBe(url);
+    });
+  });
+
+  describe('the page that withdraws an application', () => {
+    beforeEach(() => TestBed.inject(ApplicationStore).signIn());
+
+    it.each([
+      ['submitted', 'BKL-DEMO-8923'],
+      ['in review', 'BKL-DEMO-6789'],
+    ])('opens for an application that is %s', async (_status, reference) => {
+      const harness = await RouterTestingHarness.create();
+
+      await harness.navigateByUrl(`/applications/${reference}/withdraw`);
+
+      expect(TestBed.inject(Router).url).toBe(
+        `/applications/${reference}/withdraw`,
+      );
+    });
+
+    it.each([
+      ['approved', 'BKL-DEMO-2345'],
+      ['refused', 'BKL-DEMO-3456'],
+      ['unknown', 'BKL-NONE-NONE'],
+    ])(
+      'sends the user to the application page for an application that is %s',
+      async (_status, reference) => {
         const harness = await RouterTestingHarness.create();
 
-        await harness.navigateByUrl(url);
+        await harness.navigateByUrl(`/applications/${reference}/withdraw`);
 
-        expect(TestBed.inject(Router).url).toBe('/sign-in');
-      });
+        expect(TestBed.inject(Router).url).toBe(`/applications/${reference}`);
+      },
+    );
 
-      it('opens once the user has signed in', async () => {
-        TestBed.inject(ApplicationStore).signIn();
-        const harness = await RouterTestingHarness.create();
+    it('sends the user to the application page once it is withdrawn', async () => {
+      TestBed.inject(ApplicationStore).withdrawApplication('BKL-DEMO-8923');
+      const harness = await RouterTestingHarness.create();
 
-        await harness.navigateByUrl(url);
+      await harness.navigateByUrl('/applications/BKL-DEMO-8923/withdraw');
 
-        expect(TestBed.inject(Router).url).toBe(url);
-      });
-    },
-  );
+      expect(TestBed.inject(Router).url).toBe('/applications/BKL-DEMO-8923');
+    });
+  });
 
   describe('redirectUnless', () => {
     function runGuard(isOpen: boolean) {

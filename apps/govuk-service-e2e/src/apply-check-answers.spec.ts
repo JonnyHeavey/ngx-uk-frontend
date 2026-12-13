@@ -25,7 +25,9 @@ async function expectOnCheckAnswers(page: Page): Promise<void> {
   await expect(
     page.getByRole('heading', { level: 1, name: CHECK_ANSWERS_HEADING }),
   ).toBeVisible();
-  expect(new URL(page.url()).pathname).toBe('/apply/check-answers');
+  await expect(page).toHaveURL(
+    (url) => url.pathname === '/apply/check-answers',
+  );
 }
 
 /** One "Change" link: the answer it changes, before and after. */
@@ -193,7 +195,9 @@ test.describe('Check your answers', () => {
     await expect(panel.locator('.govuk-panel__body strong')).toHaveText(
       /^BKL-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/,
     );
-    expect(new URL(page.url()).pathname).toBe('/apply/confirmation');
+    await expect(page).toHaveURL(
+      (url) => url.pathname === '/apply/confirmation',
+    );
     await expect(page).toHaveTitle(
       'Application submitted – Apply for a beekeeping licence',
     );
@@ -246,7 +250,7 @@ test.describe('Application submitted', () => {
 
     await page.goBack();
 
-    expect(new URL(page.url()).pathname).toBe('/apply');
+    await expect(page).toHaveURL((url) => url.pathname === '/apply');
     await expect(
       page.getByText('You have completed 0 of 4 sections.'),
     ).toBeVisible();
@@ -263,7 +267,7 @@ test.describe('Opened directly in a new session', () => {
         name: 'Apply for a beekeeping licence',
       }),
     ).toBeVisible();
-    expect(new URL(page.url()).pathname).toBe('/');
+    await expect(page).toHaveURL((url) => url.pathname === '/');
   });
 
   test('the check-answers page leads to the task list', async ({ page }) => {
@@ -275,6 +279,6 @@ test.describe('Opened directly in a new session', () => {
         name: 'Your beekeeping licence application',
       }),
     ).toBeVisible();
-    expect(new URL(page.url()).pathname).toBe('/apply');
+    await expect(page).toHaveURL((url) => url.pathname === '/apply');
   });
 });

@@ -19,7 +19,7 @@ test.describe('Skip link on a page other than the start page', () => {
     await page.keyboard.press('Enter');
 
     await expect(page.locator('main')).toBeFocused();
-    expect(new URL(page.url()).pathname).toBe('/no-such-page');
+    await expect(page).toHaveURL((url) => url.pathname === '/no-such-page');
     await expect(heading).toBeVisible();
     await expectNoAxeViolations();
   });
