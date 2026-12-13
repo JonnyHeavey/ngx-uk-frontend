@@ -1,5 +1,9 @@
-<div class="govuk-form-group" [class.govuk-form-group--error]="errorMessage()">
-  <fieldset class="govuk-fieldset">
+<div class="govuk-form-group" [class.govuk-form-group--error]="hasError()">
+  <fieldset
+    class="govuk-fieldset"
+    [attr.role]="role() || null"
+    [attr.aria-describedby]="describedBy()"
+  >
     <legend
       class="govuk-fieldset__legend"
       [class.govuk-fieldset__legend--l]="isPageTitle()"
@@ -14,13 +18,13 @@
     </legend>
 
     @if (hint()) {
-      <div class="govuk-hint">
+      <div class="govuk-hint" [id]="hintId()">
         {{ hint() }}
       </div>
     }
 
     @if (errorMessage()) {
-      <p class="govuk-error-message">
+      <p class="govuk-error-message" [id]="errorId()">
         <span class="govuk-visually-hidden">Error:</span> {{ errorMessage() }}
       </p>
     }

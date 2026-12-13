@@ -6,6 +6,7 @@ import {
   NgModel,
   ReactiveFormsModule,
 } from '@angular/forms';
+import { By } from '@angular/platform-browser';
 import {
   CommonFormInputDirective,
   ValueAccessorDirective,
@@ -15,7 +16,10 @@ import { RadioDirective, RadioOptionDirective } from '../index';
 @Component({
   selector: 'test-radio',
   template: '',
-  hostDirectives: [ValueAccessorDirective, CommonFormInputDirective],
+  hostDirectives: [
+    ValueAccessorDirective,
+    { directive: CommonFormInputDirective, inputs: ['inputId'] },
+  ],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class TestRadioComponent extends RadioDirective {}
@@ -34,6 +38,16 @@ class TestRadioOptionComponent extends RadioOptionDirective {}
     <test-radio [formControl]="control" small inline />`,
 })
 class ReactiveHostComponent {
+  control = new FormControl<string | null>(null);
+  radio = viewChild.required(TestRadioComponent);
+}
+
+@Component({
+  imports: [TestRadioComponent, ReactiveFormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `<test-radio inputId="where" [formControl]="control" />`,
+})
+class IdHostComponent {
   control = new FormControl<string | null>(null);
   radio = viewChild.required(TestRadioComponent);
 }
@@ -109,6 +123,32 @@ describe('RadioDirective', () => {
     radio.setValue('yes');
     radio.setValue('no');
     expect(host.control.value).toBe('no');
+  });
+
+  it('generates a group id unique to each instance', () => {
+    const { fixture } = reactive();
+    const [first, second] = fixture.debugElement
+      .queryAll(By.directive(TestRadioComponent))
+      .map((el) => el.componentInstance as TestRadioComponent);
+    expect(first.groupId()).toMatch(/^ngx-uk-radio-\d+$/);
+    expect(second.groupId()).not.toBe(first.groupId());
+  });
+
+  it('takes inputId as the group id when one is supplied', () => {
+    const fixture = TestBed.createComponent(IdHostComponent);
+    fixture.detectChanges();
+    expect(fixture.componentInstance.radio().groupId()).toBe('where');
+  });
+
+  it('gives the first option the group id and later options a numbered id', () => {
+    const fixture = TestBed.createComponent(IdHostComponent);
+    fixture.detectChanges();
+    const radio = fixture.componentInstance.radio();
+    expect([0, 1, 2].map((index) => radio.optionId(index))).toEqual([
+      'where',
+      'where-2',
+      'where-3',
+    ]);
   });
 
   it('works with template-driven binding', async () => {

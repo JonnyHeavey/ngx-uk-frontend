@@ -2,8 +2,14 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
+  computed,
   input,
 } from '@angular/core';
+import {
+  FIELD_CONTEXT,
+  FieldContext,
+  injectUniqueId,
+} from '@ngx-uk-frontend/core/form-utils';
 
 /**
  * Component for rendering a GOV.UK Design System fieldset.
@@ -11,14 +17,24 @@ import {
  * Fieldsets group related form controls together, making forms easier to understand for users.
  * They provide a container for multiple form inputs with an optional legend, hint text, and error message.
  *
+ * It renders the hint and the error message with the ids `{id}-hint` and
+ * `{id}-error`, where `{id}` is generated, names them in the fieldset's
+ * `aria-describedby`, and provides them as the field context for the controls
+ * projected into it.
+ *
  * @see https://design-system.service.gov.uk/components/fieldset/
  */
 @Component({
   selector: 'ngx-govuk-fieldset',
   templateUrl: './fieldset.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [{ provide: FIELD_CONTEXT, useExisting: GovUKFieldsetComponent }],
+  host: {
+    // `role` belongs on the inner <fieldset>; keep a static attribute off the host.
+    '[attr.role]': 'null',
+  },
 })
-export class GovUKFieldsetComponent {
+export class GovUKFieldsetComponent implements FieldContext {
   /**
    * The legend text for the fieldset.
    * This is a required input that provides a heading for the grouped form controls.
@@ -41,4 +57,27 @@ export class GovUKFieldsetComponent {
    * Useful for creating accessible forms where the fieldset legend doubles as the page heading.
    */
   readonly isPageTitle = input(false, { transform: booleanAttribute });
+
+  /**
+   * ARIA role for the `<fieldset>` element. Set `role="group"` when the
+   * fieldset wraps a date input, as the GOV.UK date input does.
+   */
+  readonly role = input<string>();
+
+  /** Base of the hint and error ids. */
+  readonly fieldId = injectUniqueId('ngx-uk-fieldset');
+
+  readonly hintId = computed(() =>
+    this.hint() ? `${this.fieldId()}-hint` : null,
+  );
+  readonly errorId = computed(() =>
+    this.errorMessage() ? `${this.fieldId()}-error` : null,
+  );
+  readonly hasError = computed(() => !!this.errorMessage());
+
+  /** Value for the fieldset's `aria-describedby`: the hint, then the error. */
+  readonly describedBy = computed(
+    () =>
+      [this.hintId(), this.errorId()].filter((id) => !!id).join(' ') || null,
+  );
 }

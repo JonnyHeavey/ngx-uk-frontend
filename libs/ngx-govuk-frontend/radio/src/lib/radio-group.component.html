@@ -3,22 +3,31 @@
   [class.govuk-radios--small]="small()"
   [class.govuk-radios--inline]="inline()"
 >
-  @for (option of options(); track option.value()) {
-    @if ($index > 0 && option.isDivided()) {
+  @for (option of options(); track option.value(); let index = $index) {
+    @if (index > 0 && option.isDivided()) {
       <div class="govuk-radios__divider">Or</div>
     }
-    <div class="govuk-radios__item" (click)="setValue(option.value())">
+    <div class="govuk-radios__item">
       <input
         class="govuk-radios__input"
         type="radio"
+        [id]="optionId(index)"
+        [name]="groupId()"
+        [attr.name]="groupId()"
+        [attr.aria-describedby]="
+          option.hint() ? optionId(index) + '-item-hint' : null
+        "
         [formControl]="ngControl.control"
         [value]="option.value()"
       />
-      <label class="govuk-label govuk-radios__label">
+      <label class="govuk-label govuk-radios__label" [for]="optionId(index)">
         {{ option.label() }}
       </label>
       @if (option.hint()) {
-        <div class="govuk-hint govuk-radios__hint">
+        <div
+          class="govuk-hint govuk-radios__hint"
+          [id]="optionId(index) + '-item-hint'"
+        >
           {{ option.hint() }}
         </div>
       }

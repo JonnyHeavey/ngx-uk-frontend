@@ -30,24 +30,29 @@ import { ReactiveFormsModule } from '@angular/forms';
 
 ### Basic example
 
+Put the radio group in a fieldset. The legend asks the question, and the fieldset ties its hint and error message to the group.
+
 ```html
 <form [formGroup]="form">
-  <div class="govuk-form-group">
-    <fieldset class="govuk-fieldset">
-      <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
-        <h1 class="govuk-fieldset__heading">Where do you live?</h1>
-      </legend>
-
-      <ngx-govuk-radio-group formControlName="location">
-        <ngx-govuk-radio-option value="england" label="England" />
-        <ngx-govuk-radio-option value="scotland" label="Scotland" />
-        <ngx-govuk-radio-option value="wales" label="Wales" />
-        <ngx-govuk-radio-option value="northern-ireland" label="Northern Ireland" />
-      </ngx-govuk-radio-group>
-    </fieldset>
-  </div>
+  <ngx-govuk-fieldset legend="Where do you live?" isPageTitle>
+    <ngx-govuk-radio-group formControlName="location" inputId="location">
+      <ngx-govuk-radio-option value="england" label="England" />
+      <ngx-govuk-radio-option value="scotland" label="Scotland" />
+      <ngx-govuk-radio-option value="wales" label="Wales" />
+      <ngx-govuk-radio-option value="northern-ireland" label="Northern Ireland" />
+    </ngx-govuk-radio-group>
+  </ngx-govuk-fieldset>
 </form>
 ```
+
+Import `GovUKFieldsetComponent` from `ngx-govuk-frontend/fieldset` as well.
+
+## Accessibility
+
+- Each label has a `for` that matches its input, so a click on a label selects its option.
+- The first input takes the id `{id}`, and later inputs take `{id}-2`, `{id}-3` and so on. `{id}` is `inputId` when you set it, otherwise a generated id that no other component on the page uses.
+- All inputs in a group share `{id}` as their `name`, so they form one native radio group.
+- An option with a hint renders it with the id `{optionId}-item-hint`, and its input names that id in `aria-describedby`.
 
 ### With hints and dividers
 
@@ -77,10 +82,11 @@ import { ReactiveFormsModule } from '@angular/forms';
 
 ### GovUKRadioGroupComponent Inputs
 
-| Name     | Type      | Default | Description                                           |
-| -------- | --------- | ------- | ----------------------------------------------------- |
-| `small`  | `boolean` | `false` | Makes the radio buttons smaller than the default size |
-| `inline` | `boolean` | `false` | Displays the radio buttons in a horizontal line       |
+| Name      | Type      | Default      | Description                                           |
+| --------- | --------- | ------------ | ----------------------------------------------------- |
+| `small`   | `boolean` | `false`      | Makes the radio buttons smaller than the default size |
+| `inline`  | `boolean` | `false`      | Displays the radio buttons in a horizontal line       |
+| `inputId` | `string`  | Generated id | Id of the first input and base of the other ids       |
 
 ### GovUKRadioOptionDirective Inputs
 

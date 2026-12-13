@@ -1,5 +1,9 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormsModule } from '@angular/forms';
+import { GovUKTextInputComponent } from 'ngx-govuk-frontend/text-input';
+import { expectNoAxeViolations } from '../../../src/testing/axe';
+import { createZonelessFixture } from '../../../src/testing/zoneless';
 import { GovUKFieldsetComponent } from './fieldset.component';
 
 @Component({
@@ -132,5 +136,164 @@ describe('GovUKFieldsetComponent', () => {
     expect(formGroupElement.classList.contains('govuk-form-group--error')).toBe(
       false,
     );
+  });
+});
+
+@Component({
+  imports: [GovUKFieldsetComponent, GovUKTextInputComponent, FormsModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <ngx-govuk-fieldset
+      legend="Where is your apiary?"
+      [hint]="hint()"
+      [errorMessage]="errorMessage()"
+      [role]="role()"
+    >
+      <label class="govuk-label" for="apiary-town">Town</label>
+      <ngx-govuk-text-input
+        inputId="apiary-town"
+        name="town"
+        [(ngModel)]="town"
+      />
+    </ngx-govuk-fieldset>
+  `,
+})
+class DescribedHostComponent {
+  town = '';
+  readonly hint = signal<string | undefined>('Where the hives stand');
+  readonly errorMessage = signal<string | undefined>(undefined);
+  readonly role = signal<string | undefined>(undefined);
+}
+
+function fieldsetElement(
+  fixture: ComponentFixture<unknown>,
+): HTMLFieldSetElement {
+  return fixture.nativeElement.querySelector('fieldset.govuk-fieldset');
+}
+
+/** The elements the fieldset's `aria-describedby` names, in order. */
+function describingTexts(fixture: ComponentFixture<unknown>): string[] {
+  const ids = fieldsetElement(fixture).getAttribute('aria-describedby') ?? '';
+  return ids
+    .split(' ')
+    .filter(Boolean)
+    .map(
+      (id) =>
+        (fixture.nativeElement as HTMLElement)
+          .querySelector(`#${id}`)
+          ?.textContent?.trim() ?? `missing #${id}`,
+    );
+}
+
+describe('GovUKFieldsetComponent description', () => {
+  async function render(): Promise<ComponentFixture<DescribedHostComponent>> {
+    const fixture = TestBed.createComponent(DescribedHostComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    return fixture;
+  }
+
+  it('names its hint and its error in aria-describedby', async () => {
+    const fixture = await render();
+    fixture.componentInstance.errorMessage.set('Enter the town');
+    fixture.detectChanges();
+
+    expect(describingTexts(fixture)).toEqual([
+      'Where the hives stand',
+      'Error: Enter the town',
+    ]);
+  });
+
+  it('names only its hint while no error shows', async () => {
+    const fixture = await render();
+
+    expect(describingTexts(fixture)).toEqual(['Where the hives stand']);
+  });
+
+  it('has no aria-describedby with neither hint nor error', async () => {
+    const fixture = await render();
+    fixture.componentInstance.hint.set(undefined);
+    fixture.detectChanges();
+
+    expect(fieldsetElement(fixture).hasAttribute('aria-describedby')).toBe(
+      false,
+    );
+  });
+
+  it('gives two fieldsets on a page different hint ids', () => {
+    @Component({
+      imports: [GovUKFieldsetComponent],
+      changeDetection: ChangeDetectionStrategy.OnPush,
+      template: `
+        <ngx-govuk-fieldset legend="One" hint="Hint" errorMessage="Error" />
+        <ngx-govuk-fieldset legend="Two" hint="Hint" errorMessage="Error" />
+      `,
+    })
+    class TwoFieldsetsHostComponent {}
+    const fixture = TestBed.createComponent(TwoFieldsetsHostComponent);
+    fixture.detectChanges();
+
+    const ids = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('[id]'),
+      (el) => el.id,
+    );
+    expect(ids.length).toBe(4);
+    expect(new Set(ids).size).toBe(4);
+  });
+
+  it('gives the controls inside it its hint and error as their field context', async () => {
+    const fixture = await render();
+    fixture.componentInstance.errorMessage.set('Enter the town');
+    fixture.detectChanges();
+
+    const input: HTMLInputElement =
+      fixture.nativeElement.querySelector('#apiary-town');
+    expect(input.getAttribute('aria-describedby')).toBe(
+      fieldsetElement(fixture).getAttribute('aria-describedby'),
+    );
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+  });
+
+  it('puts the role it is given on the fieldset element only', async () => {
+    const fixture = await render();
+    fixture.componentInstance.role.set('group');
+    fixture.detectChanges();
+
+    expect(fieldsetElement(fixture).getAttribute('role')).toBe('group');
+    expect(
+      fixture.nativeElement
+        .querySelector('ngx-govuk-fieldset')
+        .hasAttribute('role'),
+    ).toBe(false);
+  });
+
+  it('has no role attribute by default', async () => {
+    const fixture = await render();
+
+    expect(fieldsetElement(fixture).hasAttribute('role')).toBe(false);
+  });
+
+  it('has no axe violations when it shows a hint and an error', async () => {
+    const fixture = await render();
+    fixture.componentInstance.errorMessage.set('Enter the town');
+    fixture.detectChanges();
+
+    await expectNoAxeViolations(fixture.nativeElement);
+  });
+
+  describe('without Zone.js', () => {
+    it('adds the error to the description when one is set', async () => {
+      const fixture = await createZonelessFixture(DescribedHostComponent);
+      fixture.componentInstance.errorMessage.set('Enter the town');
+      await fixture.whenStable();
+
+      expect(describingTexts(fixture)).toEqual([
+        'Where the hives stand',
+        'Error: Enter the town',
+      ]);
+      expect(
+        fixture.nativeElement.querySelector('.govuk-form-group').classList,
+      ).toContain('govuk-form-group--error');
+    });
   });
 });

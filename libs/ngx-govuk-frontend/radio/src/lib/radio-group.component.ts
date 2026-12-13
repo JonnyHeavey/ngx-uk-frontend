@@ -19,6 +19,12 @@ import { GovUKRadioOptionDirective } from './radio-option.directive';
  * This component implements the GOV.UK Design System radio button component,
  * handling form integration and accessibility requirements.
  *
+ * Each label is tied to its input by `for`, so clicking a label selects its
+ * option through the native radio. The inputs take the ids `{id}`, `{id}-2`
+ * and so on, where `{id}` is `inputId` or a generated id, and share it as
+ * their `name`. Put the group in a fieldset: the fieldset's legend names the
+ * question and its `aria-describedby` points at the question's hint and error.
+ *
  * @see https://design-system.service.gov.uk/components/radios/
  */
 @Component({
