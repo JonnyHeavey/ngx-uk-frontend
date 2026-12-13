@@ -22,6 +22,9 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GovUKCookieConfirmationComponent {
+  /** The name of the application or service, used in the region label. This input is required, as on the cookie banner. */
+  readonly appName = input.required<string>();
+
   /** The address of the page where users change their cookie settings. Defaults to `/cookies`. */
   readonly settingsHref = input('/cookies');
 

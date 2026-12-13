@@ -38,7 +38,7 @@ import {
 
 ```html
 @if (showConfirmation) {
-<ngx-govuk-cookie-confirmation settingsHref="/cookies" (hide)="hideConfirmation()" />
+<ngx-govuk-cookie-confirmation appName="this service" settingsHref="/cookies" (hide)="hideConfirmation()" />
 }
 ```
 
@@ -90,6 +90,7 @@ export class MyComponent {
 
 | Name             | Type     | Description                                                                    |
 | ---------------- | -------- | ------------------------------------------------------------------------------ |
+| `appName`        | `string` | Required. The name of the service, used in the region label.                   |
 | `settingsHref`   | `string` | The address of the "change your cookie settings" link. Defaults to `/cookies`. |
 | `changeSettings` | output   | Emits when the user follows "change your cookie settings".                     |
 | `hide`           | output   | Emits when the user presses "Hide cookie message".                             |

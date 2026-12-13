@@ -13,6 +13,7 @@ describe('CookieConfirmationComponent', () => {
 
     fixture = TestBed.createComponent(GovUKCookieConfirmationComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('appName', 'test service');
     fixture.detectChanges();
   });
 
@@ -37,13 +38,32 @@ describe('CookieConfirmationComponent', () => {
     expect(bannerElement.getAttribute('role')).toBe('region');
   });
 
-  it('should render cookie confirmation banner with aria-label', () => {
-    const bannerElement = fixture.nativeElement.querySelector(
-      '.govuk-cookie-banner',
-    );
-    expect(bannerElement.getAttribute('aria-label')).toBe(
-      'Cookies on [name of service]',
-    );
+  describe('region name', () => {
+    const region = (): HTMLElement =>
+      fixture.nativeElement.querySelector('[role="region"]');
+
+    it('names the region after the service the consumer passes', () => {
+      expect(region().getAttribute('aria-label')).toBe(
+        'Cookies on test service',
+      );
+    });
+
+    it('follows a change to appName', () => {
+      fixture.componentRef.setInput(
+        'appName',
+        'Apply for a beekeeping licence',
+      );
+      fixture.detectChanges();
+      expect(region().getAttribute('aria-label')).toBe(
+        'Cookies on Apply for a beekeeping licence',
+      );
+    });
+
+    it('renders no placeholder text', () => {
+      expect(fixture.nativeElement.outerHTML).not.toContain(
+        '[name of service]',
+      );
+    });
   });
 
   it('should display acceptance message when cookies are accepted', () => {
