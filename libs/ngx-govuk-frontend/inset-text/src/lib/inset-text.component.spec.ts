@@ -1,4 +1,6 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { GovUKInsetTextComponent } from './inset-text.component';
 
 describe('InsetTextComponent', () => {
@@ -35,5 +37,28 @@ describe('InsetTextComponent', () => {
     fixture.detectChanges();
 
     expect(element.textContent).toBe(testContent);
+  });
+});
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <ngx-govuk-inset-text
+      >It can take up to 8 weeks to process.</ngx-govuk-inset-text
+    >
+  `,
+  imports: [GovUKInsetTextComponent],
+})
+class AccessibleHostComponent {}
+
+describe('GovUKInsetTextComponent accessibility', () => {
+  it('has no axe violations', async () => {
+    await TestBed.configureTestingModule({
+      imports: [AccessibleHostComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(AccessibleHostComponent);
+    fixture.detectChanges();
+
+    await expectNoAxeViolations(fixture.nativeElement);
   });
 });

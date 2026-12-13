@@ -1,4 +1,6 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { GovUKTagComponent } from './tag.component';
 
 describe('GovUKTagComponent', () => {
@@ -59,5 +61,24 @@ describe('GovUKTagComponent', () => {
 
     expect(tagElement.classList.contains('updated-class')).toBeTruthy();
     expect(tagElement.classList.contains('initial-class')).toBeFalsy();
+  });
+});
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: ` <ngx-govuk-tag>Active</ngx-govuk-tag> `,
+  imports: [GovUKTagComponent],
+})
+class AccessibleHostComponent {}
+
+describe('GovUKTagComponent accessibility', () => {
+  it('has no axe violations', async () => {
+    await TestBed.configureTestingModule({
+      imports: [AccessibleHostComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(AccessibleHostComponent);
+    fixture.detectChanges();
+
+    await expectNoAxeViolations(fixture.nativeElement);
   });
 });

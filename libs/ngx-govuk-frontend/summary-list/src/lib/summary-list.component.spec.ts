@@ -2,8 +2,11 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
+import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { GovUKSummaryListActionComponent } from './summary-list-action.component';
 import { GovUKSummaryListActionsComponent } from './summary-list-actions.component';
+import { GovUKSummaryListCardActionsComponent } from './summary-list-card-actions.component';
+import { GovUKSummaryListCardComponent } from './summary-list-card.component';
 import { GovUKSummaryListItemComponent } from './summary-list-item.component';
 import { GovUKSummaryListValueDirective } from './summary-list-value.directive';
 import { GovUKSummaryListComponent } from './summary-list.component';
@@ -146,5 +149,65 @@ describe('GovUKSummaryListComponent', () => {
     expect(rows[0].nativeElement.classList).not.toContain(
       'govuk-summary-list__row--no-actions',
     );
+  });
+});
+
+describe('GovUKSummaryListComponent accessibility', () => {
+  it('has no axe violations', async () => {
+    await TestBed.configureTestingModule({
+      imports: [TestHostComponent, RouterModule.forRoot([])],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(TestHostComponent);
+    fixture.detectChanges();
+
+    await expectNoAxeViolations(fixture.nativeElement);
+  });
+});
+
+describe('GovUKSummaryListCardComponent accessibility', () => {
+  @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [
+      GovUKSummaryListCardComponent,
+      GovUKSummaryListCardActionsComponent,
+      GovUKSummaryListActionComponent,
+      GovUKSummaryListComponent,
+      GovUKSummaryListItemComponent,
+    ],
+    template: `
+      <ngx-govuk-summary-list-card title="University of Gloucestershire">
+        <ngx-govuk-summary-list-card-actions>
+          <ngx-govuk-summary-list-action
+            href="#"
+            visuallyHiddenText="of University of Gloucestershire"
+            >Delete choice</ngx-govuk-summary-list-action
+          >
+          <ngx-govuk-summary-list-action
+            href="#"
+            visuallyHiddenText="from University of Gloucestershire"
+            >Withdraw</ngx-govuk-summary-list-action
+          >
+        </ngx-govuk-summary-list-card-actions>
+        <ngx-govuk-summary-list>
+          <ngx-govuk-summary-list-item key="Course" value="English (3DMD)" />
+          <ngx-govuk-summary-list-item key="Location" value="London" />
+        </ngx-govuk-summary-list>
+      </ngx-govuk-summary-list-card>
+    `,
+  })
+  class CardHostComponent {}
+
+  it('has no axe violations with a title and card actions', async () => {
+    await TestBed.configureTestingModule({
+      imports: [CardHostComponent, RouterModule.forRoot([])],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(CardHostComponent);
+    fixture.detectChanges();
+
+    expect(
+      fixture.nativeElement.querySelectorAll('.govuk-summary-card__action')
+        .length,
+    ).toBe(2);
+    await expectNoAxeViolations(fixture.nativeElement);
   });
 });

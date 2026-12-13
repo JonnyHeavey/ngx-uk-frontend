@@ -1,4 +1,6 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { GovUKWarningTextComponent } from './warning-text.component';
 
 describe('GovUKWarningTextComponent', () => {
@@ -36,5 +38,28 @@ describe('GovUKWarningTextComponent', () => {
     fixture.detectChanges();
 
     expect(element.textContent).toBe(content);
+  });
+});
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <ngx-govuk-warning-text
+      >You can be fined up to 5,000 pounds.</ngx-govuk-warning-text
+    >
+  `,
+  imports: [GovUKWarningTextComponent],
+})
+class AccessibleHostComponent {}
+
+describe('GovUKWarningTextComponent accessibility', () => {
+  it('has no axe violations', async () => {
+    await TestBed.configureTestingModule({
+      imports: [AccessibleHostComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(AccessibleHostComponent);
+    fixture.detectChanges();
+
+    await expectNoAxeViolations(fixture.nativeElement);
   });
 });

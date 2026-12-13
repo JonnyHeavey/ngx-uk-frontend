@@ -1,4 +1,6 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { expectNoAxeViolations } from '../../../../src/testing/axe';
 import { GovUKButtonComponent } from './button.component';
 
 describe('ButtonComponent', () => {
@@ -75,5 +77,30 @@ describe('ButtonComponent', () => {
       '.govuk-button__start-icon',
     );
     expect(iconElement).toBeFalsy();
+  });
+});
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <ngx-govuk-button>Save and continue</ngx-govuk-button>
+    <ngx-govuk-button color="secondary">Back</ngx-govuk-button>
+    <ngx-govuk-button color="warning">Delete</ngx-govuk-button>
+    <ngx-govuk-button [start]="true">Start now</ngx-govuk-button>
+    <ngx-govuk-button [disabled]="true">Unavailable</ngx-govuk-button>
+  `,
+  imports: [GovUKButtonComponent],
+})
+class AccessibleHostComponent {}
+
+describe('GovUKButtonComponent accessibility', () => {
+  it('has no axe violations', async () => {
+    await TestBed.configureTestingModule({
+      imports: [AccessibleHostComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(AccessibleHostComponent);
+    fixture.detectChanges();
+
+    await expectNoAxeViolations(fixture.nativeElement);
   });
 });

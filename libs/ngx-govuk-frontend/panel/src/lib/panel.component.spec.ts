@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { GovUKPanelComponent } from './panel.component';
 
 describe('GovUKPanelComponent', () => {
@@ -66,5 +67,18 @@ describe('GovUKPanelComponent', () => {
 
     titleElement = fixture.nativeElement.querySelector('.govuk-panel__title');
     expect(titleElement.textContent.trim()).toBe(updatedTitle);
+  });
+});
+
+describe('GovUKPanelComponent accessibility', () => {
+  it('has no axe violations', async () => {
+    await TestBed.configureTestingModule({
+      imports: [GovUKPanelComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(GovUKPanelComponent);
+    fixture.componentRef.setInput('title', 'Application complete');
+    fixture.detectChanges();
+
+    await expectNoAxeViolations(fixture.nativeElement);
   });
 });

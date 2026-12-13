@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
+import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { GovUKSkipLinkComponent } from './skip-link.component';
 
 describe('GovUKSkipLinkComponent', () => {
@@ -37,5 +38,17 @@ describe('GovUKSkipLinkComponent', () => {
     expect(skipLinkElement.nativeElement.textContent.trim()).toBe(
       'Skip to main content',
     );
+  });
+});
+
+describe('GovUKSkipLinkComponent accessibility', () => {
+  it('has no axe violations', async () => {
+    await TestBed.configureTestingModule({
+      imports: [GovUKSkipLinkComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(GovUKSkipLinkComponent);
+    fixture.detectChanges();
+
+    await expectNoAxeViolations(fixture.nativeElement);
   });
 });

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { expectNoAxeViolations } from '../../../../src/testing/axe';
 import { GovUKAccordionItemComponent } from '../accordion-item/accordion-item.component';
 import { GovUKAccordionComponent } from './accordion.component';
 
@@ -238,5 +239,29 @@ describe('GovUKAccordionComponent expanded items', () => {
     fixture.detectChanges();
     expect(fixture.componentInstance.accordion().expandedItems()).toEqual([]);
     expect(button.getAttribute('aria-expanded')).toBe('false');
+  });
+});
+
+describe('GovUKAccordionComponent accessibility', () => {
+  it('has no axe violations when collapsed', async () => {
+    await TestBed.configureTestingModule({
+      imports: [TestComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(TestComponent);
+    fixture.detectChanges();
+
+    await expectNoAxeViolations(fixture.nativeElement);
+  });
+
+  it('has no axe violations when every section is open', async () => {
+    await TestBed.configureTestingModule({
+      imports: [TestComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(TestComponent);
+    fixture.detectChanges();
+    fixture.nativeElement.querySelector('.govuk-accordion__show-all').click();
+    fixture.detectChanges();
+
+    await expectNoAxeViolations(fixture.nativeElement);
   });
 });

@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
+import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { GovUKTaskListItemDirective } from './task-list-item.directive';
 import { GovUKTaskListComponent } from './task-list.component';
 
@@ -120,5 +121,17 @@ describe('GovUKTaskListComponent', () => {
     expect(link).toBeNull();
     expect(span).toBeTruthy();
     expect(span.nativeElement.textContent.trim()).toBe('Test task with noLink');
+  });
+});
+
+describe('GovUKTaskListComponent accessibility', () => {
+  it('has no axe violations', async () => {
+    await TestBed.configureTestingModule({
+      imports: [TestHostComponent, RouterModule.forRoot([])],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(TestHostComponent);
+    fixture.detectChanges();
+
+    await expectNoAxeViolations(fixture.nativeElement);
   });
 });

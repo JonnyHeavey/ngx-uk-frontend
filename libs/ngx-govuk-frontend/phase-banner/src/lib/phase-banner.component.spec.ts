@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { GovUKPhaseBannerComponent } from './phase-banner.component';
 
 describe('GovUKPhaseBannerComponent', () => {
@@ -62,5 +63,18 @@ describe('GovUKPhaseBannerComponent', () => {
       '.govuk-phase-banner__content__tag',
     );
     expect(phaseElement.textContent.trim()).toBe('Beta');
+  });
+});
+
+describe('GovUKPhaseBannerComponent accessibility', () => {
+  it('has no axe violations', async () => {
+    await TestBed.configureTestingModule({
+      imports: [GovUKPhaseBannerComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(GovUKPhaseBannerComponent);
+    fixture.componentRef.setInput('phase', 'beta');
+    fixture.detectChanges();
+
+    await expectNoAxeViolations(fixture.nativeElement);
   });
 });

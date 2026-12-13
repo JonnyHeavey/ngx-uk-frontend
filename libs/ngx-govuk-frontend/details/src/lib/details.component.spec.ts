@@ -1,4 +1,6 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { GovUKDetailsComponent } from './details.component';
 
 describe('GovUKDetailsComponent', () => {
@@ -68,5 +70,28 @@ describe('GovUKDetailsComponent', () => {
     summaryElement.click();
     fixture.detectChanges();
     expect(detailsElement.hasAttribute('open')).toBeFalsy();
+  });
+});
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <ngx-govuk-details summary="Help with nationality">
+      <p>We need to know your nationality.</p>
+    </ngx-govuk-details>
+  `,
+  imports: [GovUKDetailsComponent],
+})
+class AccessibleHostComponent {}
+
+describe('GovUKDetailsComponent accessibility', () => {
+  it('has no axe violations', async () => {
+    await TestBed.configureTestingModule({
+      imports: [AccessibleHostComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(AccessibleHostComponent);
+    fixture.detectChanges();
+
+    await expectNoAxeViolations(fixture.nativeElement);
   });
 });

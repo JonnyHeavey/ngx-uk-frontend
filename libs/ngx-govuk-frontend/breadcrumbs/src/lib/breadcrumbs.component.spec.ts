@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { GovUKBreadcrumbDirective } from './breadcrumb/breadcrumb.directive';
 import { GovUKBreadcrumbsComponent } from './breadcrumbs.component';
 
@@ -113,5 +114,32 @@ describe('GovUKBreadcrumbsComponent current page', () => {
     const home = render()[0];
     expect(home.hasAttribute('aria-current')).toBe(false);
     expect(home.querySelector('a')?.getAttribute('href')).toBe('/');
+  });
+});
+
+describe('GovUKBreadcrumbsComponent accessibility', () => {
+  it('has no axe violations for links and a current page', async () => {
+    @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
+      template: `
+        <ngx-govuk-breadcrumbs>
+          <ngx-govuk-breadcrumb link="/" label="Home" />
+          <ngx-govuk-breadcrumb link="/section" label="Section" />
+          <ngx-govuk-breadcrumb
+            link="/section/page"
+            label="Current Page"
+            [current]="true"
+          />
+        </ngx-govuk-breadcrumbs>
+      `,
+      imports: [GovUKBreadcrumbsComponent, GovUKBreadcrumbDirective],
+    })
+    class AccessibleHostComponent {}
+
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(AccessibleHostComponent);
+    fixture.detectChanges();
+
+    await expectNoAxeViolations(fixture.nativeElement);
   });
 });
