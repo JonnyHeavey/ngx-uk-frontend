@@ -1,7 +1,13 @@
 <input
+  #fileInput
   class="govuk-file-upload"
-  [ngClass]="commonFormInput.extraClasses()"
-  [class.govuk-file-upload--error]="ngControl.touched && ngControl.errors"
-  [attr.id]="commonFormInput.inputId() ? commonFormInput.inputId() : null"
   type="file"
+  [ngClass]="commonFormInput.extraClasses()"
+  [class.govuk-file-upload--error]="fieldAria.invalid()"
+  [attr.aria-invalid]="fieldAria.invalid() ? 'true' : null"
+  [attr.aria-describedby]="fieldAria.describedBy()"
+  [attr.id]="commonFormInput.inputId() ? commonFormInput.inputId() : null"
+  [disabled]="disabled()"
+  (change)="onFilesChange(fileInput)"
+  (blur)="onBlur()"
 />
