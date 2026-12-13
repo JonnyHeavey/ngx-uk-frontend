@@ -69,4 +69,4 @@ The component runs this behaviour itself. Its button has no `govuk-js-service-na
 | Name    | Type                | Required | Description                                                                           |
 | ------- | ------------------- | -------- | ------------------------------------------------------------------------------------- |
 | `label` | `string`            | Yes      | The text label for the navigation item                                                |
-| `link`  | `string` or `any[]` | Yes      | The route to navigate to when the item is clicked. Compatible with Angular RouterLink |
+| `link`  | `string` or `any[]` | No       | The route to navigate to when the item is clicked. Compatible with Angular RouterLink |

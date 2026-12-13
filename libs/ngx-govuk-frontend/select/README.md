@@ -94,7 +94,7 @@ nationalityError(): string | undefined {
 | Name           | Type                  | Required | Description                                           |
 | -------------- | --------------------- | -------- | ----------------------------------------------------- |
 | `options`      | `GovUKSelectOption[]` | Yes      | Array of options to display in the select dropdown    |
-| `inputId`      | `string`              | Yes      | ID attribute for the select element                   |
+| `inputId`      | `string`              | No       | ID attribute for the select element                   |
 | `autocomplete` | `string`              | No       | HTML autocomplete attribute                           |
 | `extraClasses` | `string`              | No       | Additional CSS classes to apply to the select element |
 

@@ -90,3 +90,19 @@ The `ngx-govuk-footer-link` element itself is not rendered, so attributes and di
   </ngx-govuk-footer-meta>
 </ngx-govuk-footer>
 ```
+
+## API Reference
+
+### GovUKFooterLinkComponent and GovUKFooterNavigationItemComponent
+
+| Name   | Type     | Description             |
+| ------ | -------- | ----------------------- |
+| `href` | `string` | The address of the link |
+
+### GovUKFooterNavigationSectionComponent
+
+| Name      | Type     | Default  | Description                                                                                                |
+| --------- | -------- | -------- | ---------------------------------------------------------------------------------------------------------- |
+| `title`   | `string` | -        | Required. The heading of the section                                                                       |
+| `columns` | `number` | `1`      | The number of columns the links sit in. A value above 1 adds `govuk-footer__list--columns-{columns}`       |
+| `width`   | `string` | `'full'` | The width of the section in the grid, such as `one-half` or `two-thirds`: adds `govuk-grid-column-{width}` |

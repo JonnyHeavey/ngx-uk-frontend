@@ -72,7 +72,7 @@ columns: GovUKTableColumn[] = [
 | Name         | Type                 | Required | Description                                                       |
 | ------------ | -------------------- | -------- | ----------------------------------------------------------------- |
 | `columns`    | `GovUKTableColumn[]` | Yes      | Configuration for the table columns                               |
-| `dataSource` | `any[]`              | Yes      | Array of data objects to display in the table                     |
+| `dataSource` | `unknown[]`          | Yes      | Array of data objects to display in the table                     |
 | `caption`    | `string`             | No       | Caption text to describe the table contents                       |
 | `small`      | `boolean`            | No       | Whether to use a smaller font size for the table (default: false) |
 

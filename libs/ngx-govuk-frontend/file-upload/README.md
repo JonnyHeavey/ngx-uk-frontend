@@ -97,3 +97,12 @@ Checks on the file's type or size are validators the consumer writes; the compon
 - The input shows the error class `govuk-file-upload--error` and has `aria-invalid="true"` while its form group shows an error message, or while its control is touched and invalid.
 - Inside a form group, the input's `aria-describedby` names the group's hint and, while one shows, its error message. Outside a form group, the input has no `aria-describedby`.
 - The input reads its control's state as signals, so its error state updates in an application without Zone.js, for example after `form.markAllAsTouched()`.
+
+## API Reference
+
+### Inputs
+
+| Name           | Type     | Description                        |
+| -------------- | -------- | ---------------------------------- |
+| `inputId`      | `string` | The `id` of the native input       |
+| `extraClasses` | `string` | Classes to add to the native input |

@@ -84,8 +84,8 @@ onNextClick() {
 
 ### Outputs
 
-| Name            | Type                   | Description                                                         |
-| --------------- | ---------------------- | ------------------------------------------------------------------- |
-| `pageChange`    | `EventEmitter<number>` | Emitted when a pagination item is clicked, provides the page number |
-| `previousClick` | `EventEmitter<void>`   | Emitted when the previous link is clicked                           |
-| `nextClick`     | `EventEmitter<void>`   | Emitted when the next link is clicked                               |
+| Name            | Type     | Description                                                         |
+| --------------- | -------- | ------------------------------------------------------------------- |
+| `pageChange`    | `number` | Emitted when a pagination item is clicked, provides the page number |
+| `previousClick` | `void`   | Emitted when the previous link is clicked                           |
+| `nextClick`     | `void`   | Emitted when the next link is clicked                               |

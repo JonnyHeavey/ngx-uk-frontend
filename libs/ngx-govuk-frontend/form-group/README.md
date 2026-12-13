@@ -76,7 +76,7 @@ Sibling form groups and fieldsets nested in one wrapper are spaced by element na
 ## Accessibility
 
 - The hint has the id `{id}-hint` and the error message has the id `{id}-error`. `{id}` is the value of `labelFor`. Without `labelFor`, the group generates an id that is unique on the page.
-- The group gives these ids to the control inside it. A control from this library sets its own `aria-describedby` to the hint and the error message, and sets `aria-invalid="true"` while the group shows an error. You add no input for this.
+- The group gives these ids to the control inside it. The text input, textarea, select, password input and file upload set their own `aria-describedby` to the hint and the error message, and set `aria-invalid="true"` while the group shows an error. You add no input for this.
 - Set `labelFor` and the control's `inputId` to the same value, so the label names the control.
 
 ## API Reference

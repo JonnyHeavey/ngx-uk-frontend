@@ -16,7 +16,6 @@ import { GovUKPanelComponent } from 'ngx-govuk-frontend/panel';
 
 @Component({
   selector: 'app-example',
-  standalone: true,
   imports: [GovUKPanelComponent],
   template: ` <ngx-govuk-panel title="Application complete"> Your reference number: HDJ2123F </ngx-govuk-panel> `,
 })

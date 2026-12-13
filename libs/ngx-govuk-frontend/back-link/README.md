@@ -16,7 +16,6 @@ import { GovUKBackLinkComponent } from 'ngx-govuk-frontend/back-link';
 
 @Component({
   selector: 'app-example',
-  standalone: true,
   imports: [GovUKBackLinkComponent],
   template: ` <ngx-govuk-back-link [link]="'/previous-page'">Back</ngx-govuk-back-link> `,
 })

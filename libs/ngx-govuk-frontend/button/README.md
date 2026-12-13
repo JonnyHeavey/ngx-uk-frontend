@@ -16,7 +16,6 @@ import { GovUKButtonComponent, GovUKButtonGroupComponent } from 'ngx-govuk-front
 
 @Component({
   selector: 'app-example',
-  standalone: true,
   imports: [GovUKButtonComponent, GovUKButtonGroupComponent],
   template: `
     <ngx-govuk-button>Save and continue</ngx-govuk-button>

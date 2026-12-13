@@ -5,6 +5,62 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.0] - Unreleased
+
+### Breaking Changes
+
+- **Angular 22 only.** The library accepts Angular `^22.0.0` (`@angular/common`, `core`, `forms`, `router` and `cdk`). Version 3.x accepts Angular 20 and 21.
+- **Service navigation item selector.** `ngx-govuk-service-navigaiton-item` is renamed `ngx-govuk-service-navigation-item`. The old selector matches nothing.
+- **Date input value.** The bound control held a `YYYY-MM-DD` string for a full date, a `{ day, month, year }` object with zero-padded day and month for a partial date, or `null`. It holds a `DateInputParts` object (`{ day: string; month: string; year: string }`, exported from `ngx-govuk-frontend/date-input`) with the fields as typed, or `null` when all three fields are empty. An ISO string written to the control is not read: the fields stay empty and the control has the `invalidDate` error.
+- **Date input validation.** The date input is one of its control's validators and does not call `setErrors` on the control. The error keys change:
+  - `day_pattern`, `month_pattern` and `year_pattern` become `invalidDay`, `invalidMonth` and `invalidYear`.
+  - `{ dateTooEarly: true, minDate }` becomes `dateTooEarly: { min }`, and `{ dateTooLate: true, maxDate }` becomes `dateTooLate: { max }`.
+  - New keys: `missingDay`, `missingMonth`, `missingYear` and `invalidDate`.
+- **Date input touched state.** Typing does not mark the control touched. Leaving the date input marks it touched. The fields carry no `aria-describedby`: put the date input in an `ngx-govuk-fieldset` with `role="group"`, whose `<fieldset>` names the hint and the error message.
+- **File upload value.** The component did not write to its bound control. The control holds the chosen `File`, or `null` when no file is chosen, and a reset clears the native input.
+- **Removed inputs.**
+  - `autocomplete` from `ngx-govuk-checkbox`, `ngx-govuk-radio-group`, `ngx-govuk-file-upload` and `ngx-govuk-date-input`. It set nothing. Remove the binding.
+  - `disabled` from `ngx-govuk-select`. It rendered nothing. Disable the bound form control instead.
+  - `checked` from `ngx-govuk-checkbox`. It rendered nothing. Set the bound control's value instead.
+- **Pagination links.** The links were `href="javascript:void(0)"` and needed no router. They are router links to the current address with the `page` query parameter set (other query parameters are kept), so the application must provide the Angular router. `pageChange`, `previousClick` and `nextClick` do not emit for a click with Ctrl, Meta, Shift or Alt held.
+- **Cookie confirmation inputs.** `ngx-govuk-cookie-confirmation` requires `appName` and `choice` (`'accepted' | 'rejected'`, exported as `GovUKCookieChoice`). Its region was labelled "Cookies on [name of service]" and always said "You've accepted additional cookies". It is labelled "Cookies on {appName}" and states the `choice`.
+- **Skip link.** `ngx-govuk-skip-link` does not let the browser follow its `href`. Activating it moves focus to the element that the fragment names, on the current page.
+- **Footer links.** The `ngx-govuk-footer-link` element is not rendered in the page. `ngx-govuk-footer-links` renders the list item and the anchor, so attributes and directives on `ngx-govuk-footer-link`, such as `lang` or `routerLink`, are dropped. Put markup such as `<span lang="cy">` inside the link, and use `href` for the address.
+- **Form group and fieldset markup.** `ngx-govuk-form-group` and `ngx-govuk-fieldset` do not render an inner `div.govuk-form-group`. The host element is the form group and carries `govuk-form-group`, `govuk-form-group--error` and `govuk-!-display-block`. Styles or tests that select `ngx-govuk-form-group > .govuk-form-group` must select the host. The `hidden` attribute does not hide either element; use `@if`.
+- **Checkbox markup.** `ngx-govuk-checkbox` does not render a wrapping `div.govuk-checkboxes__item`. The host element carries `govuk-checkboxes__item`, so the `hidden` attribute does not hide it; use `@if`. Put the checkboxes of a set in one `div.govuk-checkboxes`.
+- **Task list items.** A task list item with neither `href` nor `routerLink` renders its title in a `div`, without `govuk-task-list__item--with-link`. It was an anchor with no address and had the modifier class. A `noLink` item renders its title in a `div`; it was a `span`.
+- **Links given both `href` and `routerLink`.** A summary list action or a task list item with both follows `routerLink`.
+- **Inline styles.** The summary list action, the footer navigation section and the task list do not set `cursor: pointer` on their anchors.
+
+### Added
+
+- `ngx-govuk-form-group` and `ngx-govuk-fieldset` give their hint the id `{id}-hint` and their error message the id `{id}-error`. The text input, textarea, select, password input and file upload inside them set `aria-describedby` and `aria-invalid` from those ids.
+- The form group, fieldset, radio group, date input, notification banner, service navigation and task list generate the ids they render when the consumer sets none, so two instances on a page share no id.
+- The text input, textarea, select, password input, file upload and date input read their control's state as signals, so their error state updates in an application without Zone.js.
+- `ngx-govuk-fieldset` has a `role` input, set on the `<fieldset>`.
+- `ngx-govuk-pagination` has a `landmarkLabel` input, the accessible name of its `nav`. Default "Pagination".
+- `ngx-govuk-cookie-banner` has a `viewHref` input and `ngx-govuk-cookie-confirmation` has a `settingsHref` input. Both default to `/cookies`.
+- `ngx-govuk-notification-banner` has `type` (`'success'`, exported as `GovUKNotificationBannerType`), `disableAutoFocus` and `titleId` inputs. A success banner has `role="alert"`, is titled "Success" and takes focus when it appears. `title` is optional and defaults to "Important" for other banners.
+- `ngx-govuk-service-navigation` shows a "Menu" button that toggles the list on a screen narrower than the GOV.UK tablet breakpoint, when it has more than one item.
+- `ngx-govuk-tabs` gives each tab and panel the `govuk-frontend` roles and ARIA attributes, and the left and right arrow keys move between tabs.
+- New type exports: `DateInputParts` (`date-input`), `PaginationMode` (`pagination`), `Phase` (`phase-banner`), `GovUKTagColor` (`task-list`), `GovUKCookieChoice` (`cookie-banner`) and `GovUKNotificationBannerType` (`notification-banner`).
+
+### Fixed
+
+- A click on a checkbox or on its label changes the bound control once.
+- A click on a radio label selects its option, and each radio group has its own `name`.
+- The error summary moves keyboard focus to itself when it appears.
+- The header logo links to `logoLink`. It linked to `#`.
+- `[start]="true"` on `ngx-govuk-button` adds `govuk-button--start`.
+- The cookie banner's "View cookies" and the confirmation's "change your cookie settings" links have an address, so they are in the tab order.
+- Two notification banners on a page do not share the title id `govuk-notification-banner-title`.
+- The tabs heading shows `title`. It was always "Contents".
+- These inputs change the render; they had no effect: `autocomplete` and `extraClasses` on the select, `extraClasses` on the radio group, `width` and `fixedWidth` on the text input, `current` on a breadcrumb, and `expanded` on an accordion item.
+- The footer links render a `<ul>` whose children are `<li>` elements, as the reference markup does.
+- Form groups inside a fieldset, and checkboxes in a set, keep the Design System spacing between them.
+- A task list item that cannot start yet shows its status in grey with `govuk-task-list__status--cannot-start-yet`. Each task link's `aria-describedby` names its hint and status.
+- A summary list action or a task list item given only `href` renders that address. A `RouterLink` on the same anchor removed it.
+
 ## [2.0.0] - 2025-06-15
 
 ### Breaking Changes

@@ -60,19 +60,21 @@ Import `GovUKFieldsetComponent` from `ngx-govuk-frontend/fieldset` as well.
 <ngx-govuk-radio-group formControlName="contactPreference">
   <ngx-govuk-radio-option value="email" label="Email" hint="We'll only use this for this application" />
   <ngx-govuk-radio-option value="phone" label="Phone" hint="We'll only call during business hours" />
-  <ngx-govuk-radio-option value="none" label="I don't want to be contacted" isDivided="true" />
+  <ngx-govuk-radio-option value="none" label="I don't want to be contacted" isDivided />
 </ngx-govuk-radio-group>
 ```
 
 ### Inline or small radio options
 
+`inline` and `small` have no boolean attribute coercion, so bind them with `[inline]="true"` or `[small]="true"`.
+
 ```html
-<ngx-govuk-radio-group formControlName="yesNo" inline="true">
+<ngx-govuk-radio-group formControlName="yesNo" [inline]="true">
   <ngx-govuk-radio-option value="yes" label="Yes" />
   <ngx-govuk-radio-option value="no" label="No" />
 </ngx-govuk-radio-group>
 
-<ngx-govuk-radio-group formControlName="consent" small="true">
+<ngx-govuk-radio-group formControlName="consent" [small]="true">
   <ngx-govuk-radio-option value="yes" label="Yes" />
   <ngx-govuk-radio-option value="no" label="No" />
 </ngx-govuk-radio-group>

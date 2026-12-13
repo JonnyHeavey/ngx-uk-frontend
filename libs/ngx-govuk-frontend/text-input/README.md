@@ -82,12 +82,22 @@ postcodeError(): string | undefined {
 
 ### Inputs
 
-| Name           | Type                                                                                       | Description                                                       |
-| -------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
-| `inputId`      | `string`                                                                                   | ID attribute for the input element                                |
-| `autocomplete` | `string`                                                                                   | HTML autocomplete attribute value                                 |
-| `extraClasses` | `string`                                                                                   | Additional CSS classes to apply to the input element              |
-| `prefix`       | `string`                                                                                   | Text or symbol displayed before the input field (e.g., '£')       |
-| `suffix`       | `string`                                                                                   | Text or symbol displayed after the input field (e.g., 'per day')  |
-| `fixedWidth`   | `2 \| 3 \| 4 \| 5 \| 10 \| 20`                                                             | Fixed width in characters: adds `govuk-input--width-{fixedWidth}` |
-| `width`        | `'full' \| 'three-quarters' \| 'two-thirds' \| 'one-half' \| 'one-third' \| 'one-quarter'` | Fluid width: adds `govuk-!-width-{width}`                         |
+| Name             | Type                                                                                       | Description                                                                                              |
+| ---------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| `inputId`        | `string`                                                                                   | ID attribute for the input element                                                                       |
+| `autocomplete`   | `string`                                                                                   | HTML autocomplete attribute value                                                                        |
+| `extraClasses`   | `string`                                                                                   | Additional CSS classes to apply to the input element                                                     |
+| `prefix`         | `string`                                                                                   | Text or symbol displayed before the input field (e.g., '£')                                              |
+| `suffix`         | `string`                                                                                   | Text or symbol displayed after the input field (e.g., 'per day')                                         |
+| `fixedWidth`     | `2 \| 3 \| 4 \| 5 \| 10 \| 20`                                                             | Fixed width in characters: adds `govuk-input--width-{fixedWidth}`                                        |
+| `width`          | `'full' \| 'three-quarters' \| 'two-thirds' \| 'one-half' \| 'one-third' \| 'one-quarter'` | Fluid width: adds `govuk-!-width-{width}`                                                                |
+| `type`           | `string`                                                                                   | The input's `type`. Default `'text'`                                                                     |
+| `inputmode`      | `string`                                                                                   | The input's `inputmode`                                                                                  |
+| `pattern`        | `string`                                                                                   | The input's `pattern`                                                                                    |
+| `spellcheck`     | `boolean`                                                                                  | `true` sets `spellcheck="true"`. `false` leaves the attribute off, so the browser default applies        |
+| `autocapitalize` | `string`                                                                                   | The input's `autocapitalize`                                                                             |
+| `placeholder`    | `string`                                                                                   | The input's `placeholder`                                                                                |
+| `maxlength`      | `number`                                                                                   | The input's `maxlength`                                                                                  |
+| `minlength`      | `number`                                                                                   | The input's `minlength`                                                                                  |
+| `readonly`       | `boolean`                                                                                  | Makes the input read-only                                                                                |
+| `disabled`       | `boolean`                                                                                  | Sets the input's `disabled` attribute. To disable the field in a form, disable the bound control instead |

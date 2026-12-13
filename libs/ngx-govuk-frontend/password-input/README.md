@@ -80,8 +80,8 @@ export class PasswordFormComponent implements OnInit {
 
 ### Inputs
 
-| Name           | Type     | Description                                                                                                                                         |
-| -------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `inputId`      | `string` | The ID attribute for the input element.                                                                                                             |
-| `autocomplete` | `string` | Optional. The HTML autocomplete attribute value. Common values for password fields include 'current-password' or 'new-password'. Defaults to 'off'. |
-| `extraClasses` | `string` | Optional. Additional CSS classes to apply to the input element.                                                                                     |
+| Name           | Type     | Description                                                                                                                                          |
+| -------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `inputId`      | `string` | The ID attribute for the input element.                                                                                                              |
+| `autocomplete` | `string` | Optional. The HTML autocomplete attribute value, such as `current-password` or `new-password`. Without it the input has no `autocomplete` attribute. |
+| `extraClasses` | `string` | Optional. Additional CSS classes to apply to the input element.                                                                                      |

@@ -7,7 +7,7 @@ The phase banner component helps users understand when a service is new and stil
 ## Components and Types
 
 - `GovUKPhaseBannerComponent` - The main phase banner component
-- `GovUKPhase` - Type representing the phases of service development ('alpha' | 'beta')
+- `Phase` - The type of the `phase` input: `'alpha' | 'beta'`
 
 ## Usage
 
@@ -46,6 +46,6 @@ import { GovUKPhaseBannerComponent } from 'ngx-govuk-frontend/phase-banner';
 
 ### Inputs
 
-| Name    | Type                | Default  | Description               |
-| ------- | ------------------- | -------- | ------------------------- |
-| `phase` | `'alpha' \| 'beta'` | `'beta'` | The phase of the service. |
+| Name    | Type    | Default  | Description               |
+| ------- | ------- | -------- | ------------------------- |
+| `phase` | `Phase` | `'beta'` | The phase of the service. |

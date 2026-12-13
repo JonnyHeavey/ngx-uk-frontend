@@ -21,7 +21,7 @@ The following table shows which versions of NgxGovUKFrontend are compatible with
 | ------------------------ | ----------------------- |
 | 1.x                      | 19, 20                  |
 | 2.x                      | 20, 21                  |
-| 3.x                      | 21, 22                  |
+| 3.x                      | 20, 21                  |
 | 4.x                      | 22                      |
 
 **Note:** We recommend using the latest version of NgxGovUKFrontend that supports your Angular version for the best experience and latest features.
@@ -107,40 +107,37 @@ You'll also need to include the GOV.UK assets in your project configuration:
 
 ### Components Imports
 
-All components in NgxGovUKFrontend are standalone, allowing you to import only what you need:
+Each component is standalone. Import each one from its entry point, such as `ngx-govuk-frontend/button`:
 
 ```typescript
-// In your component
 import { Component } from '@angular/core';
-import { GovukButtonComponent } from 'ngx-govuk-frontend/button';
-import { GovukPanelComponent } from 'ngx-govuk-frontend/panel';
-import { GovukErrorSummaryComponent } from 'ngx-govuk-frontend/error-summary';
+import { GovUKButtonComponent } from 'ngx-govuk-frontend/button';
+import { GovUKPanelComponent } from 'ngx-govuk-frontend/panel';
 
 @Component({
-  selector: 'app-my-component',
-  standalone: true,
-  imports: [GovukButtonComponent, GovukPanelComponent, GovukErrorSummaryComponent],
+  selector: 'app-confirmation',
+  imports: [GovUKButtonComponent, GovUKPanelComponent],
   template: `
-    <govuk-button>Save and continue</govuk-button>
-
-    <govuk-panel title="Application complete">
+    <ngx-govuk-panel title="Application complete">
       Your reference number is<br />
       <strong>HDJ2123F</strong>
-    </govuk-panel>
+    </ngx-govuk-panel>
+
+    <ngx-govuk-button>Continue</ngx-govuk-button>
   `,
 })
-export class MyComponent {}
+export class ConfirmationComponent {}
 ```
 
-For NgModule-based applications, you can import components in your module:
+An `NgModule` imports the components in the same way:
 
 ```typescript
 import { NgModule } from '@angular/core';
-import { GovukButtonComponent } from 'ngx-govuk-frontend/button';
-import { GovukPanelComponent } from 'ngx-govuk-frontend/panel';
+import { GovUKButtonComponent } from 'ngx-govuk-frontend/button';
+import { GovUKPanelComponent } from 'ngx-govuk-frontend/panel';
 
 @NgModule({
-  imports: [GovukButtonComponent, GovukPanelComponent],
+  imports: [GovUKButtonComponent, GovUKPanelComponent],
   // ... other module configuration
 })
 export class MyModule {}
@@ -148,26 +145,23 @@ export class MyModule {}
 
 ### Templates
 
-After import, you can reference the component selectors in your templates:
+After the import, use the component selectors in your templates. Each selector starts with `ngx-govuk-`:
 
 ```html
-<govuk-button>Save and continue</govuk-button>
+<ngx-govuk-button>Save and continue</ngx-govuk-button>
 
-<govuk-panel title="Application complete">
+<ngx-govuk-panel title="Application complete">
   Your reference number is<br />
   <strong>HDJ2123F</strong>
-</govuk-panel>
+</ngx-govuk-panel>
 
-<govuk-error-summary>
-  <govuk-error-summary-title>There is a problem</govuk-error-summary-title>
-  <govuk-error-summary-body>
-    <ul class="govuk-list govuk-error-summary__list">
-      <li><a href="#name">Enter your full name</a></li>
-      <li><a href="#email">Enter an email address</a></li>
-    </ul>
-  </govuk-error-summary-body>
-</govuk-error-summary>
+<ngx-govuk-error-summary>
+  <ngx-govuk-error-summary-item text="Enter your full name" targetId="name" />
+  <ngx-govuk-error-summary-item text="Enter an email address" targetId="email" />
+</ngx-govuk-error-summary>
 ```
+
+The README of each entry point, linked in the tables below, lists its components, inputs and outputs.
 
 ## Components
 
@@ -213,12 +207,12 @@ After import, you can reference the component selectors in your templates:
 
 ### Data Display
 
-| Component        | Description                             | Documentation                      |
-| ---------------- | --------------------------------------- | ---------------------------------- |
-| **Table**        | Data tables with sorting and formatting | [README](./table/README.md)        |
-| **Summary List** | Key-value pair summaries                | [README](./summary-list/README.md) |
-| **Task List**    | Task progress tracking lists            | [README](./task-list/README.md)    |
-| **Pagination**   | Page navigation controls                | [README](./pagination/README.md)   |
+| Component        | Description                                | Documentation                      |
+| ---------------- | ------------------------------------------ | ---------------------------------- |
+| **Table**        | Data tables built on the Angular CDK table | [README](./table/README.md)        |
+| **Summary List** | Key-value pair summaries                   | [README](./summary-list/README.md) |
+| **Task List**    | Task progress tracking lists               | [README](./task-list/README.md)    |
+| **Pagination**   | Page navigation controls                   | [README](./pagination/README.md)   |
 
 ### Error Handling
 
@@ -228,11 +222,11 @@ After import, you can reference the component selectors in your templates:
 
 ### Utilities
 
-| Component         | Description                           | Documentation                       |
-| ----------------- | ------------------------------------- | ----------------------------------- |
-| **Cookie Banner** | Cookie consent management             | [README](./cookie-banner/README.md) |
-| **Back Link**     | Navigation back to previous page      | [README](./back-link/README.md)     |
-| **Form Utils**    | Form utilities and validation helpers | [README](./form-utils/README.md)    |
+| Component         | Description                        | Documentation                       |
+| ----------------- | ---------------------------------- | ----------------------------------- |
+| **Cookie Banner** | Cookie consent management          | [README](./cookie-banner/README.md) |
+| **Back Link**     | Navigation back to previous page   | [README](./back-link/README.md)     |
+| **Form Utils**    | Helpers for building form controls | [README](./form-utils/README.md)    |
 
 ## Contributing
 
@@ -248,7 +242,7 @@ We welcome contributions to NgxGovUKFrontend! Please follow these steps to contr
 
 ### Coding Standards
 
-- Follow the [Angular style guide](https://angular.io/guide/styleguide)
+- Follow the [Angular style guide](https://angular.dev/style-guide)
 - Write unit tests for all new features
 - Ensure all tests pass before submitting PRs
 - Keep PRs focused on a single topic

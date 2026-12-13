@@ -71,11 +71,19 @@ descriptionError(): string | undefined {
 
 ### Inputs
 
-| Name                 | Type               | Default | Description                                      |
-| -------------------- | ------------------ | ------- | ------------------------------------------------ |
-| `inputId`            | `string`           | -       | Required. The ID attribute for the input element |
-| `rows`               | `number`           | `2`     | Number of visible text rows for the textarea     |
-| `maxlength`          | `number` or `null` | `null`  | Maximum number of characters allowed             |
-| `showCharacterCount` | `boolean`          | `false` | Whether to show the character count              |
-| `autocomplete`       | `string`           | -       | HTML autocomplete attribute value                |
-| `extraClasses`       | `string`           | -       | Additional CSS classes to apply to the textarea  |
+| Name                 | Type               | Default | Description                                                                                                 |
+| -------------------- | ------------------ | ------- | ----------------------------------------------------------------------------------------------------------- |
+| `inputId`            | `string`           | -       | The ID attribute for the textarea element; also the base of the character count message id                  |
+| `rows`               | `number`           | `2`     | Number of visible text rows for the textarea                                                                |
+| `maxlength`          | `number`           | -       | Maximum number of characters allowed                                                                        |
+| `showCharacterCount` | `boolean`          | `false` | Whether to show the character count                                                                         |
+| `autocomplete`       | `string`           | -       | HTML autocomplete attribute value                                                                           |
+| `extraClasses`       | `string`           | -       | Additional CSS classes to apply to the textarea                                                             |
+| `cols`               | `number`           | -       | The textarea's `cols`                                                                                       |
+| `wrap`               | `'hard' \| 'soft'` | -       | The textarea's `wrap`                                                                                       |
+| `placeholder`        | `string`           | -       | The textarea's `placeholder`                                                                                |
+| `minlength`          | `number`           | -       | The textarea's `minlength`                                                                                  |
+| `spellcheck`         | `boolean`          | -       | The textarea's `spellcheck`                                                                                 |
+| `autocapitalize`     | `string`           | -       | The textarea's `autocapitalize`                                                                             |
+| `readonly`           | `boolean`          | `false` | Makes the textarea read-only                                                                                |
+| `disabled`           | `boolean`          | `false` | Sets the textarea's `disabled` attribute. To disable the field in a form, disable the bound control instead |

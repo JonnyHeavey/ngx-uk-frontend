@@ -33,7 +33,7 @@ import {
 </ngx-govuk-breadcrumbs>
 ```
 
-A breadcrumb with `[current]="true"` renders its label as text, not a link, on a list item marked `aria-current="page"`.
+A breadcrumb with `[current]="true"` renders its label as text, not a link, on a list item marked `aria-current="page"`. `current` has no boolean attribute coercion, so bind it: write `[current]="true"`. The bare attribute `current` passes an empty string, which a strict template type check rejects and which otherwise counts as false.
 
 ### Dynamic example
 

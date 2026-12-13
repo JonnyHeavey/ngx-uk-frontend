@@ -8,11 +8,12 @@ This monorepo contains a collection of libraries which implement/wrap existing U
 
 ## Available Libraries
 
-| Library                | Description                                                  | Status             | NPM Link                                                               |
-| ---------------------- | ------------------------------------------------------------ | ------------------ | ---------------------------------------------------------------------- |
-| `ngx-govuk-frontend`   | Angular components for the GOV.UK Design System              | Published          | [ngx-govuk-frontend](https://www.npmjs.com/package/ngx-govuk-frontend) |
-| `ngx-govscot-frontend` | Angular components for the Scottish Government Design System | Under Construction | -                                                                      |
-| `ngx-nhsuk-frontend`   | Angular components for the NHS.UK Design System              | Under Construction | -                                                                      |
+| Library                 | Description                                                                    | Status                          | NPM Link                                                                     |
+| ----------------------- | ------------------------------------------------------------------------------ | ------------------------------- | ---------------------------------------------------------------------------- |
+| `ngx-govuk-frontend`    | Angular components for the GOV.UK Design System                                | Published                       | [ngx-govuk-frontend](https://www.npmjs.com/package/ngx-govuk-frontend)       |
+| `ngx-govscot-frontend`  | Angular components for the Scottish Government Design System                   | Published as 0.0.x pre-releases | [ngx-govscot-frontend](https://www.npmjs.com/package/ngx-govscot-frontend)   |
+| `ngx-nhsuk-frontend`    | Angular components for the NHS.UK Design System                                | Placeholder with no components  | [ngx-nhsuk-frontend](https://www.npmjs.com/package/ngx-nhsuk-frontend)       |
+| `@ngx-uk-frontend/core` | Base directives and form utilities that the design system libraries build upon | Published                       | [@ngx-uk-frontend/core](https://www.npmjs.com/package/@ngx-uk-frontend/core) |
 
 ## Demonstration service
 
@@ -84,11 +85,11 @@ The service navigation at phone width, with the menu open:
 ### Running Tests
 
 ```bash
-# Run all tests
-nx run-many --target=test --all
+# Run the tests of every project
+npx nx run-many -t test
 
-# Run tests for a specific library
-nx test ngx-govuk-frontend
+# Run the tests of one library
+npx nx test ngx-govuk-frontend
 ```
 
 ## Contributing

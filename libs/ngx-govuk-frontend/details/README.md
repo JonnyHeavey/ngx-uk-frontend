@@ -30,19 +30,15 @@ import { GovUKDetailsComponent } from 'ngx-govuk-frontend/details';
 </ngx-govuk-details>
 ```
 
-### Using inputs
+### Binding the summary
 
 ```html
-<ngx-govuk-details [summary]="'Contact details'" [isOpen]="initiallyOpen">
+<ngx-govuk-details [summary]="contactSummary">
   <address>
     123 Example Street<br />
     London<br />
     SW1A 1AA
   </address>
-  <p>
-    <strong>Phone:</strong> 020 7123 4567<br />
-    <strong>Email:</strong> contact@example.gov.uk
-  </p>
 </ngx-govuk-details>
 ```
 
@@ -51,6 +47,16 @@ import { GovUKDetailsComponent } from 'ngx-govuk-frontend/details';
   // ...
 })
 export class MyComponent {
-  initiallyOpen = false;
+  contactSummary = 'Contact details';
 }
 ```
+
+The details element starts closed, and the user opens and closes it.
+
+## API Reference
+
+### Inputs
+
+| Name      | Type     | Description                                                                 |
+| --------- | -------- | --------------------------------------------------------------------------- |
+| `summary` | `string` | Required. The text of the summary that the user clicks to open the details. |

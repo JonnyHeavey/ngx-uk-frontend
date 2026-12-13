@@ -108,10 +108,10 @@ Each tab `id` must be unique on the page, because it becomes the `id` of the pan
 
 #### Inputs
 
-| Name        | Type     | Required | Description                                                              |
-| ----------- | -------- | -------- | ------------------------------------------------------------------------ |
-| `title`     | `string` | Yes      | The text of the tabs heading, such as "Contents"                         |
-| `activeTab` | `number` | No       | Two-way binding for the index of the currently selected tab (default: 0) |
+| Name        | Type     | Required | Description                                                                                                                  |
+| ----------- | -------- | -------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `title`     | `string` | Yes      | The text of the tabs heading, such as "Contents"                                                                             |
+| `activeTab` | `number` | No       | The index of the selected tab (default: 0). Supports two-way binding: `[(activeTab)]`; `activeTabChange` emits the new index |
 
 ### GovUKTabComponent
 
