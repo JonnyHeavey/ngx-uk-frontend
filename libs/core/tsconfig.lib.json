@@ -13,9 +13,7 @@
     "jest.config.ts",
     "**/*.test.ts"
   ],
-  "include": [
-    "**/*.ts"
-  ],
+  "include": ["**/*.ts"],
   "angularCompilerOptions": {
     "extendedDiagnostics": {
       "checks": {

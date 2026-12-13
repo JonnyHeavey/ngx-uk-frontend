@@ -1,5 +1,4 @@
-
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import {
   GovUKAccordionComponent,
@@ -62,8 +61,8 @@ import { GovUKWarningTextComponent } from 'ngx-govuk-frontend/warning-text';
     GovUKSummaryListActionsComponent,
     GovUKSummaryListCardComponent,
     GovUKSummaryListCardActionsComponent,
-    GovUKSummaryListValueDirective
-],
+    GovUKSummaryListValueDirective,
+  ],
   selector: 'ngx-govuk-frontend-demo',
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './demo.component.html',

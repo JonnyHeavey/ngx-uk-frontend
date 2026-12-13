@@ -31,7 +31,9 @@ describe('GovUKPanelComponent', () => {
     fixture.componentRef.setInput('title', testTitle);
     fixture.detectChanges();
 
-    const titleElement = fixture.nativeElement.querySelector('.govuk-panel__title');
+    const titleElement = fixture.nativeElement.querySelector(
+      '.govuk-panel__title',
+    );
     expect(titleElement).toBeTruthy();
     expect(titleElement.textContent.trim()).toBe(testTitle);
   });
@@ -42,22 +44,26 @@ describe('GovUKPanelComponent', () => {
 
     const panelElement = fixture.nativeElement.querySelector('.govuk-panel');
     expect(panelElement).toBeTruthy();
-    expect(panelElement.classList.contains('govuk-panel--confirmation')).toBeTruthy();
+    expect(
+      panelElement.classList.contains('govuk-panel--confirmation'),
+    ).toBeTruthy();
   });
 
   it('should update title when input changes', () => {
     const initialTitle = 'Initial title';
     const updatedTitle = 'Updated title';
-    
+
     fixture.componentRef.setInput('title', initialTitle);
     fixture.detectChanges();
-    
-    let titleElement = fixture.nativeElement.querySelector('.govuk-panel__title');
+
+    let titleElement = fixture.nativeElement.querySelector(
+      '.govuk-panel__title',
+    );
     expect(titleElement.textContent.trim()).toBe(initialTitle);
 
     fixture.componentRef.setInput('title', updatedTitle);
     fixture.detectChanges();
-    
+
     titleElement = fixture.nativeElement.querySelector('.govuk-panel__title');
     expect(titleElement.textContent.trim()).toBe(updatedTitle);
   });

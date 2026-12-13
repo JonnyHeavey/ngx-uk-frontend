@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { GovUKAccordionItemComponent } from '../accordion-item/accordion-item.component';
 import { GovUKAccordionComponent } from './accordion.component';

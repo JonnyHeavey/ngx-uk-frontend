@@ -47,16 +47,16 @@ describe('GovUKTagComponent', () => {
   it('should update extra classes when input changes', () => {
     const initialClasses = 'initial-class';
     const updatedClasses = 'updated-class';
-    
+
     fixture.componentRef.setInput('extraClasses', initialClasses);
     fixture.detectChanges();
-    
+
     const tagElement = fixture.nativeElement.querySelector('.govuk-tag');
     expect(tagElement.classList.contains('initial-class')).toBeTruthy();
 
     fixture.componentRef.setInput('extraClasses', updatedClasses);
     fixture.detectChanges();
-    
+
     expect(tagElement.classList.contains('updated-class')).toBeTruthy();
     expect(tagElement.classList.contains('initial-class')).toBeFalsy();
   });

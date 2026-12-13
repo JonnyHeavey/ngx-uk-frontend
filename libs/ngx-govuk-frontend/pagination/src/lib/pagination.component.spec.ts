@@ -1,4 +1,4 @@
-import { Component, viewChild, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { GovUKPaginationComponent } from './pagination.component';
 

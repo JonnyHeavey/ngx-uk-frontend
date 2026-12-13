@@ -21,17 +21,20 @@ describe('GovUKWarningTextComponent', () => {
 
   it('should render warning text with default class', () => {
     fixture.detectChanges();
-    const warningElement = fixture.nativeElement.querySelector('.govuk-warning-text');
+    const warningElement = fixture.nativeElement.querySelector(
+      '.govuk-warning-text',
+    );
     expect(warningElement).toBeTruthy();
   });
 
   it('should render warning text content', () => {
     const content = 'Test Warning Content';
-    const element = fixture.nativeElement.querySelector('.govuk-warning-text__text');
+    const element = fixture.nativeElement.querySelector(
+      '.govuk-warning-text__text',
+    );
     element.textContent = content;
     fixture.detectChanges();
 
     expect(element.textContent).toBe(content);
   });
-
 });

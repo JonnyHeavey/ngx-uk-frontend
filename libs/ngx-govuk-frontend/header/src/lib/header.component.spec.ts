@@ -27,13 +27,17 @@ describe('HeaderComponent', () => {
   });
 
   it('should render GOV.UK logo', () => {
-    const logoElement = fixture.nativeElement.querySelector('.govuk-header__logotype');
+    const logoElement = fixture.nativeElement.querySelector(
+      '.govuk-header__logotype',
+    );
     expect(logoElement).toBeTruthy();
     expect(logoElement.getAttribute('aria-label')).toBe('GOV.UK');
   });
 
   it('should not render service name when appName is not provided', () => {
-    const serviceNameElement = fixture.nativeElement.querySelector('.govuk-header__service-name');
+    const serviceNameElement = fixture.nativeElement.querySelector(
+      '.govuk-header__service-name',
+    );
     expect(serviceNameElement).toBeFalsy();
   });
 
@@ -42,7 +46,9 @@ describe('HeaderComponent', () => {
     fixture.componentRef.setInput('appName', testAppName);
     fixture.detectChanges();
 
-    const serviceNameElement = fixture.nativeElement.querySelector('.govuk-header__service-name');
+    const serviceNameElement = fixture.nativeElement.querySelector(
+      '.govuk-header__service-name',
+    );
     expect(serviceNameElement).toBeTruthy();
     expect(serviceNameElement.textContent.trim()).toBe(testAppName);
   });
@@ -54,7 +60,9 @@ describe('HeaderComponent', () => {
     fixture.componentRef.setInput('appLink', testAppLink);
     fixture.detectChanges();
 
-    const serviceNameElement = fixture.nativeElement.querySelector('.govuk-header__service-name');
+    const serviceNameElement = fixture.nativeElement.querySelector(
+      '.govuk-header__service-name',
+    );
     expect(serviceNameElement.getAttribute('href')).toBe('/test-link');
   });
 
@@ -63,7 +71,9 @@ describe('HeaderComponent', () => {
     fixture.componentRef.setInput('appName', testAppName);
     fixture.detectChanges();
 
-    const serviceNameElement = fixture.nativeElement.querySelector('.govuk-header__service-name');
+    const serviceNameElement = fixture.nativeElement.querySelector(
+      '.govuk-header__service-name',
+    );
     expect(serviceNameElement.getAttribute('href')).toBe('/');
   });
 });

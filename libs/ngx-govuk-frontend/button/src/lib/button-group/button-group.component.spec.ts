@@ -22,14 +22,16 @@ describe('ButtonGroupComponent', () => {
   it('should render button group with default class', () => {
     const buttonGroupElement = fixture.nativeElement.querySelector('div');
     expect(buttonGroupElement).toBeTruthy();
-    expect(buttonGroupElement.classList.contains('govuk-button-group')).toBeTruthy();
+    expect(
+      buttonGroupElement.classList.contains('govuk-button-group'),
+    ).toBeTruthy();
   });
 
   it('should project content correctly', () => {
     const testContent = '<button>Test Button</button>';
     fixture.nativeElement.innerHTML = testContent;
     fixture.detectChanges();
-    
+
     const buttonElement = fixture.nativeElement.querySelector('button');
     expect(buttonElement).toBeTruthy();
     expect(buttonElement.textContent).toBe('Test Button');

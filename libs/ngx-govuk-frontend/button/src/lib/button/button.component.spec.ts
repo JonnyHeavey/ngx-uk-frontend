@@ -29,21 +29,27 @@ describe('ButtonComponent', () => {
     fixture.componentRef.setInput('color', 'secondary');
     fixture.detectChanges();
     const buttonElement = fixture.nativeElement.querySelector('button');
-    expect(buttonElement.classList.contains('govuk-button--secondary')).toBeTruthy();
+    expect(
+      buttonElement.classList.contains('govuk-button--secondary'),
+    ).toBeTruthy();
   });
 
   it('should add warning class when color is warning', () => {
     fixture.componentRef.setInput('color', 'warning');
     fixture.detectChanges();
     const buttonElement = fixture.nativeElement.querySelector('button');
-    expect(buttonElement.classList.contains('govuk-button--warning')).toBeTruthy();
+    expect(
+      buttonElement.classList.contains('govuk-button--warning'),
+    ).toBeTruthy();
   });
 
   it('should add inverse class when color is inverse', () => {
     fixture.componentRef.setInput('color', 'inverse');
     fixture.detectChanges();
     const buttonElement = fixture.nativeElement.querySelector('button');
-    expect(buttonElement.classList.contains('govuk-button--inverse')).toBeTruthy();
+    expect(
+      buttonElement.classList.contains('govuk-button--inverse'),
+    ).toBeTruthy();
   });
 
   it('should set disabled attribute when disabled is true', () => {
@@ -56,15 +62,18 @@ describe('ButtonComponent', () => {
   it('should show start icon when start is true', () => {
     fixture.componentRef.setInput('start', true);
     fixture.detectChanges();
-    const iconElement = fixture.nativeElement.querySelector('.govuk-button__start-icon');
+    const iconElement = fixture.nativeElement.querySelector(
+      '.govuk-button__start-icon',
+    );
     expect(iconElement).toBeTruthy();
   });
 
   it('should not show start icon when start is false', () => {
     fixture.componentRef.setInput('start', false);
     fixture.detectChanges();
-    const iconElement = fixture.nativeElement.querySelector('.govuk-button__start-icon');
+    const iconElement = fixture.nativeElement.querySelector(
+      '.govuk-button__start-icon',
+    );
     expect(iconElement).toBeFalsy();
   });
 });
-

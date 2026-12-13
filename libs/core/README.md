@@ -13,9 +13,9 @@ This is currently a placeholder library. Components and services will be added a
 ## Version Compatibility
 
 | @ngx-uk-frontend/core Version | Angular Version Support |
-| ------------------------------ | ----------------------- |
-| 1.x                            | 21, 22                  |
-| 2.x                            | 22                      |
+| ----------------------------- | ----------------------- |
+| 1.x                           | 21, 22                  |
+| 2.x                           | 22                      |
 
 ## Building
 

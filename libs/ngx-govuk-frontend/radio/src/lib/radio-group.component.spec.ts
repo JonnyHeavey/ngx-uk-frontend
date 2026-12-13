@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule, Validators } from '@angular/forms';
 import { GovUKRadioGroupComponent } from './radio-group.component';
 
-import { Component, viewChild, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { GovUKRadioOptionDirective } from './radio-option.directive';
 

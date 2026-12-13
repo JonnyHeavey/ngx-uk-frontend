@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { GovUKBackLinkComponent } from 'ngx-govuk-frontend/back-link';
 import { GovUKCheckboxComponent } from 'ngx-govuk-frontend/checkbox';

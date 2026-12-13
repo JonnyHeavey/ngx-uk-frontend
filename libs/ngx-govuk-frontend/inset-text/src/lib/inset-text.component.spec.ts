@@ -20,9 +20,12 @@ describe('InsetTextComponent', () => {
   });
 
   it('should render inset text with default class', () => {
-    const insetTextElement = fixture.nativeElement.querySelector('.govuk-inset-text');
+    const insetTextElement =
+      fixture.nativeElement.querySelector('.govuk-inset-text');
     expect(insetTextElement).toBeTruthy();
-    expect(insetTextElement.classList.contains('govuk-inset-text')).toBeTruthy();
+    expect(
+      insetTextElement.classList.contains('govuk-inset-text'),
+    ).toBeTruthy();
   });
 
   it('should render content inside inset text', () => {
@@ -30,7 +33,7 @@ describe('InsetTextComponent', () => {
     const element = fixture.nativeElement.querySelector('.govuk-inset-text');
     element.textContent = testContent;
     fixture.detectChanges();
-    
+
     expect(element.textContent).toBe(testContent);
   });
 });

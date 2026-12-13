@@ -26,7 +26,8 @@ describe('GovUKDetailsComponent', () => {
 
   it('should render details with default class', () => {
     fixture.detectChanges();
-    const detailsElement = fixture.nativeElement.querySelector('.govuk-details');
+    const detailsElement =
+      fixture.nativeElement.querySelector('.govuk-details');
     expect(detailsElement).toBeTruthy();
   });
 
@@ -35,7 +36,9 @@ describe('GovUKDetailsComponent', () => {
     fixture.componentRef.setInput('summary', summary);
     fixture.detectChanges();
 
-    const element = fixture.nativeElement.querySelector('.govuk-details__summary-text');
+    const element = fixture.nativeElement.querySelector(
+      '.govuk-details__summary-text',
+    );
     expect(element.textContent).toBe(summary);
   });
 
@@ -50,15 +53,18 @@ describe('GovUKDetailsComponent', () => {
 
   it('should toggle open state when clicked', () => {
     fixture.detectChanges();
-    const detailsElement = fixture.nativeElement.querySelector('.govuk-details');
-    const summaryElement = fixture.nativeElement.querySelector('.govuk-details__summary');
-    
+    const detailsElement =
+      fixture.nativeElement.querySelector('.govuk-details');
+    const summaryElement = fixture.nativeElement.querySelector(
+      '.govuk-details__summary',
+    );
+
     expect(detailsElement.hasAttribute('open')).toBeFalsy();
-    
+
     summaryElement.click();
     fixture.detectChanges();
     expect(detailsElement.hasAttribute('open')).toBeTruthy();
-    
+
     summaryElement.click();
     fixture.detectChanges();
     expect(detailsElement.hasAttribute('open')).toBeFalsy();

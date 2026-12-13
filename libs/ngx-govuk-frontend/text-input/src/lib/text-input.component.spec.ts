@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule, Validators } from '@angular/forms';
 import { GovUKTextInputComponent } from './text-input.component';
 
-import { Component, viewChild, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 
 @Component({
@@ -80,7 +80,7 @@ describe('GovUKTextInputComponent', () => {
     control?.setValue('testing');
     expect(control?.valid).toBeTruthy();
   });
-  
+
   it('should render id attribute in DOM when inputId is set', () => {
     const hostComponent = fixture.componentInstance;
     hostComponent.inputId = 'test-input-id';

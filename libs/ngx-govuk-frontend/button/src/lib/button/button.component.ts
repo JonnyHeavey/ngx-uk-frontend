@@ -16,10 +16,7 @@ import { ButtonDirective } from '@ngx-uk-frontend/core/button';
  * - 'inverse' - White button on dark background
  */
 export type GovUKButtonColorType =
-  | 'primary'
-  | 'secondary'
-  | 'warning'
-  | 'inverse';
+  'primary' | 'secondary' | 'warning' | 'inverse';
 
 /**
  * This component implements the GOV.UK Design System button component.

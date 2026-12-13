@@ -19,15 +19,15 @@
         </svg>
       </a>
     </div>
-    @if(appName()) {
-    <div class="govuk-header__content">
-      <a
-        [routerLink]="appLink() ? [appLink()] : []"
-        class="govuk-header__link govuk-header__service-name"
-      >
-        {{ appName() }}
-      </a>
-    </div>
+    @if (appName()) {
+      <div class="govuk-header__content">
+        <a
+          [routerLink]="appLink() ? [appLink()] : []"
+          class="govuk-header__link govuk-header__service-name"
+        >
+          {{ appName() }}
+        </a>
+      </div>
     }
   </div>
 </header>

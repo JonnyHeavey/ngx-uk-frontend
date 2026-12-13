@@ -1,6 +1,6 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { GovUKFormGroupComponent } from './form-group.component';
-import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -12,7 +12,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
       [isPageTitle]="isPageTitle"
       [errorMessage]="errorMessage"
     >
-      <input type="text" id="test-input">
+      <input type="text" id="test-input" />
     </ngx-govuk-form-group>
   `,
   imports: [GovUKFormGroupComponent],
@@ -36,7 +36,7 @@ describe('GovUKFormGroupComponent', () => {
     fixture = TestBed.createComponent(TestHostComponent);
     hostComponent = fixture.componentInstance;
     component = fixture.debugElement.query(
-      sel => sel.componentInstance instanceof GovUKFormGroupComponent
+      (sel) => sel.componentInstance instanceof GovUKFormGroupComponent,
     ).componentInstance;
     fixture.detectChanges();
   });
@@ -93,7 +93,9 @@ describe('GovUKFormGroupComponent', () => {
     hostComponent.label = 'Page Title';
     fixture.detectChanges();
 
-    const h1Element = fixture.nativeElement.querySelector('h1.govuk-label-wrapper');
+    const h1Element = fixture.nativeElement.querySelector(
+      'h1.govuk-label-wrapper',
+    );
     expect(h1Element).toBeTruthy();
     expect(h1Element.textContent.trim()).toBe('Page Title');
   });
@@ -103,7 +105,9 @@ describe('GovUKFormGroupComponent', () => {
     hostComponent.label = 'Regular Label';
     fixture.detectChanges();
 
-    const h1Element = fixture.nativeElement.querySelector('h1.govuk-label-wrapper');
+    const h1Element = fixture.nativeElement.querySelector(
+      'h1.govuk-label-wrapper',
+    );
     expect(h1Element).toBeFalsy();
 
     const labelElement = fixture.nativeElement.querySelector('.govuk-label');
@@ -116,11 +120,16 @@ describe('GovUKFormGroupComponent', () => {
     hostComponent.errorMessage = 'Test error message';
     fixture.detectChanges();
 
-    const errorElement = fixture.nativeElement.querySelector('.govuk-error-message');
-    const formGroupElement = fixture.nativeElement.querySelector('.govuk-form-group');
-    
+    const errorElement = fixture.nativeElement.querySelector(
+      '.govuk-error-message',
+    );
+    const formGroupElement =
+      fixture.nativeElement.querySelector('.govuk-form-group');
+
     expect(errorElement.textContent.trim()).toContain('Test error message');
-    expect(formGroupElement.classList.contains('govuk-form-group--error')).toBe(true);
+    expect(formGroupElement.classList.contains('govuk-form-group--error')).toBe(
+      true,
+    );
   });
 
   it('should not render error message when errorMessage is not set', () => {
@@ -128,10 +137,15 @@ describe('GovUKFormGroupComponent', () => {
     hostComponent.errorMessage = '';
     fixture.detectChanges();
 
-    const errorElement = fixture.nativeElement.querySelector('.govuk-error-message');
-    const formGroupElement = fixture.nativeElement.querySelector('.govuk-form-group');
-    
+    const errorElement = fixture.nativeElement.querySelector(
+      '.govuk-error-message',
+    );
+    const formGroupElement =
+      fixture.nativeElement.querySelector('.govuk-form-group');
+
     expect(errorElement).toBeFalsy();
-    expect(formGroupElement.classList.contains('govuk-form-group--error')).toBe(false);
+    expect(formGroupElement.classList.contains('govuk-form-group--error')).toBe(
+      false,
+    );
   });
 });
