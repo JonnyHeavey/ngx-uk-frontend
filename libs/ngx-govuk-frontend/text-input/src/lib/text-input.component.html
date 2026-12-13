@@ -6,7 +6,9 @@
   <input
     class="govuk-input"
     [ngClass]="commonFormInput.extraClasses()"
-    [class.govuk-input--error]="ngControl.touched && ngControl.errors"
+    [class.govuk-input--error]="fieldAria.invalid()"
+    [attr.aria-invalid]="fieldAria.invalid() ? 'true' : null"
+    [attr.aria-describedby]="fieldAria.describedBy()"
     [attr.id]="commonFormInput.inputId() ? commonFormInput.inputId() : null"
     [attr.type]="type()"
     [attr.inputmode]="inputmode() ? inputmode() : null"

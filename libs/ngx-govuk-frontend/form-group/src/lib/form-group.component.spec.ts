@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FIELD_CONTEXT } from '@ngx-uk-frontend/core/form-utils';
+import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { GovUKFormGroupComponent } from './form-group.component';
 
 @Component({
@@ -147,5 +149,91 @@ describe('GovUKFormGroupComponent', () => {
     expect(formGroupElement.classList.contains('govuk-form-group--error')).toBe(
       false,
     );
+  });
+});
+
+describe('GovUKFormGroupComponent without a label', () => {
+  it('renders the hint and the error message', () => {
+    const fixture = TestBed.createComponent(TestHostComponent);
+    fixture.componentInstance.hint = 'As on your passport';
+    fixture.componentInstance.errorMessage = 'Enter your full name';
+    fixture.detectChanges();
+
+    const root: HTMLElement = fixture.nativeElement;
+    expect(root.querySelector('.govuk-label')).toBeNull();
+    expect(root.querySelector('.govuk-hint')?.textContent?.trim()).toBe(
+      'As on your passport',
+    );
+    expect(root.querySelector('.govuk-error-message')?.textContent).toContain(
+      'Enter your full name',
+    );
+  });
+});
+
+describe('GovUKFormGroupComponent ids', () => {
+  function render(labelFor: string) {
+    const fixture = TestBed.createComponent(TestHostComponent);
+    Object.assign(fixture.componentInstance, {
+      label: 'Full name',
+      labelFor,
+      hint: 'As on your passport',
+      errorMessage: 'Enter your full name',
+    });
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    return {
+      fixture,
+      hint: root.querySelector('.govuk-hint') as HTMLElement,
+      error: root.querySelector('.govuk-error-message') as HTMLElement,
+    };
+  }
+
+  it('names the hint and the error after the field the label is for', () => {
+    const { hint, error } = render('full-name');
+    expect(hint.id).toBe('full-name-hint');
+    expect(error.id).toBe('full-name-error');
+  });
+
+  it('generates the ids when the label names no field', () => {
+    const { hint, error } = render('');
+    const base = hint.id.replace(/-hint$/, '');
+    expect(hint.id).toMatch(/.+-hint$/);
+    expect(error.id).toBe(`${base}-error`);
+  });
+
+  it('gives the projected control a field context with those ids', () => {
+    const { fixture } = render('full-name');
+    const input = fixture.debugElement.query(
+      (d) => d.nativeElement.id === 'test-input',
+    );
+    const context = input.injector.get(FIELD_CONTEXT);
+    expect(context.hintId()).toBe('full-name-hint');
+    expect(context.errorId()).toBe('full-name-error');
+    expect(context.hasError()).toBe(true);
+  });
+
+  it('reports no error and no ids for a hint and an error it does not show', () => {
+    const fixture = TestBed.createComponent(TestHostComponent);
+    fixture.detectChanges();
+    const context = fixture.debugElement
+      .query((d) => d.nativeElement.id === 'test-input')
+      .injector.get(FIELD_CONTEXT);
+    expect(context.hintId()).toBeNull();
+    expect(context.errorId()).toBeNull();
+    expect(context.hasError()).toBe(false);
+  });
+});
+
+describe('GovUKFormGroupComponent accessibility', () => {
+  it('has no axe violations with a label, a hint and an error message', async () => {
+    const fixture = TestBed.createComponent(TestHostComponent);
+    Object.assign(fixture.componentInstance, {
+      label: 'Full name',
+      labelFor: 'test-input',
+      hint: 'As on your passport',
+      errorMessage: 'Enter your full name',
+    });
+    fixture.detectChanges();
+    await expectNoAxeViolations(fixture.nativeElement);
   });
 });

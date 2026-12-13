@@ -53,7 +53,11 @@ export default [
   {
     files: ['**/*.json'],
     rules: {
-      '@nx/dependency-checks': 'warn',
+      // Spec helpers under src/testing are not shipped, so their test-only packages are not peers.
+      '@nx/dependency-checks': [
+        'warn',
+        { ignoredFiles: ['{projectRoot}/src/testing/**'] },
+      ],
     },
     languageOptions: {
       parser: jsoncEslintParser,

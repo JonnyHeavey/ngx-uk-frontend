@@ -2,7 +2,7 @@
 
 ## Overview
 
-The form group component is a container for form controls with styling for labels, hint text, and error messages. This is an Angular implementation of the [GOV.UK Design System Form Group pattern](https://design-system.service.gov.uk/components/text-input/#using-hint-text).
+The form group component wraps one form control with its label, hint and error message. This is an Angular implementation of the [GOV.UK Design System form group](https://design-system.service.gov.uk/components/text-input/#using-hint-text).
 
 ## Components
 
@@ -12,63 +12,73 @@ The form group component is a container for form controls with styling for label
 
 ```typescript
 import { GovUKFormGroupComponent } from 'ngx-govuk-frontend/form-group';
+import { GovUKTextInputComponent } from 'ngx-govuk-frontend/text-input';
 import { ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   // ...
-  imports: [
-    GovUKFormGroupComponent,
-    ReactiveFormsModule
-  ]
+  imports: [GovUKFormGroupComponent, GovUKTextInputComponent, ReactiveFormsModule],
 })
 ```
 
 ### Basic example
 
 ```html
-<form [formGroup]="myForm">
-  <ngx-govuk-form-group label="Full name" inputId="full-name" formControlName="fullName"> </ngx-govuk-form-group>
+<form [formGroup]="form">
+  <ngx-govuk-form-group label="Full name" labelFor="full-name">
+    <ngx-govuk-text-input formControlName="fullName" inputId="full-name" />
+  </ngx-govuk-form-group>
 </form>
 ```
 
 ### With hint text and error message
 
 ```html
-<ngx-govuk-form-group label="Email address" inputId="email" hint="We'll only use this to send you a receipt" [errorMessage]="getEmailErrorMessage()" formControlName="email"> </ngx-govuk-form-group>
+<ngx-govuk-form-group label="Email address" labelFor="email" hint="We'll only use this to send you a receipt" [errorMessage]="emailError()">
+  <ngx-govuk-text-input formControlName="email" inputId="email" autocomplete="email" />
+</ngx-govuk-form-group>
 ```
 
 ```typescript
-import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
-
-@Component({
-  // ...
-})
-export class MyComponent implements OnInit {
-  myForm!: FormGroup;
-
-  ngOnInit() {
-    this.myForm = new FormGroup({
-      fullName: new FormControl('', Validators.required),
-      email: new FormControl('', [Validators.required, Validators.email]),
-    });
+emailError(): string | undefined {
+  const control = this.form.controls.email;
+  if (!control.touched) {
+    return undefined;
   }
-
-  getEmailErrorMessage(): string | null {
-    const control = this.myForm.get('email');
-    if (control?.hasError('required') && control.touched) {
-      return 'Enter your email address';
-    }
-    if (control?.hasError('email') && control.touched) {
-      return 'Enter a valid email address';
-    }
-    return null;
+  if (control.hasError('required')) {
+    return 'Enter your email address';
   }
+  if (control.hasError('email')) {
+    return 'Enter an email address in the correct format, like name@example.com';
+  }
+  return undefined;
 }
 ```
 
-### With custom label size
+The group renders the hint and the error message whether or not it has a label.
+
+### Label as the page heading
 
 ```html
-<ngx-govuk-form-group label="What is your National Insurance number?" labelSize="l" inputId="national-insurance-number" hint="It's on your National Insurance card, benefit letter, payslip or P60. For example, 'QQ 12 34 56 C'." formControlName="nationalInsuranceNumber"> </ngx-govuk-form-group>
+<ngx-govuk-form-group label="What is your National Insurance number?" labelFor="national-insurance-number" isPageTitle>
+  <ngx-govuk-text-input formControlName="nationalInsuranceNumber" inputId="national-insurance-number" />
+</ngx-govuk-form-group>
 ```
+
+## Accessibility
+
+- The hint has the id `{id}-hint` and the error message has the id `{id}-error`. `{id}` is the value of `labelFor`. Without `labelFor`, the group generates an id that is unique on the page.
+- The group gives these ids to the control inside it. A control from this library sets its own `aria-describedby` to the hint and the error message, and sets `aria-invalid="true"` while the group shows an error. You add no input for this.
+- Set `labelFor` and the control's `inputId` to the same value, so the label names the control.
+
+## API Reference
+
+### Inputs
+
+| Name           | Type      | Description                                                                 |
+| -------------- | --------- | --------------------------------------------------------------------------- |
+| `label`        | `string`  | Text of the label                                                           |
+| `labelFor`     | `string`  | Id of the control the label is for; also the base of the hint and error ids |
+| `hint`         | `string`  | Hint text                                                                   |
+| `errorMessage` | `string`  | Error message; the group shows its error state while one is set             |
+| `isPageTitle`  | `boolean` | Renders the label inside an `h1`, as the page heading                       |

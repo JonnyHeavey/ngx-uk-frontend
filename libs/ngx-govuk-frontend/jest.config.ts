@@ -9,6 +9,7 @@ export default {
     '!**/*.spec.ts',
     '!**/*.stories.ts',
     '!**/test-setup.ts',
+    '!src/testing/**',
     '!**/*.d.ts',
   ],
   coverageDirectory: '../../coverage/libs/ngx-govuk-frontend',

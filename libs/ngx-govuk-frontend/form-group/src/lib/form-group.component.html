@@ -1,4 +1,4 @@
-<div class="govuk-form-group" [class.govuk-form-group--error]="errorMessage()">
+<div class="govuk-form-group" [class.govuk-form-group--error]="hasError()">
   @if (label()) {
     @if (isPageTitle()) {
       <h1 class="govuk-label-wrapper">
@@ -14,18 +14,18 @@
         {{ label() }}
       </label>
     }
+  }
 
-    @if (hint()) {
-      <div class="govuk-hint">
-        {{ hint() }}
-      </div>
-    }
+  @if (hint()) {
+    <div class="govuk-hint" [id]="hintId()">
+      {{ hint() }}
+    </div>
+  }
 
-    @if (errorMessage()) {
-      <p class="govuk-error-message">
-        <span class="govuk-visually-hidden">Error:</span> {{ errorMessage() }}
-      </p>
-    }
+  @if (errorMessage()) {
+    <p class="govuk-error-message" [id]="errorId()">
+      <span class="govuk-visually-hidden">Error:</span> {{ errorMessage() }}
+    </p>
   }
 
   <ng-content />

@@ -1,8 +1,25 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormControl,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { By } from '@angular/platform-browser';
+import { GovUKFormGroupComponent } from 'ngx-govuk-frontend/form-group';
+import { expectNoAxeViolations } from '../../../src/testing/axe';
+import { createZonelessFixture } from '../../../src/testing/zoneless';
 import { GovUKTextInputComponent } from './text-input.component';
 
-import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  signal,
+  Type,
+  viewChild,
+  WritableSignal,
+} from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 
 @Component({
@@ -177,5 +194,231 @@ describe('GovUKTextInputComponent', () => {
 
     const inputElement = fixture.nativeElement.querySelector('.govuk-input');
     expect(inputElement.classList.contains('govuk-input--error')).toBeFalsy();
+  });
+});
+
+/** A labelled field whose hint and error message the spec sets. */
+interface FieldHost {
+  readonly hint: WritableSignal<string>;
+  readonly errorMessage: WritableSignal<string | undefined>;
+}
+
+@Component({
+  imports: [
+    GovUKFormGroupComponent,
+    GovUKTextInputComponent,
+    ReactiveFormsModule,
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <ngx-govuk-form-group
+      label="Full name"
+      labelFor="full-name"
+      [hint]="hint()"
+      [errorMessage]="errorMessage()"
+    >
+      <ngx-govuk-text-input inputId="full-name" [formControl]="control" />
+    </ngx-govuk-form-group>
+  `,
+})
+class ReactiveFieldHostComponent implements FieldHost {
+  readonly control = new FormControl('', Validators.required);
+  readonly hint = signal('As on your passport');
+  readonly errorMessage = signal<string | undefined>(undefined);
+}
+
+@Component({
+  imports: [GovUKFormGroupComponent, GovUKTextInputComponent, FormsModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <ngx-govuk-form-group
+      label="Full name"
+      labelFor="full-name"
+      [hint]="hint()"
+      [errorMessage]="errorMessage()"
+    >
+      <ngx-govuk-text-input
+        inputId="full-name"
+        name="fullName"
+        [(ngModel)]="value"
+        required
+      />
+    </ngx-govuk-form-group>
+  `,
+})
+class TemplateFieldHostComponent implements FieldHost {
+  value = '';
+  readonly hint = signal('As on your passport');
+  readonly errorMessage = signal<string | undefined>(undefined);
+}
+
+/** The control a field host binds, found the same way for both binding kinds. */
+function boundControl(fixture: ComponentFixture<FieldHost>): AbstractControl {
+  const host = fixture.debugElement.query(
+    By.directive(GovUKTextInputComponent),
+  );
+  return host.injector.get(GovUKTextInputComponent).ngControl
+    .control as AbstractControl;
+}
+
+function nativeInput(fixture: ComponentFixture<unknown>): HTMLInputElement {
+  return fixture.nativeElement.querySelector('input.govuk-input');
+}
+
+describe.each<[string, Type<FieldHost>]>([
+  ['reactive', ReactiveFieldHostComponent],
+  ['template-driven', TemplateFieldHostComponent],
+])('GovUKTextInputComponent in a form group (%s)', (_kind, hostType) => {
+  async function render(): Promise<ComponentFixture<FieldHost>> {
+    const fixture = TestBed.createComponent(hostType);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    return fixture;
+  }
+
+  it('marks an errored field invalid and describes it by its hint and error', async () => {
+    const fixture = await render();
+    boundControl(fixture).markAsTouched();
+    fixture.componentInstance.errorMessage.set('Enter your full name');
+    fixture.detectChanges();
+
+    const input = nativeInput(fixture);
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+    expect(input.getAttribute('aria-describedby')).toBe(
+      'full-name-hint full-name-error',
+    );
+    expect(
+      fixture.nativeElement.querySelector('#full-name-error').textContent,
+    ).toContain('Enter your full name');
+  });
+
+  it('gives a valid field neither error attribute', async () => {
+    const fixture = await render();
+    const control = boundControl(fixture);
+    control.setValue('Sam Smith');
+    control.markAsTouched();
+    fixture.detectChanges();
+
+    const input = nativeInput(fixture);
+    expect(input.hasAttribute('aria-invalid')).toBe(false);
+    expect(input.getAttribute('aria-describedby')).toBe('full-name-hint');
+    expect(input.classList).not.toContain('govuk-input--error');
+  });
+
+  it('shows the error class when the group shows an error message', async () => {
+    const fixture = await render();
+    fixture.componentInstance.errorMessage.set('Enter your full name');
+    fixture.detectChanges();
+
+    expect(nativeInput(fixture).classList).toContain('govuk-input--error');
+  });
+
+  it('has no axe violations when it shows an error', async () => {
+    const fixture = await render();
+    boundControl(fixture).markAsTouched();
+    fixture.componentInstance.errorMessage.set('Enter your full name');
+    fixture.detectChanges();
+
+    await expectNoAxeViolations(fixture.nativeElement);
+  });
+
+  describe('without Zone.js', () => {
+    it('shows the error class when the control is marked touched and is invalid', async () => {
+      const fixture = await createZonelessFixture(hostType);
+      const input = nativeInput(fixture);
+      expect(input.classList).not.toContain('govuk-input--error');
+
+      boundControl(fixture).markAsTouched();
+      await fixture.whenStable();
+
+      expect(input.classList).toContain('govuk-input--error');
+      expect(input.getAttribute('aria-invalid')).toBe('true');
+    });
+
+    it('clears the error class when the control becomes valid', async () => {
+      const fixture = await createZonelessFixture(hostType);
+      const control = boundControl(fixture);
+      control.markAsTouched();
+      await fixture.whenStable();
+
+      control.setValue('Sam Smith');
+      await fixture.whenStable();
+
+      const input = nativeInput(fixture);
+      expect(input.classList).not.toContain('govuk-input--error');
+      expect(input.hasAttribute('aria-invalid')).toBe(false);
+    });
+
+    it('adds the error to the description when the group shows one', async () => {
+      const fixture = await createZonelessFixture(hostType);
+      fixture.componentInstance.errorMessage.set('Enter your full name');
+      await fixture.whenStable();
+
+      expect(nativeInput(fixture).getAttribute('aria-describedby')).toBe(
+        'full-name-hint full-name-error',
+      );
+    });
+  });
+});
+
+@Component({
+  imports: [
+    GovUKFormGroupComponent,
+    GovUKTextInputComponent,
+    ReactiveFormsModule,
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    @for (control of controls; track $index) {
+      <ngx-govuk-form-group hint="Hint" errorMessage="Error" class="field">
+        <ngx-govuk-text-input [formControl]="control" />
+      </ngx-govuk-form-group>
+    }
+  `,
+})
+class TwoFieldsHostComponent {
+  readonly controls = [new FormControl(''), new FormControl('')];
+}
+
+describe('GovUKTextInputComponent ids on a page with two fields', () => {
+  it('repeats no id, and each field refers to its own hint and error', () => {
+    const fixture = TestBed.createComponent(TwoFieldsHostComponent);
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+
+    const ids = Array.from(root.querySelectorAll('[id]'), (el) => el.id);
+    expect(ids.length).toBe(4);
+    expect(new Set(ids).size).toBe(ids.length);
+
+    root.querySelectorAll('.field').forEach((group) => {
+      const describedBy = group
+        .querySelector('input')
+        ?.getAttribute('aria-describedby')
+        ?.split(' ');
+      expect(describedBy).toHaveLength(2);
+      describedBy?.forEach((id) =>
+        expect(group.querySelector(`#${id}`)).not.toBeNull(),
+      );
+    });
+  });
+});
+
+describe('GovUKTextInputComponent outside a form group', () => {
+  it('has no description and is not marked invalid', async () => {
+    @Component({
+      imports: [GovUKTextInputComponent, FormsModule],
+      changeDetection: ChangeDetectionStrategy.OnPush,
+      template: `<ngx-govuk-text-input name="a" [(ngModel)]="value" />`,
+    })
+    class BareHostComponent {
+      value = 'a';
+    }
+    const fixture = TestBed.createComponent(BareHostComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const input = nativeInput(fixture);
+    expect(input.hasAttribute('aria-describedby')).toBe(false);
+    expect(input.hasAttribute('aria-invalid')).toBe(false);
   });
 });

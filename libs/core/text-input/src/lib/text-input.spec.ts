@@ -115,6 +115,19 @@ describe('TextInputDirective', () => {
     );
   });
 
+  it('exposes the bound control state and field ARIA as signals', () => {
+    const host = reactive();
+    const input = host.plain();
+    expect(input.controlState.touched()).toBe(false);
+    expect(input.fieldAria.invalid()).toBe(false);
+    expect(input.fieldAria.describedBy()).toBeNull();
+
+    host.control.setErrors({ required: true });
+    host.control.markAsTouched();
+    expect(input.controlState.showError()).toBe(true);
+    expect(input.fieldAria.invalid()).toBe(true);
+  });
+
   it('works with template-driven binding', () => {
     const fixture = TestBed.createComponent(TemplateHostComponent);
     fixture.detectChanges();

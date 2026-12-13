@@ -1,6 +1,8 @@
 import { Directive, inject, input } from '@angular/core';
 import {
   CommonFormInputDirective,
+  injectControlState,
+  injectFieldAria,
   injectNgControl,
 } from '@ngx-uk-frontend/core/form-utils';
 
@@ -13,7 +15,8 @@ import {
  * - Width sizing options
  * - Input mode and pattern attributes
  * - Autocomplete and accessibility features
- * - Form control integration
+ * - Form control integration: the bound control's state as signals, and the
+ *   `aria-describedby` and `aria-invalid` the field context calls for
  */
 @Directive({
   selector: '[libTextInput]',
@@ -22,6 +25,10 @@ export class TextInputDirective {
   // Form control integration
   readonly ngControl = injectNgControl();
   readonly commonFormInput = inject(CommonFormInputDirective);
+  /** The bound control's touched, invalid, errors and disabled state as signals. */
+  readonly controlState = injectControlState(this.ngControl);
+  /** `aria-describedby` and `aria-invalid` for the native input. */
+  readonly fieldAria = injectFieldAria(this.controlState);
 
   // Input configuration
   readonly type = input<string>('text');
