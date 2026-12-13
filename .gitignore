@@ -52,3 +52,6 @@ storybook-static
 
 .claude/worktrees
 .claude/settings.local.json
+
+# Compodoc output that the Storybook build generates
+libs/ngx-govuk-frontend/documentation.json
