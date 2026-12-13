@@ -20,6 +20,30 @@ test.describe('Your bees', () => {
     },
   ]);
 
+  test('keeps the Design System spacing between the checkboxes', async ({
+    page,
+  }) => {
+    // govuk-frontend 5.x spaces checkboxes in a set by a 10px bottom margin
+    // on every item but the last.
+    const gaps = await page
+      .getByRole('group', { name: 'Which bees do you keep?' })
+      .locator('.govuk-checkboxes__item')
+      .evaluateAll((items) =>
+        items
+          .slice(1)
+          .map(
+            (item, index) =>
+              item.getBoundingClientRect().top -
+              items[index].getBoundingClientRect().bottom,
+          ),
+      );
+
+    expect(gaps.length).toBeGreaterThan(1);
+    for (const gap of gaps) {
+      expect(gap).toBeCloseTo(10, 0);
+    }
+  });
+
   test('asks what the inspector found when one has visited', async ({
     page,
   }) => {

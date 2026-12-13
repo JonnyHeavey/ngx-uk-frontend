@@ -11,12 +11,20 @@ import { ValueAccessorDirective } from 'ngx-govuk-frontend/form-utils';
  * This component implements the GOV.UK Design System checkbox component.
  * It allows users to select one or more options by ticking a box.
  *
+ * The host element is the `govuk-checkboxes__item` itself, not a wrapper
+ * around one. Checkboxes placed side by side in a `govuk-checkboxes` set are
+ * then siblings, as in the reference markup, so the stylesheet's rule that
+ * takes the bottom margin off the last item matches only the last one. The
+ * item class makes the custom element a flex container, as it does the
+ * reference's `div`.
+ *
  * @see https://design-system.service.gov.uk/components/checkboxes/
  */
 @Component({
   selector: 'ngx-govuk-checkbox',
   imports: [ReactiveFormsModule],
   templateUrl: './checkbox.component.html',
+  host: { class: 'govuk-checkboxes__item' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [
     ValueAccessorDirective,

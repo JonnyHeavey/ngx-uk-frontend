@@ -44,11 +44,11 @@ this.myForm = new FormGroup({
   <div class="govuk-form-group">
     <fieldset class="govuk-fieldset">
       <legend class="govuk-fieldset__legend">Select your areas of interest</legend>
-      <ngx-govuk-checkbox inputId="area1" label="Health" formControlName="health"> </ngx-govuk-checkbox>
-
-      <ngx-govuk-checkbox inputId="area2" label="Education" formControlName="education"> </ngx-govuk-checkbox>
-
-      <ngx-govuk-checkbox inputId="area3" label="Environment" formControlName="environment"> </ngx-govuk-checkbox>
+      <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+        <ngx-govuk-checkbox inputId="area1" label="Health" formControlName="health" />
+        <ngx-govuk-checkbox inputId="area2" label="Education" formControlName="education" />
+        <ngx-govuk-checkbox inputId="area3" label="Environment" formControlName="environment" />
+      </div>
     </fieldset>
   </div>
 </form>
@@ -69,6 +69,12 @@ this.myForm = new FormGroup({
 | `hint`         | `string`  | Hint text under the label.                                                                    |
 | `disabled`     | `boolean` | Disables the native input. To disable the field in a form, disable the bound control instead. |
 | `extraClasses` | `string`  | Classes to add to the native input.                                                           |
+
+## Markup
+
+The `ngx-govuk-checkbox` element is the `govuk-checkboxes__item` itself: it carries that class and holds the input, the label and the hint, with no wrapping `div`. Put the checkboxes of a set side by side in one `<div class="govuk-checkboxes">`, as in the multiple checkbox example. They are then siblings, as in the GOV.UK Design System markup, so the stylesheet keeps its 10px gap between them and takes the bottom margin off the last one only.
+
+Because the item class makes the element a flex container, the `hidden` attribute does not hide an `ngx-govuk-checkbox`. Leave it out of the template with `@if` instead.
 
 ## Behaviour
 

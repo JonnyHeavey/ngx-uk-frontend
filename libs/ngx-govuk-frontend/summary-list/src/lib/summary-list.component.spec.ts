@@ -1,7 +1,11 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import {
+  ApplicationRef,
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { GovUKSummaryListActionComponent } from './summary-list-action.component';
 import { GovUKSummaryListActionsComponent } from './summary-list-actions.component';
@@ -209,5 +213,80 @@ describe('GovUKSummaryListCardComponent accessibility', () => {
         .length,
     ).toBe(2);
     await expectNoAxeViolations(fixture.nativeElement);
+  });
+});
+
+describe('GovUKSummaryListActionComponent links', () => {
+  @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: '',
+  })
+  class TargetPageComponent {}
+
+  @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+      GovUKSummaryListComponent,
+      GovUKSummaryListItemComponent,
+      GovUKSummaryListActionsComponent,
+      GovUKSummaryListActionComponent,
+    ],
+    template: `
+      <ngx-govuk-summary-list>
+        <ngx-govuk-summary-list-item key="Name" value="Sarah Philips">
+          <ngx-govuk-summary-list-actions>
+            <ngx-govuk-summary-list-action
+              href="/elsewhere/name"
+              visuallyHiddenText="name"
+            >
+              Change
+            </ngx-govuk-summary-list-action>
+          </ngx-govuk-summary-list-actions>
+        </ngx-govuk-summary-list-item>
+        <ngx-govuk-summary-list-item key="Address" value="72 Guild Street">
+          <ngx-govuk-summary-list-actions>
+            <ngx-govuk-summary-list-action
+              routerLink="/target"
+              visuallyHiddenText="address"
+            >
+              Change
+            </ngx-govuk-summary-list-action>
+          </ngx-govuk-summary-list-actions>
+        </ngx-govuk-summary-list-item>
+      </ngx-govuk-summary-list>
+    `,
+  })
+  class LinksHostComponent {}
+
+  async function renderLinks(): Promise<HTMLAnchorElement[]> {
+    TestBed.configureTestingModule({
+      imports: [
+        RouterModule.forRoot([
+          { path: 'target', component: TargetPageComponent },
+        ]),
+      ],
+    });
+    const fixture = TestBed.createComponent(LinksHostComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    return Array.from(
+      fixture.nativeElement.querySelectorAll('.govuk-summary-list__actions a'),
+    );
+  }
+
+  it('gives an action set by href that address', async () => {
+    const [hrefLink] = await renderLinks();
+
+    expect(hrefLink.getAttribute('href')).toBe('/elsewhere/name');
+  });
+
+  it('gives an action set by routerLink its address and follows it with the router', async () => {
+    const [, routerLink] = await renderLinks();
+    const router = TestBed.inject(Router);
+
+    expect(routerLink.getAttribute('href')).toBe('/target');
+    routerLink.click();
+    await TestBed.inject(ApplicationRef).whenStable();
+    expect(router.url).toBe('/target');
   });
 });

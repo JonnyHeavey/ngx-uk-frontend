@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -16,26 +17,19 @@ import { RouterLink } from '@angular/router';
 @Component({
   selector: 'ngx-govuk-summary-list-action',
   templateUrl: './summary-list-action.component.html',
-  imports: [RouterLink],
-  styles: [
-    `
-      a {
-        cursor: pointer;
-      }
-    `,
-  ],
+  imports: [NgTemplateOutlet, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GovUKSummaryListActionComponent {
   /**
-   * The URL for the action link
-   * Use either href or routerLink
+   * The URL for the action link, which the browser loads.
+   * Use either href or routerLink; routerLink wins when both are set.
    */
   readonly href = input<string>();
 
   /**
-   * The Angular router link for the action
-   * Use either href or routerLink
+   * The Angular router link for the action, which the router follows.
+   * Use either href or routerLink; routerLink wins when both are set.
    */
   readonly routerLink = input<string>();
 

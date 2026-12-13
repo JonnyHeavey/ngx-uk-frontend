@@ -31,13 +31,6 @@ import { GovUKFooterNavigationItemComponent } from './footer-navigation-item.com
       }
     </ul>
   </div>`,
-  styles: [
-    `
-      a {
-        cursor: pointer;
-      }
-    `,
-  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GovUKFooterNavigationSectionComponent {

@@ -1,12 +1,18 @@
 <ng-template #actionTemplate>
-  <a
-    class="govuk-link"
-    [attr.href]="href() ? href() : null"
-    [routerLink]="routerLink()"
-  >
-    <ng-content />
-    @if (visuallyHiddenText()) {
-      <span class="govuk-visually-hidden"> {{ visuallyHiddenText() }}</span>
-    }
-  </a>
+  @if (routerLink(); as route) {
+    <a class="govuk-link" [routerLink]="route">
+      <ng-container [ngTemplateOutlet]="linkContent" />
+    </a>
+  } @else {
+    <a class="govuk-link" [attr.href]="href() ?? null">
+      <ng-container [ngTemplateOutlet]="linkContent" />
+    </a>
+  }
+</ng-template>
+
+<ng-template #linkContent>
+  <ng-content />
+  @if (visuallyHiddenText()) {
+    <span class="govuk-visually-hidden"> {{ visuallyHiddenText() }}</span>
+  }
 </ng-template>

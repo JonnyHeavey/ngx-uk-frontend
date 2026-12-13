@@ -113,6 +113,38 @@ describe('GovUKFooterComponent accessibility with navigation and meta', () => {
   });
 });
 
+describe('GovUKFooterNavigationSectionComponent links', () => {
+  @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+      GovUKFooterNavigationComponent,
+      GovUKFooterNavigationSectionComponent,
+      GovUKFooterNavigationItemComponent,
+    ],
+    template: `
+      <ngx-govuk-footer-navigation>
+        <ngx-govuk-footer-navigation-section title="Services">
+          <ngx-govuk-footer-navigation-item href="/benefits"
+            >Benefits</ngx-govuk-footer-navigation-item
+          >
+        </ngx-govuk-footer-navigation-section>
+      </ngx-govuk-footer-navigation>
+    `,
+  })
+  class NavigationHostComponent {}
+
+  it('renders each navigation item as a link to its address', () => {
+    const fixture = TestBed.createComponent(NavigationHostComponent);
+    fixture.detectChanges();
+    const link: HTMLAnchorElement = fixture.nativeElement.querySelector(
+      '.govuk-footer__list-item a.govuk-footer__link',
+    );
+
+    expect(link.getAttribute('href')).toBe('/benefits');
+    expect(link.textContent?.trim()).toBe('Benefits');
+  });
+});
+
 describe('GovUKFooterLinksComponent', () => {
   @Component({
     changeDetection: ChangeDetectionStrategy.Eager,

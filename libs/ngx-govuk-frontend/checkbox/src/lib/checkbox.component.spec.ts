@@ -373,3 +373,62 @@ describe('GovUKCheckboxComponent inputs', () => {
     );
   });
 });
+
+describe('GovUKCheckboxComponent in a set of checkboxes', () => {
+  @Component({
+    imports: [GovUKCheckboxComponent, ReactiveFormsModule],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: `<div class="govuk-checkboxes" [formGroup]="form">
+      <ngx-govuk-checkbox inputId="a" label="A" formControlName="a" />
+      <ngx-govuk-checkbox inputId="b" label="B" formControlName="b" hint="B" />
+      <ngx-govuk-checkbox inputId="c" label="C" formControlName="c" />
+    </div>`,
+  })
+  class CheckboxSetHostComponent {
+    readonly form = new FormGroup({
+      a: new FormControl(false),
+      b: new FormControl(false),
+      c: new FormControl(false),
+    });
+  }
+
+  function renderSet(): HTMLElement {
+    const fixture = TestBed.createComponent(CheckboxSetHostComponent);
+    fixture.detectChanges();
+    return fixture.nativeElement;
+  }
+
+  it('makes each checkbox host the item, so no item nests inside another', () => {
+    const element = renderSet();
+    const hosts = Array.from(element.querySelectorAll('ngx-govuk-checkbox'));
+
+    expect(
+      hosts.map((host) => host.classList.contains('govuk-checkboxes__item')),
+    ).toEqual([true, true, true]);
+    expect(
+      element.querySelectorAll(
+        '.govuk-checkboxes__item .govuk-checkboxes__item',
+      ),
+    ).toHaveLength(0);
+  });
+
+  it('leaves only the last item to the stylesheet rule that removes its bottom margin', () => {
+    // govuk-frontend 5.x gives each item a bottom margin and removes it from
+    // `.govuk-checkboxes__item:last-child, .govuk-checkboxes__item:last-of-type`.
+    const items = Array.from(
+      renderSet().querySelectorAll('.govuk-checkboxes__item'),
+    );
+
+    expect(
+      items.map((item) =>
+        item.matches(
+          '.govuk-checkboxes__item:last-child, .govuk-checkboxes__item:last-of-type',
+        ),
+      ),
+    ).toEqual([false, false, true]);
+  });
+
+  it('has no axe violations', async () => {
+    await expectNoAxeViolations(renderSet());
+  });
+});

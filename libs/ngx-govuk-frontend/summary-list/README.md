@@ -13,12 +13,12 @@ This is an Angular implementation of the [GOV.UK Summary List component](https:/
   <ngx-govuk-summary-list-item key="Name">
     <ng-template ngxGovUkSummaryListValue> Sarah Philips </ng-template>
     <ngx-govuk-summary-list-actions>
-      <ngx-govuk-summary-list-action href="#" text="Change" visuallyHiddenText="name"></ngx-govuk-summary-list-action>
+      <ngx-govuk-summary-list-action href="#" visuallyHiddenText="name">Change</ngx-govuk-summary-list-action>
     </ngx-govuk-summary-list-actions>
   </ngx-govuk-summary-list-item>
   <ngx-govuk-summary-list-item key="Date of birth" value="5 January 1978">
     <ngx-govuk-summary-list-actions>
-      <ngx-govuk-summary-list-action href="#" text="Change" visuallyHiddenText="date of birth"></ngx-govuk-summary-list-action>
+      <ngx-govuk-summary-list-action href="#" visuallyHiddenText="date of birth">Change</ngx-govuk-summary-list-action>
     </ngx-govuk-summary-list-actions>
   </ngx-govuk-summary-list-item>
 </ngx-govuk-summary-list>
@@ -33,8 +33,8 @@ This is an Angular implementation of the [GOV.UK Summary List component](https:/
     <p class="govuk-body">Phone: 07700 900457</p>
   </ng-template>
   <ngx-govuk-summary-list-actions>
-    <ngx-govuk-summary-list-action href="#" text="Change" visuallyHiddenText="contact details"></ngx-govuk-summary-list-action>
-    <ngx-govuk-summary-list-action href="#" text="Remove" visuallyHiddenText="contact details"></ngx-govuk-summary-list-action>
+    <ngx-govuk-summary-list-action href="#" visuallyHiddenText="contact details">Change</ngx-govuk-summary-list-action>
+    <ngx-govuk-summary-list-action href="#" visuallyHiddenText="contact details">Remove</ngx-govuk-summary-list-action>
   </ngx-govuk-summary-list-actions>
 </ngx-govuk-summary-list-item>
 ```
@@ -44,7 +44,7 @@ This is an Angular implementation of the [GOV.UK Summary List component](https:/
 ```html
 <ngx-govuk-summary-list-card title="University of Gloucestershire">
   <ngx-govuk-summary-list-card-actions>
-    <ngx-govuk-summary-list-action href="#" text="Delete choice" visuallyHiddenText="of University of Gloucestershire"></ngx-govuk-summary-list-action>
+    <ngx-govuk-summary-list-action href="#" visuallyHiddenText="of University of Gloucestershire">Delete choice</ngx-govuk-summary-list-action>
   </ngx-govuk-summary-list-card-actions>
   <ngx-govuk-summary-list>
     <ngx-govuk-summary-list-item key="Course" value="English (3DMD)"></ngx-govuk-summary-list-item>
@@ -76,11 +76,15 @@ This is an Angular implementation of the [GOV.UK Summary List component](https:/
 
 ### Summary List Action Component
 
-| Name               | Type   | Description                                                              |
-| ------------------ | ------ | ------------------------------------------------------------------------ |
-| href               | string | Required. URL for the action link                                        |
-| text               | string | Required. Text to display for the action (e.g., "Change" or "Remove")    |
-| visuallyHiddenText | string | Optional. Additional text only shown to screen readers for accessibility |
+The action's content (for example "Change" or "Remove") is the link text.
+
+| Name               | Type   | Description                                                                                |
+| ------------------ | ------ | ------------------------------------------------------------------------------------------ |
+| href               | string | The link's address, which the browser loads. Set `href` or `routerLink`.                   |
+| routerLink         | string | The route the link follows with the Angular router. It wins over `href` when both are set. |
+| visuallyHiddenText | string | Optional. Additional text only shown to screen readers for accessibility                   |
+
+The link renders the address it is given, so it is focusable and opens on Enter or a click. An action with neither `href` nor `routerLink` renders an anchor with no address, which is not a link.
 
 ## Components and Directives
 
@@ -100,8 +104,8 @@ Use this component as a container for action links. When multiple actions are us
 
 ```html
 <ngx-govuk-summary-list-actions>
-  <ngx-govuk-summary-list-action href="#" text="Change" visuallyHiddenText="name"></ngx-govuk-summary-list-action>
-  <ngx-govuk-summary-list-action href="#" text="Remove" visuallyHiddenText="name"></ngx-govuk-summary-list-action>
+  <ngx-govuk-summary-list-action href="#" visuallyHiddenText="name">Change</ngx-govuk-summary-list-action>
+  <ngx-govuk-summary-list-action href="#" visuallyHiddenText="name">Remove</ngx-govuk-summary-list-action>
 </ngx-govuk-summary-list-actions>
 ```
 
@@ -111,6 +115,6 @@ Use this component as a container for action links in a summary card. These acti
 
 ```html
 <ngx-govuk-summary-list-card-actions>
-  <ngx-govuk-summary-list-action href="#" text="Delete choice" visuallyHiddenText="of University of Gloucestershire"></ngx-govuk-summary-list-action>
+  <ngx-govuk-summary-list-action href="#" visuallyHiddenText="of University of Gloucestershire">Delete choice</ngx-govuk-summary-list-action>
 </ngx-govuk-summary-list-card-actions>
 ```

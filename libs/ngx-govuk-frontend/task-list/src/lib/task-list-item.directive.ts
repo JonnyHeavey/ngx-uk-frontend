@@ -30,14 +30,16 @@ export class GovUKTaskListItemDirective {
   readonly hint = input<string>();
 
   /**
-   * Optional URL for the task link
-   * If provided and noLink is false, the task title will be rendered as a link to this URL
+   * Optional URL for the task link, which the browser loads
+   * If provided and noLink is false, the task title will be rendered as a link to this URL.
+   * With neither href nor routerLink, the title is plain text, as the reference renders it
    */
   readonly href = input<string>();
 
   /**
-   * Optional Angular router link for the task
-   * If provided and noLink is false, the task title will be rendered as a link to this URL
+   * Optional Angular router link for the task, which the router follows
+   * If provided and noLink is false, the task title will be rendered as a link to this URL.
+   * It wins over href when both are set
    */
   readonly routerLink = input<string>();
 

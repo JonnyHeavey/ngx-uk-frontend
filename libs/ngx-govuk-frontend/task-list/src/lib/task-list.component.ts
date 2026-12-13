@@ -24,13 +24,6 @@ import { GovUKTaskListItemDirective } from './task-list-item.directive';
   selector: 'ngx-govuk-task-list',
   templateUrl: './task-list.component.html',
   imports: [GovUKTagComponent, RouterLink],
-  styles: [
-    `
-      a {
-        cursor: pointer;
-      }
-    `,
-  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GovUKTaskListComponent {
@@ -49,5 +42,14 @@ export class GovUKTaskListComponent {
    */
   itemId(index: number, part: 'hint' | 'status'): string {
     return `${this.listId()}-${index + 1}-${part}`;
+  }
+
+  /**
+   * Whether an item's title is a link: it has an address (`href` or
+   * `routerLink`) and is not `noLink`. The reference renders the link, and
+   * `govuk-task-list__item--with-link`, only for an item with an address.
+   */
+  hasLink(item: GovUKTaskListItemDirective): boolean {
+    return !item.noLink() && !!(item.routerLink() || item.href());
   }
 }

@@ -1,7 +1,11 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import {
+  ApplicationRef,
+  ChangeDetectionStrategy,
+  Component,
+} from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { GovUKTaskListItemDirective } from './task-list-item.directive';
 import { GovUKTaskListComponent } from './task-list.component';
@@ -215,5 +219,96 @@ describe('GovUKTaskListComponent accessibility', () => {
     fixture.detectChanges();
 
     await expectNoAxeViolations(fixture.nativeElement);
+  });
+});
+
+describe('GovUKTaskListComponent links', () => {
+  @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: '',
+  })
+  class TargetPageComponent {}
+
+  @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [GovUKTaskListComponent, GovUKTaskListItemDirective],
+    template: `
+      <ngx-govuk-task-list>
+        <ngx-govuk-task-list-item
+          title="By address"
+          href="/elsewhere/task"
+          statusText="Not yet started"
+        />
+        <ngx-govuk-task-list-item
+          title="By route"
+          routerLink="/target"
+          statusText="Not yet started"
+        />
+        <ngx-govuk-task-list-item
+          title="No address"
+          statusText="Not yet started"
+        />
+        <ngx-govuk-task-list-item
+          title="Cannot start"
+          href="/elsewhere/later"
+          statusText="Cannot start yet"
+          noLink
+        />
+      </ngx-govuk-task-list>
+    `,
+  })
+  class LinksHostComponent {}
+
+  async function renderItems(): Promise<HTMLElement[]> {
+    TestBed.configureTestingModule({
+      imports: [
+        RouterModule.forRoot([
+          { path: 'target', component: TargetPageComponent },
+        ]),
+      ],
+    });
+    const fixture = TestBed.createComponent(LinksHostComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    return Array.from(
+      fixture.nativeElement.querySelectorAll('.govuk-task-list__item'),
+    );
+  }
+
+  it('gives a task set by href that address', async () => {
+    const [byAddress] = await renderItems();
+
+    expect(byAddress.querySelector('a')?.getAttribute('href')).toBe(
+      '/elsewhere/task',
+    );
+  });
+
+  it('gives a task set by routerLink its address and follows it with the router', async () => {
+    const [, byRoute] = await renderItems();
+    const link = byRoute.querySelector('a') as HTMLAnchorElement;
+
+    expect(link.getAttribute('href')).toBe('/target');
+    link.click();
+    await TestBed.inject(ApplicationRef).whenStable();
+    expect(TestBed.inject(Router).url).toBe('/target');
+  });
+
+  it('marks an item as one with a link only when it has an address, as the reference does', async () => {
+    const withLink = (await renderItems()).map((item) =>
+      item.classList.contains('govuk-task-list__item--with-link'),
+    );
+
+    expect(withLink).toEqual([true, true, false, false]);
+  });
+
+  it('renders the title of a task with no address in a div, as the reference does', async () => {
+    const [, , noAddress] = await renderItems();
+    const title = noAddress.querySelector(
+      '.govuk-task-list__name-and-hint',
+    )?.firstElementChild;
+
+    expect(noAddress.querySelector('a')).toBeNull();
+    expect(title?.tagName).toBe('DIV');
+    expect(title?.textContent?.trim()).toBe('No address');
   });
 });

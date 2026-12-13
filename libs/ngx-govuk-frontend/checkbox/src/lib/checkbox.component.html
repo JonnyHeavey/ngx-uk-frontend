@@ -1,23 +1,21 @@
-<div class="govuk-checkboxes__item">
-  <input
-    class="govuk-checkboxes__input"
-    type="checkbox"
-    [class]="commonFormInput.extraClasses()"
-    [id]="inputId()"
-    [attr.disabled]="disabled() ? '' : null"
-    [attr.aria-describedby]="hint() ? inputId() + '-item-hint' : null"
-    [formControl]="ngControl.control"
-    (change)="markTouched()"
-  />
-  <label class="govuk-label govuk-checkboxes__label" [for]="inputId()">
-    {{ label() }}
-  </label>
-  @if (hint()) {
-    <div
-      class="govuk-hint govuk-checkboxes__hint"
-      [id]="inputId() + '-item-hint'"
-    >
-      {{ hint() }}
-    </div>
-  }
-</div>
+<input
+  class="govuk-checkboxes__input"
+  type="checkbox"
+  [class]="commonFormInput.extraClasses()"
+  [id]="inputId()"
+  [attr.disabled]="disabled() ? '' : null"
+  [attr.aria-describedby]="hint() ? inputId() + '-item-hint' : null"
+  [formControl]="ngControl.control"
+  (change)="markTouched()"
+/>
+<label class="govuk-label govuk-checkboxes__label" [for]="inputId()">
+  {{ label() }}
+</label>
+@if (hint()) {
+  <div
+    class="govuk-hint govuk-checkboxes__hint"
+    [id]="inputId() + '-item-hint'"
+  >
+    {{ hint() }}
+  </div>
+}
