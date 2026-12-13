@@ -117,6 +117,46 @@ describe('GovUKBreadcrumbsComponent current page', () => {
   });
 });
 
+describe('GovUKBreadcrumbsComponent item without a link', () => {
+  @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
+    template: `
+      <ngx-govuk-breadcrumbs>
+        <ngx-govuk-breadcrumb link="/" label="Home" />
+        <ngx-govuk-breadcrumb label="No address" />
+        <ngx-govuk-breadcrumb link="/x" label="Here" [current]="true" />
+      </ngx-govuk-breadcrumbs>
+    `,
+    imports: [GovUKBreadcrumbsComponent, GovUKBreadcrumbDirective],
+  })
+  class NoLinkHostComponent {}
+
+  function render(): ComponentFixture<NoLinkHostComponent> {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(NoLinkHostComponent);
+    fixture.detectChanges();
+    return fixture;
+  }
+
+  it('renders an item with no link as text, not an anchor without an href', () => {
+    const fixture = render();
+    const items = fixture.nativeElement.querySelectorAll(
+      '.govuk-breadcrumbs__list-item',
+    );
+    expect(items[1].querySelector('a')).toBeNull();
+    expect(items[1].textContent.trim()).toBe('No address');
+    expect(items[1].hasAttribute('aria-current')).toBe(false);
+    expect(items[2].getAttribute('aria-current')).toBe('page');
+    expect(fixture.nativeElement.querySelectorAll('a:not([href])').length).toBe(
+      0,
+    );
+  });
+
+  it('has no axe violations', async () => {
+    await expectNoAxeViolations(render().nativeElement);
+  });
+});
+
 describe('GovUKBreadcrumbsComponent accessibility', () => {
   it('has no axe violations for links and a current page', async () => {
     @Component({
