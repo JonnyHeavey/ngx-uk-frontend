@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  reflectComponentType,
   signal,
   viewChild,
 } from '@angular/core';
@@ -76,6 +77,16 @@ describe('CheckboxDirective', () => {
     const { checkbox } = reactive();
     expect(checkbox.hint()).toBeUndefined();
     expect(checkbox.disabled()).toBe(false);
+  });
+
+  it('declares no checked input, which no checkbox template renders', () => {
+    const inputs = reflectComponentType(TestCheckboxComponent)?.inputs.map(
+      (input) => input.propName,
+    );
+    expect(inputs).toEqual(
+      expect.arrayContaining(['label', 'inputId', 'hint', 'disabled']),
+    );
+    expect(inputs).not.toContain('checked');
   });
 
   it('injects the reactive control it is bound to', () => {

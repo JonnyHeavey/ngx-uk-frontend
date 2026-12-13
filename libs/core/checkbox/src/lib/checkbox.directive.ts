@@ -27,7 +27,6 @@ export class CheckboxDirective {
   readonly inputId = input.required<string>();
   readonly hint = input<string>();
   readonly disabled = input<boolean>(false);
-  readonly checked = input<boolean>(false);
 
   /**
    * Toggles the checkbox state between checked and unchecked.

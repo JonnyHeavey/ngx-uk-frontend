@@ -1,3 +1,4 @@
+import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { CheckboxDirective } from '@ngx-uk-frontend/core/checkbox';
@@ -15,7 +16,7 @@ import {
  */
 @Component({
   selector: 'ngx-govuk-checkbox',
-  imports: [ReactiveFormsModule],
+  imports: [NgClass, ReactiveFormsModule],
   templateUrl: './checkbox.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [
@@ -23,4 +24,13 @@ import {
     { directive: CommonFormInputDirective, inputs: inputCommonInputs },
   ],
 })
-export class GovUKCheckboxComponent extends CheckboxDirective {}
+export class GovUKCheckboxComponent extends CheckboxDirective {
+  /**
+   * Marks the bound control touched when the user ticks or unticks the box.
+   * The native accessor marks it touched only on blur, and a click does not
+   * blur the box.
+   */
+  protected markTouched(): void {
+    this.ngControl.control.markAsTouched();
+  }
+}
