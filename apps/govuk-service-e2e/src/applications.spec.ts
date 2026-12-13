@@ -194,7 +194,10 @@ test('an application the user sends joins the list first', async ({ page }) => {
   const reference =
     (await page.locator('.govuk-panel__body strong').textContent()) ?? '';
 
-  await page.getByRole('link', { name: 'Your applications' }).click();
+  await page
+    .getByRole('navigation', { name: 'Menu' })
+    .getByRole('link', { name: 'Your applications' })
+    .click();
   await signIn(page);
 
   await expect(references(page).first()).toHaveText(reference);

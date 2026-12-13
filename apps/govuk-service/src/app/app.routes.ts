@@ -94,6 +94,22 @@ export const appRoutes: Route[] = [
       ),
   },
   {
+    path: 'guidance',
+    title: pageTitle('Keeping bees: guidance'),
+    loadComponent: () =>
+      import('./pages/guidance/guidance-page.component').then(
+        (m) => m.GuidancePageComponent,
+      ),
+  },
+  {
+    path: 'cookies',
+    title: pageTitle('Cookies'),
+    loadComponent: () =>
+      import('./pages/cookies/cookies-page.component').then(
+        (m) => m.CookiesPageComponent,
+      ),
+  },
+  {
     path: '**',
     title: pageTitle('Page not found'),
     loadComponent: () =>

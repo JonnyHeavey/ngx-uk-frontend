@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  signal,
+} from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import {
   GovUKCookieBannerComponent,
@@ -10,6 +15,9 @@ import {
   GovUKFooterLinkComponent,
   GovUKFooterLinksComponent,
   GovUKFooterMetaComponent,
+  GovUKFooterNavigationComponent,
+  GovUKFooterNavigationItemComponent,
+  GovUKFooterNavigationSectionComponent,
 } from 'ngx-govuk-frontend/footer';
 import { GovUKHeaderComponent } from 'ngx-govuk-frontend/header';
 import { GovUKPhaseBannerComponent } from 'ngx-govuk-frontend/phase-banner';
@@ -18,6 +26,7 @@ import {
   GovUKServiceNavigationItemDirective,
 } from 'ngx-govuk-frontend/service-navigation';
 import { GovUKSkipLinkComponent } from 'ngx-govuk-frontend/skip-link';
+import { ApplicationStore } from './application/application.store';
 import { SERVICE_NAME } from './service-name';
 
 /**
@@ -40,22 +49,33 @@ import { SERVICE_NAME } from './service-name';
     GovUKFooterLinksComponent,
     GovUKFooterLinkComponent,
     GovUKFooterMetaComponent,
+    GovUKFooterNavigationComponent,
+    GovUKFooterNavigationSectionComponent,
+    GovUKFooterNavigationItemComponent,
   ],
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppComponent {
+  private readonly store = inject(ApplicationStore);
+
   protected readonly serviceName = SERVICE_NAME;
-  /** The user's answer to the cookie banner; `null` until they answer. */
-  protected readonly cookieChoice = signal<GovUKCookieChoice | null>(null);
-  protected readonly cookieMessageHidden = signal(false);
+  /** The user's answer to analytics cookies, kept for the session; the banner shows until there is one. */
+  protected readonly cookieChoice = this.store.cookieChoice;
+  /**
+   * Whether the confirmation of an answer given in the banner shows. It is
+   * not saved: as in the reference, it shows on the page where the user
+   * answered, until they hide it or the page reloads.
+   */
+  protected readonly cookieConfirmationShown = signal(false);
 
   /** Accepting or rejecting cookies replaces the banner with a confirmation of that choice. */
-  protected setCookieChoice(choice: GovUKCookieChoice): void {
-    this.cookieChoice.set(choice);
+  protected answerCookieBanner(choice: GovUKCookieChoice): void {
+    this.store.setCookieChoice(choice);
+    this.cookieConfirmationShown.set(true);
   }
 
-  protected hideCookieMessage(): void {
-    this.cookieMessageHidden.set(true);
+  protected hideCookieConfirmation(): void {
+    this.cookieConfirmationShown.set(false);
   }
 }

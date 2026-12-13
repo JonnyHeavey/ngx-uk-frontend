@@ -2,21 +2,21 @@
   >Skip to main content</ngx-govuk-skip-link
 >
 
-@if (!cookieMessageHidden()) {
-  @let choice = cookieChoice();
-  @if (choice === null) {
-    <ngx-govuk-cookie-banner
-      [appName]="serviceName"
-      (accept)="setCookieChoice('accepted')"
-      (reject)="setCookieChoice('rejected')"
-    />
-  } @else {
-    <ngx-govuk-cookie-confirmation
-      [appName]="serviceName"
-      [choice]="choice"
-      (hide)="hideCookieMessage()"
-    />
-  }
+@let choice = cookieChoice();
+@if (choice === null) {
+  <ngx-govuk-cookie-banner
+    [appName]="serviceName"
+    viewHref="/cookies"
+    (accept)="answerCookieBanner('accepted')"
+    (reject)="answerCookieBanner('rejected')"
+  />
+} @else if (cookieConfirmationShown()) {
+  <ngx-govuk-cookie-confirmation
+    [appName]="serviceName"
+    [choice]="choice"
+    settingsHref="/cookies"
+    (hide)="hideCookieConfirmation()"
+  />
 }
 
 <ngx-govuk-header logoLink="/" [appName]="serviceName" appLink="/" />
@@ -27,6 +27,7 @@
     label="Your applications"
     link="/applications"
   />
+  <ngx-govuk-service-navigation-item label="Guidance" link="/guidance" />
 </ngx-govuk-service-navigation>
 
 <div class="govuk-width-container">
@@ -49,6 +50,24 @@
 </div>
 
 <ngx-govuk-footer>
+  <ngx-govuk-footer-navigation>
+    <ngx-govuk-footer-navigation-section
+      title="Beekeeping licences"
+      width="one-half"
+    >
+      <ngx-govuk-footer-navigation-item href="/"
+        >Apply for a beekeeping licence</ngx-govuk-footer-navigation-item
+      >
+      <ngx-govuk-footer-navigation-item href="/applications"
+        >Your applications</ngx-govuk-footer-navigation-item
+      >
+    </ngx-govuk-footer-navigation-section>
+    <ngx-govuk-footer-navigation-section title="Help" width="one-half">
+      <ngx-govuk-footer-navigation-item href="/guidance"
+        >Keeping bees: guidance</ngx-govuk-footer-navigation-item
+      >
+    </ngx-govuk-footer-navigation-section>
+  </ngx-govuk-footer-navigation>
   <ngx-govuk-footer-links>
     <ngx-govuk-footer-link href="/cookies">Cookies</ngx-govuk-footer-link>
   </ngx-govuk-footer-links>

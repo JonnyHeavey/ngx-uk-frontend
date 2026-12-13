@@ -5,6 +5,7 @@ import {
   InjectionToken,
   signal,
 } from '@angular/core';
+import { GovUKCookieChoice } from 'ngx-govuk-frontend/cookie-banner';
 import { APPLICATION_REFERENCE } from './application-reference';
 import { ApplicationStatus } from './application-statuses';
 import {
@@ -45,6 +46,11 @@ export interface ServiceState {
   readonly lastSubmittedReference: string | null;
   /** Whether the user has signed in this session. Sign-in is simulated, so no account is kept. */
   readonly isSignedIn: boolean;
+  /**
+   * The user's answer to analytics cookies, from the cookie banner or the
+   * cookies page; `null` until they answer, which is while the banner shows.
+   */
+  readonly cookieChoice: GovUKCookieChoice | null;
 }
 
 export const INITIAL_STATE: ServiceState = {
@@ -52,6 +58,7 @@ export const INITIAL_STATE: ServiceState = {
   submittedApplications: SAMPLE_APPLICATIONS,
   lastSubmittedReference: null,
   isSignedIn: false,
+  cookieChoice: null,
 };
 
 /** The `sessionStorage` key the state is saved under. */
@@ -115,6 +122,9 @@ export class ApplicationStore {
   /** Whether the user has signed in this session. */
   readonly isSignedIn = computed(() => this.state().isSignedIn);
 
+  /** The user's answer to analytics cookies, or `null` before they answer. */
+  readonly cookieChoice = computed(() => this.state().cookieChoice);
+
   /** The sent application with the reference number, or `null` if there is none. */
   findApplication(reference: string): SubmittedApplication | null {
     return (
@@ -127,6 +137,11 @@ export class ApplicationStore {
   /** Signs the user in. Sign-in is simulated, so any email address and password are accepted. */
   signIn(): void {
     this.update({ isSignedIn: true });
+  }
+
+  /** Records the user's answer to analytics cookies, replacing any earlier one. */
+  setCookieChoice(choice: GovUKCookieChoice): void {
+    this.update({ cookieChoice: choice });
   }
 
   /** Starts an application, unless one is already in progress. */
@@ -199,7 +214,8 @@ export class ApplicationStore {
         Array.isArray(state.submittedApplications) &&
         (state.lastSubmittedReference === null ||
           typeof state.lastSubmittedReference === 'string') &&
-        typeof state.isSignedIn === 'boolean'
+        typeof state.isSignedIn === 'boolean' &&
+        isCookieChoiceOrNull(state.cookieChoice)
         ? state
         : INITIAL_STATE;
     } catch {
@@ -227,4 +243,10 @@ function isDraftOrNull(value: unknown): value is ApplicationDraft | null {
     value === null ||
     (isObject(value) && isObject((value as Partial<ApplicationDraft>).answers))
   );
+}
+
+function isCookieChoiceOrNull(
+  value: unknown,
+): value is GovUKCookieChoice | null {
+  return value === null || value === 'accepted' || value === 'rejected';
 }

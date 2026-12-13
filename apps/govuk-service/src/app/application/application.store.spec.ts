@@ -69,6 +69,10 @@ describe('ApplicationStore', () => {
       expect(store.lastSubmittedApplication()).toBeNull();
     });
 
+    it('has no answer to analytics cookies', () => {
+      expect(loadStore().cookieChoice()).toBeNull();
+    });
+
     it('is signed out', () => {
       expect(loadStore().isSignedIn()).toBe(false);
     });
@@ -218,6 +222,28 @@ describe('ApplicationStore', () => {
     });
   });
 
+  describe('setCookieChoice', () => {
+    it.each(['accepted', 'rejected'] as const)(
+      'records the answer %s',
+      (choice) => {
+        const store = loadStore();
+
+        store.setCookieChoice(choice);
+
+        expect(store.cookieChoice()).toBe(choice);
+      },
+    );
+
+    it('replaces an earlier answer', () => {
+      const store = loadStore();
+      store.setCookieChoice('accepted');
+
+      store.setCookieChoice('rejected');
+
+      expect(store.cookieChoice()).toBe('rejected');
+    });
+  });
+
   describe('findApplication', () => {
     it('finds a sample application by its reference', () => {
       expect(loadStore().findApplication('BKL-DEMO-4567')).toEqual(
@@ -269,6 +295,12 @@ describe('ApplicationStore', () => {
       loadStore().signIn();
 
       expect(loadStore().isSignedIn()).toBe(true);
+    });
+
+    it('keeps the answer to analytics cookies', () => {
+      loadStore().setCookieChoice('rejected');
+
+      expect(loadStore().cookieChoice()).toBe('rejected');
     });
 
     it('keeps a list the user has no applications in', () => {
@@ -331,6 +363,13 @@ describe('ApplicationStore', () => {
           state: { draft: { answers: {} }, isSignedIn: 'yes' },
         }),
       ],
+      [
+        'a cookie answer that is not accepted or rejected',
+        JSON.stringify({
+          version: 1,
+          state: { draft: { answers: {} }, cookieChoice: 'yes' },
+        }),
+      ],
     ])('starts a new session from %s', (_case, saved) => {
       sessionStorage.setItem(STATE_STORAGE_KEY, saved);
 
@@ -340,6 +379,7 @@ describe('ApplicationStore', () => {
       expect(store.taskStatus('about-you')).toBe('not-started');
       expect(store.submittedApplications()).toEqual(SAMPLE_APPLICATIONS);
       expect(store.isSignedIn()).toBe(false);
+      expect(store.cookieChoice()).toBeNull();
     });
   });
 
