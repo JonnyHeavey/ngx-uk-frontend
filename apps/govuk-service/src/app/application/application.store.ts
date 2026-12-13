@@ -5,12 +5,31 @@ import {
   InjectionToken,
   signal,
 } from '@angular/core';
-import { TaskAnswers, TaskId, TaskStatus } from './application-tasks';
+import { APPLICATION_REFERENCE } from './application-reference';
+import {
+  APPLICATION_TASKS,
+  TaskAnswers,
+  TaskId,
+  TaskStatus,
+} from './application-tasks';
 
 /** The application the user is filling in. */
 export interface ApplicationDraft {
   /** The saved answers of each task the user has completed. */
   readonly answers: Partial<TaskAnswers>;
+}
+
+/** Where a sent application has reached. */
+export type ApplicationStatus = 'submitted';
+
+/** An application the user has sent, with every answer it was sent with. */
+export interface SubmittedApplication {
+  /** The reference number the confirmation page shows, unique to the application. */
+  readonly reference: string;
+  /** When the user sent it, as an ISO 8601 timestamp. */
+  readonly submittedAt: string;
+  readonly status: ApplicationStatus;
+  readonly answers: TaskAnswers;
 }
 
 /**
@@ -21,9 +40,14 @@ export interface ApplicationDraft {
 export interface ServiceState {
   /** The application in progress; `null` until the user opens the task list. */
   readonly draft: ApplicationDraft | null;
+  /** The applications the user has sent this session, oldest first. */
+  readonly submittedApplications: readonly SubmittedApplication[];
 }
 
-export const INITIAL_STATE: ServiceState = { draft: null };
+export const INITIAL_STATE: ServiceState = {
+  draft: null,
+  submittedApplications: [],
+};
 
 /** The `sessionStorage` key the state is saved under. */
 export const STATE_STORAGE_KEY = 'beekeeping-licence-service';
@@ -49,6 +73,7 @@ export const STATE_STORAGE = new InjectionToken<Storage>('STATE_STORAGE', {
 @Injectable({ providedIn: 'root' })
 export class ApplicationStore {
   private readonly storage = inject(STATE_STORAGE);
+  private readonly newReference = inject(APPLICATION_REFERENCE);
   private readonly state = signal<ServiceState>(this.load());
 
   /** The application in progress, or `null` before the user opens the task list. */
@@ -56,6 +81,30 @@ export class ApplicationStore {
 
   /** Whether an application is in progress. */
   readonly isApplicationStarted = computed(() => this.draft() !== null);
+
+  /**
+   * The answers of the application in progress once every task is completed,
+   * which is when the user can check and send them; `null` before that.
+   */
+  readonly completedAnswers = computed<TaskAnswers | null>(() => {
+    const answers = this.draft()?.answers;
+    if (answers === undefined) {
+      return null;
+    }
+    return APPLICATION_TASKS.every(({ id }) => answers[id] !== undefined)
+      ? (answers as TaskAnswers)
+      : null;
+  });
+
+  /** The applications the user has sent this session, oldest first. */
+  readonly submittedApplications = computed(
+    () => this.state().submittedApplications,
+  );
+
+  /** The application the user sent last, or `null` before they send one. */
+  readonly lastSubmittedApplication = computed(
+    () => this.submittedApplications().at(-1) ?? null,
+  );
 
   /** Starts an application, unless one is already in progress. */
   startApplication(): void {
@@ -74,6 +123,30 @@ export class ApplicationStore {
   saveAnswers<K extends TaskId>(task: K, answers: TaskAnswers[K]): void {
     const current = this.draft()?.answers ?? {};
     this.update({ draft: { answers: { ...current, [task]: answers } } });
+  }
+
+  /**
+   * Sends the application in progress once every task is completed: it joins
+   * the submitted applications with a new reference number, and no
+   * application is in progress after it. Returns the sent application, or
+   * `null`, changing nothing, while a task is not completed.
+   */
+  submitApplication(): SubmittedApplication | null {
+    const answers = this.completedAnswers();
+    if (answers === null) {
+      return null;
+    }
+    const application: SubmittedApplication = {
+      reference: this.newReference(),
+      submittedAt: new Date().toISOString(),
+      status: 'submitted',
+      answers,
+    };
+    this.update({
+      draft: null,
+      submittedApplications: [...this.submittedApplications(), application],
+    });
+    return application;
   }
 
   /** The status the task list shows for a task. */
@@ -98,7 +171,10 @@ export class ApplicationStore {
         return INITIAL_STATE;
       }
       const state = { ...INITIAL_STATE, ...parsed.state };
-      return isDraftOrNull(state.draft) ? state : INITIAL_STATE;
+      return isDraftOrNull(state.draft) &&
+        Array.isArray(state.submittedApplications)
+        ? state
+        : INITIAL_STATE;
     } catch {
       // Storage the browser blocks, or a saved value that is not JSON, starts a new session.
       return INITIAL_STATE;

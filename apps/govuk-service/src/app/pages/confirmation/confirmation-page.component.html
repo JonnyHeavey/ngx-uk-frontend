@@ -1,0 +1,34 @@
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    @if (application(); as application) {
+      <ngx-govuk-panel title="Application submitted">
+        Your reference number<br /><strong>{{ application.reference }}</strong>
+      </ngx-govuk-panel>
+
+      <p class="govuk-body">
+        We have sent a confirmation email to
+        <strong>{{ application.answers['about-you'].email }}</strong>.
+      </p>
+    }
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+
+    <p class="govuk-body">
+      A bee inspector will check your application. They may contact you to
+      arrange a visit to your apiary.
+    </p>
+
+    <p class="govuk-body">
+      We will tell you our decision within 20 working days.
+    </p>
+
+    <ngx-govuk-button-group>
+      <ngx-govuk-button (click)="applyAgain()"
+        >Apply for another apiary</ngx-govuk-button
+      >
+      <a class="govuk-link" [routerLink]="startPath"
+        >Return to the start page</a
+      >
+    </ngx-govuk-button-group>
+  </div>
+</div>

@@ -25,7 +25,6 @@ import {
   ApiaryRegion,
   ApiaryType,
 } from '../../application/answer-options';
-import { TASK_LIST_PATH } from '../../application/application-tasks';
 import { ApplicationStore } from '../../application/application.store';
 import {
   postcodeAnswer,
@@ -34,6 +33,7 @@ import {
 } from '../../question-page/answer-validators';
 import { QuestionErrorSummaryComponent } from '../../question-page/question-error-summary.component';
 import { injectQuestionErrors } from '../../question-page/question-errors';
+import { injectReturnPath } from '../../question-page/return-path';
 
 const FEWEST_HIVES = 1;
 const MOST_HIVES = 500;
@@ -60,7 +60,8 @@ export class ApiaryPageComponent {
   private readonly router = inject(Router);
   private readonly saved = this.store.answers('apiary');
 
-  protected readonly taskListPath = TASK_LIST_PATH;
+  /** The task list, or the check-answers page when the user came to change an answer. */
+  protected readonly returnPath = injectReturnPath();
   protected readonly apiaryTypes = APIARY_TYPES;
   protected readonly regionOptions: GovUKSelectOption[] = [
     { value: '', label: 'Choose a region' },
@@ -147,7 +148,7 @@ export class ApiaryPageComponent {
       apiaryType,
       hiveCount: Number(hiveCount.trim()),
     });
-    void this.router.navigateByUrl(TASK_LIST_PATH);
+    void this.router.navigateByUrl(this.returnPath);
   }
 }
 

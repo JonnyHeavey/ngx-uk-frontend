@@ -13,11 +13,11 @@ import { GovUKDetailsComponent } from 'ngx-govuk-frontend/details';
 import { GovUKFileUploadComponent } from 'ngx-govuk-frontend/file-upload';
 import { GovUKFormGroupComponent } from 'ngx-govuk-frontend/form-group';
 import { GovUKWarningTextComponent } from 'ngx-govuk-frontend/warning-text';
-import { TASK_LIST_PATH } from '../../application/application-tasks';
 import { ApplicationStore } from '../../application/application.store';
 import { requiredAnswer } from '../../question-page/answer-validators';
 import { QuestionErrorSummaryComponent } from '../../question-page/question-error-summary.component';
 import { injectQuestionErrors } from '../../question-page/question-errors';
+import { injectReturnPath } from '../../question-page/return-path';
 
 const ACCEPTED_EXTENSIONS = ['.pdf', '.jpg', '.jpeg', '.png'] as const;
 const MOST_MEGABYTES = 10;
@@ -46,7 +46,8 @@ export class DocumentsPageComponent {
   private readonly store = inject(ApplicationStore);
   private readonly router = inject(Router);
 
-  protected readonly taskListPath = TASK_LIST_PATH;
+  /** The task list, or the check-answers page when the user came to change an answer. */
+  protected readonly returnPath = injectReturnPath();
   protected readonly sitePlanHint = `The file must be a PDF, JPG or PNG and smaller than ${MOST_MEGABYTES}MB`;
   /** The name of the site plan uploaded earlier, or `undefined` before one is. */
   protected readonly uploadedFileName =
@@ -75,7 +76,7 @@ export class DocumentsPageComponent {
       return;
     }
     this.store.saveAnswers('documents', { sitePlanFileName });
-    void this.router.navigateByUrl(TASK_LIST_PATH);
+    void this.router.navigateByUrl(this.returnPath);
   }
 }
 

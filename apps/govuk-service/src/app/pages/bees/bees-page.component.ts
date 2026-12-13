@@ -24,10 +24,7 @@ import {
   BeekeepingExperience,
   BeeSpecies,
 } from '../../application/answer-options';
-import {
-  BeesAnswers,
-  TASK_LIST_PATH,
-} from '../../application/application-tasks';
+import { BeesAnswers } from '../../application/application-tasks';
 import { ApplicationStore } from '../../application/application.store';
 import {
   anyTicked,
@@ -35,6 +32,7 @@ import {
 } from '../../question-page/answer-validators';
 import { QuestionErrorSummaryComponent } from '../../question-page/question-error-summary.component';
 import { injectQuestionErrors } from '../../question-page/question-errors';
+import { injectReturnPath } from '../../question-page/return-path';
 
 type YesOrNo = 'yes' | 'no';
 
@@ -62,7 +60,8 @@ export class BeesPageComponent {
   private readonly router = inject(Router);
   private readonly saved = this.store.answers('bees');
 
-  protected readonly taskListPath = TASK_LIST_PATH;
+  /** The task list, or the check-answers page when the user came to change an answer. */
+  protected readonly returnPath = injectReturnPath();
   protected readonly beeSpecies = BEE_SPECIES;
   protected readonly experienceOptions = BEEKEEPING_EXPERIENCE;
   protected readonly mostInspectionDetailCharacters =
@@ -125,7 +124,7 @@ export class BeesPageComponent {
       return;
     }
     this.store.saveAnswers('bees', answers);
-    void this.router.navigateByUrl(TASK_LIST_PATH);
+    void this.router.navigateByUrl(this.returnPath);
   }
 }
 

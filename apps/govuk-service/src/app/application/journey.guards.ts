@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { TASK_LIST_PATH } from './application-tasks';
+import { START_PATH, TASK_LIST_PATH } from './application-tasks';
 import { ApplicationStore } from './application.store';
 
 /**
@@ -22,4 +22,22 @@ export function redirectUnless(
 export const applicationStartedGuard = redirectUnless(
   (store) => store.isApplicationStarted(),
   TASK_LIST_PATH,
+);
+
+/**
+ * Guards the check-answers page: opened while a task is not completed, it
+ * sends the user to the task list to finish it.
+ */
+export const everyTaskCompletedGuard = redirectUnless(
+  (store) => store.completedAnswers() !== null,
+  TASK_LIST_PATH,
+);
+
+/**
+ * Guards the confirmation page: opened with no application sent this
+ * session, it sends the user to the start page.
+ */
+export const applicationSubmittedGuard = redirectUnless(
+  (store) => store.lastSubmittedApplication() !== null,
+  START_PATH,
 );

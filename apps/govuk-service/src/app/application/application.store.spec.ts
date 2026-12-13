@@ -1,5 +1,7 @@
 import { TestBed } from '@angular/core/testing';
-import { AboutYouAnswers } from './application-tasks';
+import { SAMPLE_ANSWERS } from '../testing/sample-answers';
+import { APPLICATION_REFERENCE } from './application-reference';
+import { AboutYouAnswers, TaskId } from './application-tasks';
 import {
   ApplicationStore,
   STATE_STORAGE,
@@ -18,6 +20,28 @@ function loadStore(): ApplicationStore {
   return TestBed.inject(ApplicationStore);
 }
 
+/** A store whose applications get the given reference numbers, in order. */
+function loadStoreWithReferences(...references: string[]): ApplicationStore {
+  TestBed.resetTestingModule();
+  TestBed.configureTestingModule({
+    providers: [
+      {
+        provide: APPLICATION_REFERENCE,
+        useValue: () => references.shift() ?? 'NO-MORE-REFERENCES',
+      },
+    ],
+  });
+  return TestBed.inject(ApplicationStore);
+}
+
+function complete(store: ApplicationStore, ...tasks: TaskId[]): void {
+  for (const task of tasks) {
+    store.saveAnswers(task, SAMPLE_ANSWERS[task]);
+  }
+}
+
+const EVERY_TASK: TaskId[] = ['about-you', 'apiary', 'bees', 'documents'];
+
 describe('ApplicationStore', () => {
   beforeEach(() => sessionStorage.clear());
 
@@ -31,6 +55,96 @@ describe('ApplicationStore', () => {
 
     it('shows every task as not started', () => {
       expect(loadStore().taskStatus('about-you')).toBe('not-started');
+    });
+
+    it('has no submitted applications', () => {
+      const store = loadStore();
+
+      expect(store.submittedApplications()).toEqual([]);
+      expect(store.lastSubmittedApplication()).toBeNull();
+    });
+  });
+
+  describe('completedAnswers', () => {
+    it('is null before the application has started', () => {
+      expect(loadStore().completedAnswers()).toBeNull();
+    });
+
+    it('is null while one task is not completed', () => {
+      const store = loadStore();
+      complete(store, 'about-you', 'apiary', 'bees');
+
+      expect(store.completedAnswers()).toBeNull();
+    });
+
+    it('holds every answer once every task is completed', () => {
+      const store = loadStore();
+      complete(store, ...EVERY_TASK);
+
+      expect(store.completedAnswers()).toEqual(SAMPLE_ANSWERS);
+    });
+  });
+
+  describe('submitApplication', () => {
+    it('changes nothing and returns null while one task is not completed', () => {
+      const store = loadStoreWithReferences('BKL-AAAA-AAAA');
+      complete(store, 'about-you', 'apiary', 'bees');
+
+      expect(store.submitApplication()).toBeNull();
+
+      expect(store.submittedApplications()).toEqual([]);
+      expect(store.taskStatus('about-you')).toBe('completed');
+    });
+
+    it('changes nothing and returns null before the application has started', () => {
+      const store = loadStoreWithReferences('BKL-AAAA-AAAA');
+
+      expect(store.submitApplication()).toBeNull();
+
+      expect(store.submittedApplications()).toEqual([]);
+    });
+
+    it('sends the answers with a new reference number and the status submitted', () => {
+      const store = loadStoreWithReferences('BKL-AAAA-AAAA');
+      complete(store, ...EVERY_TASK);
+      const before = Date.now();
+
+      const application = store.submitApplication();
+
+      expect(application).toEqual({
+        reference: 'BKL-AAAA-AAAA',
+        submittedAt: expect.any(String),
+        status: 'submitted',
+        answers: SAMPLE_ANSWERS,
+      });
+      const submittedAt = Date.parse(application?.submittedAt ?? '');
+      expect(submittedAt).toBeGreaterThanOrEqual(before);
+      expect(submittedAt).toBeLessThanOrEqual(Date.now());
+      expect(store.lastSubmittedApplication()).toEqual(application);
+    });
+
+    it('leaves no application in progress', () => {
+      const store = loadStoreWithReferences('BKL-AAAA-AAAA');
+      complete(store, ...EVERY_TASK);
+
+      store.submitApplication();
+
+      expect(store.isApplicationStarted()).toBe(false);
+      expect(store.taskStatus('about-you')).toBe('not-started');
+    });
+
+    it('adds a later application after the earlier ones', () => {
+      const store = loadStoreWithReferences('BKL-AAAA-AAAA', 'BKL-BBBB-BBBB');
+      complete(store, ...EVERY_TASK);
+      store.submitApplication();
+      complete(store, ...EVERY_TASK);
+
+      store.submitApplication();
+
+      expect(
+        store.submittedApplications().map(({ reference }) => reference),
+      ).toEqual(['BKL-AAAA-AAAA', 'BKL-BBBB-BBBB']);
+      expect(store.lastSubmittedApplication()?.reference).toBe('BKL-BBBB-BBBB');
     });
   });
 
@@ -95,6 +209,29 @@ describe('ApplicationStore', () => {
       expect(after.answers('about-you')).toEqual(ABOUT_YOU);
     });
 
+    it('keeps the submitted applications', () => {
+      const before = loadStore();
+      complete(before, ...EVERY_TASK);
+      const application = before.submitApplication();
+
+      const after = loadStore();
+
+      expect(after.submittedApplications()).toEqual([application]);
+      expect(after.isApplicationStarted()).toBe(false);
+    });
+
+    it('reads a draft saved before submissions were remembered', () => {
+      sessionStorage.setItem(
+        STATE_STORAGE_KEY,
+        JSON.stringify({ version: 1, state: { draft: { answers: {} } } }),
+      );
+
+      const store = loadStore();
+
+      expect(store.isApplicationStarted()).toBe(true);
+      expect(store.submittedApplications()).toEqual([]);
+    });
+
     it('keeps an application started with no answers', () => {
       loadStore().startApplication();
 
@@ -113,6 +250,13 @@ describe('ApplicationStore', () => {
         'a draft with no answers object',
         JSON.stringify({ version: 1, state: { draft: 'started' } }),
       ],
+      [
+        'submitted applications that are not a list',
+        JSON.stringify({
+          version: 1,
+          state: { draft: { answers: {} }, submittedApplications: {} },
+        }),
+      ],
     ])('starts a new session from %s', (_case, saved) => {
       sessionStorage.setItem(STATE_STORAGE_KEY, saved);
 
@@ -120,6 +264,7 @@ describe('ApplicationStore', () => {
 
       expect(store.draft()).toBeNull();
       expect(store.taskStatus('about-you')).toBe('not-started');
+      expect(store.submittedApplications()).toEqual([]);
     });
   });
 

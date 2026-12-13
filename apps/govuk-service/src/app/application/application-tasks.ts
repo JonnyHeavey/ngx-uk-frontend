@@ -74,8 +74,22 @@ export const APPLICATION_TASKS: readonly ApplicationTask[] = [
   { id: 'documents', title: 'Site plan', path: '/apply/documents' },
 ];
 
+/** The address of the start page, where the journey begins. */
+export const START_PATH = '/';
+
 /** The address of the task list, where every question page returns. */
 export const TASK_LIST_PATH = '/apply';
 
 /** The address of the check-answers page, which opens once every task is completed. */
 export const CHECK_ANSWERS_PATH = '/apply/check-answers';
+
+/** The address of the page that confirms the application was sent. */
+export const CONFIRMATION_PATH = '/apply/confirmation';
+
+/**
+ * The address of a task's question page opened from the check-answers page:
+ * saving it returns there instead of to the task list.
+ */
+export function changeAnswersPath(task: ApplicationTask): string {
+  return `${task.path}/change`;
+}

@@ -1,5 +1,11 @@
 import { Route } from '@angular/router';
-import { applicationStartedGuard } from './application/journey.guards';
+import { CHECK_ANSWERS_PATH } from './application/application-tasks';
+import {
+  applicationStartedGuard,
+  applicationSubmittedGuard,
+  everyTaskCompletedGuard,
+} from './application/journey.guards';
+import { returnTo } from './question-page/return-path';
 import { pageTitle, SERVICE_NAME } from './service-name';
 
 /** One lazy standalone route per page of the service; the last entry catches unknown addresses. */
@@ -22,40 +28,40 @@ export const appRoutes: Route[] = [
         (m) => m.TaskListPageComponent,
       ),
   },
+  ...questionRoutes('apply/about-you', 'About you', () =>
+    import('./pages/about-you/about-you-page.component').then(
+      (m) => m.AboutYouPageComponent,
+    ),
+  ),
+  ...questionRoutes('apply/apiary', 'Your apiary', () =>
+    import('./pages/apiary/apiary-page.component').then(
+      (m) => m.ApiaryPageComponent,
+    ),
+  ),
+  ...questionRoutes('apply/bees', 'Your bees', () =>
+    import('./pages/bees/bees-page.component').then((m) => m.BeesPageComponent),
+  ),
+  ...questionRoutes('apply/documents', 'Upload a site plan', () =>
+    import('./pages/documents/documents-page.component').then(
+      (m) => m.DocumentsPageComponent,
+    ),
+  ),
   {
-    path: 'apply/about-you',
-    title: pageTitle('About you'),
-    canActivate: [applicationStartedGuard],
+    path: 'apply/check-answers',
+    title: pageTitle('Check your answers'),
+    canActivate: [everyTaskCompletedGuard],
     loadComponent: () =>
-      import('./pages/about-you/about-you-page.component').then(
-        (m) => m.AboutYouPageComponent,
+      import('./pages/check-answers/check-answers-page.component').then(
+        (m) => m.CheckAnswersPageComponent,
       ),
   },
   {
-    path: 'apply/apiary',
-    title: pageTitle('Your apiary'),
-    canActivate: [applicationStartedGuard],
+    path: 'apply/confirmation',
+    title: pageTitle('Application submitted'),
+    canActivate: [applicationSubmittedGuard],
     loadComponent: () =>
-      import('./pages/apiary/apiary-page.component').then(
-        (m) => m.ApiaryPageComponent,
-      ),
-  },
-  {
-    path: 'apply/bees',
-    title: pageTitle('Your bees'),
-    canActivate: [applicationStartedGuard],
-    loadComponent: () =>
-      import('./pages/bees/bees-page.component').then(
-        (m) => m.BeesPageComponent,
-      ),
-  },
-  {
-    path: 'apply/documents',
-    title: pageTitle('Upload a site plan'),
-    canActivate: [applicationStartedGuard],
-    loadComponent: () =>
-      import('./pages/documents/documents-page.component').then(
-        (m) => m.DocumentsPageComponent,
+      import('./pages/confirmation/confirmation-page.component').then(
+        (m) => m.ConfirmationPageComponent,
       ),
   },
   {
@@ -67,3 +73,24 @@ export const appRoutes: Route[] = [
       ),
   },
 ];
+
+/**
+ * The two routes of a question page: the one the task list links to, and the
+ * one a "Change" link on the check-answers page opens, which returns there
+ * once saved.
+ */
+function questionRoutes(
+  path: string,
+  page: string,
+  loadComponent: Route['loadComponent'],
+): Route[] {
+  const route: Route = {
+    title: pageTitle(page),
+    canActivate: [applicationStartedGuard],
+    loadComponent,
+  };
+  return [
+    { ...route, path },
+    { ...route, path: `${path}/change`, data: returnTo(CHECK_ANSWERS_PATH) },
+  ];
+}

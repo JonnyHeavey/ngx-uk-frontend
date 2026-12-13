@@ -3,7 +3,9 @@ import { Title } from '@angular/platform-browser';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { appRoutes } from '../../app.routes';
+import { APPLICATION_TASKS } from '../../application/application-tasks';
 import { ApplicationStore } from '../../application/application.store';
+import { SAMPLE_ANSWERS } from '../../testing/sample-answers';
 import { AboutYouPageComponent } from './about-you-page.component';
 
 describe('AboutYouPageComponent', () => {
@@ -220,6 +222,26 @@ describe('AboutYouPageComponent', () => {
       await submitValidAnswers();
 
       expect(TestBed.inject(Router).url).toBe('/apply');
+    });
+  });
+
+  describe('opened to change an answer', () => {
+    it('saves the changed answer and returns to check answers', async () => {
+      for (const { id } of APPLICATION_TASKS) {
+        store.saveAnswers(id, SAMPLE_ANSWERS[id]);
+      }
+      harness = await RouterTestingHarness.create();
+      await harness.navigateByUrl(
+        '/apply/about-you/change',
+        AboutYouPageComponent,
+      );
+      const page = harness.routeNativeElement as HTMLElement;
+      fill(page, 'full-name', 'Ada King');
+
+      await submit(page);
+
+      expect(store.answers('about-you')?.fullName).toBe('Ada King');
+      expect(TestBed.inject(Router).url).toBe('/apply/check-answers');
     });
   });
 

@@ -94,3 +94,34 @@ export async function completeEveryTask(page: Page): Promise<void> {
   await chooseSitePlan(page);
   await saveAndContinue(page);
 }
+
+/** From the task list with every task completed, opens the check-answers page. */
+export async function openCheckAnswers(page: Page): Promise<void> {
+  await page.getByRole('link', { name: 'Check your answers' }).click();
+  await expect(
+    page.getByRole('heading', {
+      level: 1,
+      name: 'Check your answers before sending your application',
+    }),
+  ).toBeVisible();
+}
+
+/** On the check-answers page, accepts the declaration and sends the application. */
+export async function acceptAndSend(page: Page): Promise<void> {
+  await page
+    .getByLabel('I confirm that the information I have given is correct')
+    .check();
+  await page.getByRole('button', { name: 'Accept and send' }).click();
+}
+
+/** Walks the whole journey from the start page to the confirmation page. */
+export async function submitApplication(page: Page): Promise<void> {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Start now' }).click();
+  await completeEveryTask(page);
+  await openCheckAnswers(page);
+  await acceptAndSend(page);
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Application submitted' }),
+  ).toBeVisible();
+}

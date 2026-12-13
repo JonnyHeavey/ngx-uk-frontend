@@ -15,7 +15,6 @@ import {
 import { GovUKFieldsetComponent } from 'ngx-govuk-frontend/fieldset';
 import { GovUKFormGroupComponent } from 'ngx-govuk-frontend/form-group';
 import { GovUKTextInputComponent } from 'ngx-govuk-frontend/text-input';
-import { TASK_LIST_PATH } from '../../application/application-tasks';
 import { ApplicationStore } from '../../application/application.store';
 import {
   emailAnswer,
@@ -23,6 +22,7 @@ import {
 } from '../../question-page/answer-validators';
 import { QuestionErrorSummaryComponent } from '../../question-page/question-error-summary.component';
 import { injectQuestionErrors } from '../../question-page/question-errors';
+import { injectReturnPath } from '../../question-page/return-path';
 
 const DATE_OF_BIRTH_ID = 'date-of-birth';
 const DATE_PARTS = ['day', 'month', 'year'] as const;
@@ -48,7 +48,8 @@ export class AboutYouPageComponent {
   private readonly router = inject(Router);
   private readonly saved = this.store.answers('about-you');
 
-  protected readonly taskListPath = TASK_LIST_PATH;
+  /** The task list, or the check-answers page when the user came to change an answer. */
+  protected readonly returnPath = injectReturnPath();
   protected readonly earliestDateOfBirth = EARLIEST_DATE_OF_BIRTH;
   /** A date of birth must be in the past, so the latest is yesterday. */
   protected readonly latestDateOfBirth = localIsoDate(daysAgo(1));
@@ -100,7 +101,7 @@ export class AboutYouPageComponent {
       email: email.trim(),
       dateOfBirth,
     });
-    void this.router.navigateByUrl(TASK_LIST_PATH);
+    void this.router.navigateByUrl(this.returnPath);
   }
 }
 
