@@ -29,9 +29,11 @@ import {
 <ngx-govuk-breadcrumbs>
   <ngx-govuk-breadcrumb link="/" label="Home" />
   <ngx-govuk-breadcrumb link="/section" label="Section" />
-  <ngx-govuk-breadcrumb label="Current Page" />
+  <ngx-govuk-breadcrumb link="/section/page" label="Current Page" [current]="true" />
 </ngx-govuk-breadcrumbs>
 ```
+
+A breadcrumb with `[current]="true"` renders its label as text, not a link, on a list item marked `aria-current="page"`.
 
 ### Dynamic example
 
@@ -50,3 +52,13 @@ breadcrumbs = [
   { text: 'Current Page', link: '/section/page' },
 ];
 ```
+
+## Inputs
+
+### GovUKBreadcrumbDirective
+
+| Name      | Type                       | Default | Description                                                         |
+| --------- | -------------------------- | ------- | ------------------------------------------------------------------- |
+| `label`   | `string`                   |         | Required. The text of the breadcrumb.                               |
+| `link`    | `RouterLink['routerLink']` |         | The router link of the breadcrumb.                                  |
+| `current` | `boolean`                  | `false` | Marks the breadcrumb as the current page: text with `aria-current`. |

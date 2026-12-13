@@ -15,6 +15,7 @@ import { GovUKSelectComponent } from './select.component';
 import {
   ChangeDetectionStrategy,
   Component,
+  reflectComponentType,
   signal,
   Type,
   viewChild,
@@ -322,5 +323,46 @@ describe('GovUKSelectComponent outside a form group', () => {
     const element = fixture.nativeElement.querySelector('select.govuk-select');
     expect(element.hasAttribute('aria-describedby')).toBe(false);
     expect(element.hasAttribute('aria-invalid')).toBe(false);
+  });
+});
+
+describe('GovUKSelectComponent inputs', () => {
+  @Component({
+    imports: [GovUKSelectComponent, ReactiveFormsModule],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: `<ngx-govuk-select
+      [formControl]="control"
+      [options]="options"
+      autocomplete="country-name"
+      extraClasses="govuk-!-width-one-half custom-class"
+    />`,
+  })
+  class AttributesHostComponent {
+    readonly control = new FormControl('1');
+    readonly options = [{ label: 'One', value: '1' }];
+  }
+
+  function renderSelect(): HTMLSelectElement {
+    const fixture = TestBed.createComponent(AttributesHostComponent);
+    fixture.detectChanges();
+    return fixture.nativeElement.querySelector('select.govuk-select');
+  }
+
+  it('sets autocomplete on the select', () => {
+    expect(renderSelect().getAttribute('autocomplete')).toBe('country-name');
+  });
+
+  it('adds extraClasses to the select', () => {
+    const select = renderSelect();
+    expect(select.classList).toContain('govuk-!-width-one-half');
+    expect(select.classList).toContain('custom-class');
+  });
+
+  it('declares no disabled input; the bound control disables the select', () => {
+    // Its host directives add autocomplete, extraClasses and inputId.
+    const inputs = reflectComponentType(GovUKSelectComponent)?.inputs.map(
+      (input) => input.propName,
+    );
+    expect(inputs).toEqual(['options']);
   });
 });

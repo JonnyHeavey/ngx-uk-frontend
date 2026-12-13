@@ -13,8 +13,8 @@ import {
   injectControlState,
   injectFieldAria,
   injectNgControl,
+  inputCommonInputsWithoutAutocomplete,
 } from '@ngx-uk-frontend/core/form-utils';
-import { inputCommonInputs } from 'ngx-govuk-frontend/form-utils';
 
 /**
  * This component implements the GOV.UK Design System file upload component.
@@ -32,7 +32,10 @@ import { inputCommonInputs } from 'ngx-govuk-frontend/form-utils';
   templateUrl: './file-upload.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [
-    { directive: CommonFormInputDirective, inputs: inputCommonInputs },
+    {
+      directive: CommonFormInputDirective,
+      inputs: inputCommonInputsWithoutAutocomplete,
+    },
   ],
 })
 export class GovUKFileUploadComponent implements ControlValueAccessor {

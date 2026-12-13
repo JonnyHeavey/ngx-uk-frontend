@@ -20,6 +20,7 @@ import {
   CommonFormInputDirective,
   injectNgControl,
   inputCommonInputs,
+  inputCommonInputsWithoutAutocomplete,
   ValueAccessorDirective,
 } from '../index';
 
@@ -163,6 +164,13 @@ describe('CommonFormInputDirective', () => {
   it('lists autocomplete, extraClasses and inputId as its shared inputs', () => {
     expect(inputCommonInputs).toEqual([
       'autocomplete',
+      'extraClasses',
+      'inputId',
+    ]);
+  });
+
+  it('lists the shared inputs less autocomplete for controls the browser does not autofill', () => {
+    expect(inputCommonInputsWithoutAutocomplete).toEqual([
       'extraClasses',
       'inputId',
     ]);

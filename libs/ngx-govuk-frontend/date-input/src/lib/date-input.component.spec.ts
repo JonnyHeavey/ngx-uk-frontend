@@ -19,6 +19,7 @@ import { By } from '@angular/platform-browser';
 import { GovUKFieldsetComponent } from 'ngx-govuk-frontend/fieldset';
 import { Observable, Subscription } from 'rxjs';
 import { expectNoAxeViolations } from '../../../src/testing/axe';
+import { expectNoInput } from '../../../src/testing/inputs';
 import { createZonelessFixture } from '../../../src/testing/zoneless';
 import { DateInputParts } from './date-input-validation';
 import { GovUKDateInputComponent } from './date-input.component';
@@ -578,5 +579,15 @@ describe('GovUKDateInputComponent outside a fieldset', () => {
     ) as NodeListOf<HTMLInputElement>;
     expect(Array.from(inputs, (input) => input.value)).toEqual(['', '', '']);
     expect(control.errors).toEqual({ invalidDate: true });
+  });
+});
+
+describe('GovUKDateInputComponent inputs', () => {
+  it('declares no autocomplete input, which one value cannot give the three fields', () => {
+    expectNoInput(
+      GovUKDateInputComponent,
+      'ngx-govuk-date-input',
+      'autocomplete',
+    );
   });
 });

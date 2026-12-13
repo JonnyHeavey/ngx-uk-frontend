@@ -1,15 +1,16 @@
+import { NgClass } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   contentChildren,
 } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
-import { CommonFormInputDirective } from '@ngx-uk-frontend/core/form-utils';
-import { RadioDirective } from '@ngx-uk-frontend/core/radio';
 import {
-  inputCommonInputs,
-  ValueAccessorDirective,
-} from 'ngx-govuk-frontend/form-utils';
+  CommonFormInputDirective,
+  inputCommonInputsWithoutAutocomplete,
+} from '@ngx-uk-frontend/core/form-utils';
+import { RadioDirective } from '@ngx-uk-frontend/core/radio';
+import { ValueAccessorDirective } from 'ngx-govuk-frontend/form-utils';
 import { GovUKRadioOptionDirective } from './radio-option.directive';
 
 /**
@@ -29,12 +30,15 @@ import { GovUKRadioOptionDirective } from './radio-option.directive';
  */
 @Component({
   selector: 'ngx-govuk-radio-group',
-  imports: [ReactiveFormsModule],
+  imports: [NgClass, ReactiveFormsModule],
   templateUrl: './radio-group.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [
     ValueAccessorDirective,
-    { directive: CommonFormInputDirective, inputs: inputCommonInputs },
+    {
+      directive: CommonFormInputDirective,
+      inputs: inputCommonInputsWithoutAutocomplete,
+    },
   ],
 })
 export class GovUKRadioGroupComponent extends RadioDirective {

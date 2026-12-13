@@ -44,3 +44,15 @@ export class ExampleComponent {}
   </ngx-govuk-accordion-item>
 </ngx-govuk-accordion>
 ```
+
+### A section open when the page loads
+
+```html
+<ngx-govuk-accordion id="accordion-expanded">
+  <ngx-govuk-accordion-item itemId="section-1" heading="Section 1" expanded>
+    <p>This section is open when the accordion first renders.</p>
+  </ngx-govuk-accordion-item>
+</ngx-govuk-accordion>
+```
+
+An item marked `expanded` is open when the accordion first renders, and the user can close it. The accordion's `initialExpanded` input names items to open in the same way, by `itemId`.

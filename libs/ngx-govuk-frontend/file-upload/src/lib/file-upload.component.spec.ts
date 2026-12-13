@@ -11,6 +11,7 @@ import {
 import { By } from '@angular/platform-browser';
 import { GovUKFormGroupComponent } from 'ngx-govuk-frontend/form-group';
 import { expectNoAxeViolations } from '../../../src/testing/axe';
+import { expectNoInput } from '../../../src/testing/inputs';
 import { createZonelessFixture } from '../../../src/testing/zoneless';
 import { GovUKFileUploadComponent } from './file-upload.component';
 
@@ -359,5 +360,15 @@ describe('GovUKFileUploadComponent outside a form group', () => {
     const input = nativeInput(fixture);
     expect(input.hasAttribute('aria-describedby')).toBe(false);
     expect(input.hasAttribute('aria-invalid')).toBe(false);
+  });
+});
+
+describe('GovUKFileUploadComponent inputs', () => {
+  it('declares no autocomplete input, which a file input does not use', () => {
+    expectNoInput(
+      GovUKFileUploadComponent,
+      'ngx-govuk-file-upload',
+      'autocomplete',
+    );
   });
 });

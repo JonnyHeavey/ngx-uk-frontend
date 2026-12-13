@@ -82,11 +82,12 @@ Import `GovUKFieldsetComponent` from `ngx-govuk-frontend/fieldset` as well.
 
 ### GovUKRadioGroupComponent Inputs
 
-| Name      | Type      | Default      | Description                                           |
-| --------- | --------- | ------------ | ----------------------------------------------------- |
-| `small`   | `boolean` | `false`      | Makes the radio buttons smaller than the default size |
-| `inline`  | `boolean` | `false`      | Displays the radio buttons in a horizontal line       |
-| `inputId` | `string`  | Generated id | Id of the first input and base of the other ids       |
+| Name           | Type      | Default      | Description                                                                         |
+| -------------- | --------- | ------------ | ----------------------------------------------------------------------------------- |
+| `small`        | `boolean` | `false`      | Makes the radio buttons smaller than the default size                               |
+| `inline`       | `boolean` | `false`      | Displays the radio buttons in a horizontal line                                     |
+| `inputId`      | `string`  | Generated id | Id of the first input and base of the other ids                                     |
+| `extraClasses` | `string`  |              | Classes to add to the `govuk-radios` container, such as `govuk-radios--conditional` |
 
 ### GovUKRadioOptionDirective Inputs
 

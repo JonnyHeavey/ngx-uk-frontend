@@ -2,11 +2,11 @@ import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { CheckboxDirective } from '@ngx-uk-frontend/core/checkbox';
-import { CommonFormInputDirective } from '@ngx-uk-frontend/core/form-utils';
 import {
-  inputCommonInputs,
-  ValueAccessorDirective,
-} from 'ngx-govuk-frontend/form-utils';
+  CommonFormInputDirective,
+  inputCommonInputsWithoutAutocomplete,
+} from '@ngx-uk-frontend/core/form-utils';
+import { ValueAccessorDirective } from 'ngx-govuk-frontend/form-utils';
 
 /**
  * This component implements the GOV.UK Design System checkbox component.
@@ -21,7 +21,10 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [
     ValueAccessorDirective,
-    { directive: CommonFormInputDirective, inputs: inputCommonInputs },
+    {
+      directive: CommonFormInputDirective,
+      inputs: inputCommonInputsWithoutAutocomplete,
+    },
   ],
 })
 export class GovUKCheckboxComponent extends CheckboxDirective {

@@ -9,6 +9,7 @@ import {
 import { By } from '@angular/platform-browser';
 import { GovUKFieldsetComponent } from 'ngx-govuk-frontend/fieldset';
 import { expectNoAxeViolations } from '../../../src/testing/axe';
+import { expectNoInput } from '../../../src/testing/inputs';
 import { createZonelessFixture } from '../../../src/testing/zoneless';
 import { GovUKRadioGroupComponent } from './radio-group.component';
 
@@ -510,5 +511,42 @@ describe('GovUKRadioGroupComponent on a page with two groups', () => {
       false,
       false,
     ]);
+  });
+});
+
+describe('GovUKRadioGroupComponent inputs', () => {
+  it('declares no autocomplete input, which radios do not use', () => {
+    expectNoInput(
+      GovUKRadioGroupComponent,
+      'ngx-govuk-radio-group',
+      'autocomplete',
+    );
+  });
+
+  it('adds extraClasses to the radios container', () => {
+    @Component({
+      imports: [
+        GovUKRadioGroupComponent,
+        GovUKRadioOptionDirective,
+        ReactiveFormsModule,
+      ],
+      changeDetection: ChangeDetectionStrategy.OnPush,
+      template: `<ngx-govuk-radio-group
+        extraClasses="govuk-radios--conditional custom-class"
+        [formControl]="control"
+      >
+        <ngx-govuk-radio-option value="a" label="A" />
+      </ngx-govuk-radio-group>`,
+    })
+    class ExtraClassesHostComponent {
+      readonly control = new FormControl<string | null>(null);
+    }
+    const fixture = TestBed.createComponent(ExtraClassesHostComponent);
+    fixture.detectChanges();
+
+    const radios: HTMLElement =
+      fixture.nativeElement.querySelector('.govuk-radios');
+    expect(radios.classList).toContain('govuk-radios--conditional');
+    expect(radios.classList).toContain('custom-class');
   });
 });

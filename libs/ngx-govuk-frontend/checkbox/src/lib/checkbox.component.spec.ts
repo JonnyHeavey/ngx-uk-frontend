@@ -8,6 +8,7 @@ import {
 } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { expectNoAxeViolations } from '../../../src/testing/axe';
+import { expectNoInput } from '../../../src/testing/inputs';
 import { createZonelessFixture } from '../../../src/testing/zoneless';
 import { GovUKCheckboxComponent } from './checkbox.component';
 
@@ -359,5 +360,16 @@ describe('GovUKCheckboxComponent extra classes', () => {
     fixture.detectChanges();
 
     expect(nativeInput(fixture).classList).toContain('custom-class');
+  });
+});
+
+describe('GovUKCheckboxComponent inputs', () => {
+  it('declares no autocomplete input, which a checkbox does not use', () => {
+    expectNoInput(
+      GovUKCheckboxComponent,
+      'ngx-govuk-checkbox',
+      'autocomplete',
+      'inputId="a" label="A"',
+    );
   });
 });

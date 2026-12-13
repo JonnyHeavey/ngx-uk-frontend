@@ -82,10 +82,12 @@ postcodeError(): string | undefined {
 
 ### Inputs
 
-| Name           | Type     | Description                                                      |
-| -------------- | -------- | ---------------------------------------------------------------- |
-| `inputId`      | `string` | ID attribute for the input element                               |
-| `autocomplete` | `string` | HTML autocomplete attribute value                                |
-| `extraClasses` | `string` | Additional CSS classes to apply to the input element             |
-| `prefix`       | `string` | Text or symbol displayed before the input field (e.g., '£')      |
-| `suffix`       | `string` | Text or symbol displayed after the input field (e.g., 'per day') |
+| Name           | Type                                                                                       | Description                                                       |
+| -------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| `inputId`      | `string`                                                                                   | ID attribute for the input element                                |
+| `autocomplete` | `string`                                                                                   | HTML autocomplete attribute value                                 |
+| `extraClasses` | `string`                                                                                   | Additional CSS classes to apply to the input element              |
+| `prefix`       | `string`                                                                                   | Text or symbol displayed before the input field (e.g., '£')       |
+| `suffix`       | `string`                                                                                   | Text or symbol displayed after the input field (e.g., 'per day')  |
+| `fixedWidth`   | `2 \| 3 \| 4 \| 5 \| 10 \| 20`                                                             | Fixed width in characters: adds `govuk-input--width-{fixedWidth}` |
+| `width`        | `'full' \| 'three-quarters' \| 'two-thirds' \| 'one-half' \| 'one-third' \| 'one-quarter'` | Fluid width: adds `govuk-!-width-{width}`                         |

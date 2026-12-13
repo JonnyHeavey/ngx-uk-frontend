@@ -422,3 +422,59 @@ describe('GovUKTextInputComponent outside a form group', () => {
     expect(input.hasAttribute('aria-invalid')).toBe(false);
   });
 });
+
+describe('GovUKTextInputComponent widths', () => {
+  @Component({
+    imports: [GovUKTextInputComponent, ReactiveFormsModule],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: `<ngx-govuk-text-input
+      [formControl]="control"
+      [width]="width()"
+      [fixedWidth]="fixedWidth()"
+    />`,
+  })
+  class WidthHostComponent {
+    readonly control = new FormControl('');
+    readonly width =
+      signal<ReturnType<GovUKTextInputComponent['width']>>(undefined);
+    readonly fixedWidth =
+      signal<ReturnType<GovUKTextInputComponent['fixedWidth']>>(undefined);
+  }
+
+  function render() {
+    const fixture = TestBed.createComponent(WidthHostComponent);
+    fixture.detectChanges();
+    return fixture;
+  }
+
+  it('adds no width class by default', () => {
+    const classes = Array.from(nativeInput(render()).classList);
+    expect(classes.filter((name) => name.includes('width'))).toEqual([]);
+  });
+
+  it.each([2, 3, 4, 5, 10, 20] as const)(
+    'gives fixedWidth %i its govuk-input--width class',
+    (fixedWidth) => {
+      const fixture = render();
+      fixture.componentInstance.fixedWidth.set(fixedWidth);
+      fixture.detectChanges();
+      expect(nativeInput(fixture).classList).toContain(
+        `govuk-input--width-${fixedWidth}`,
+      );
+    },
+  );
+
+  it.each([
+    'full',
+    'three-quarters',
+    'two-thirds',
+    'one-half',
+    'one-third',
+    'one-quarter',
+  ] as const)('gives width %s its govuk-!-width class', (width) => {
+    const fixture = render();
+    fixture.componentInstance.width.set(width);
+    fixture.detectChanges();
+    expect(nativeInput(fixture).classList).toContain(`govuk-!-width-${width}`);
+  });
+});

@@ -1,10 +1,12 @@
 <select
   class="govuk-select"
+  [ngClass]="commonFormInput.extraClasses()"
   [class.govuk-select--error]="fieldAria.invalid()"
   [attr.aria-invalid]="fieldAria.invalid() ? 'true' : null"
   [attr.aria-describedby]="fieldAria.describedBy()"
   [formControl]="ngControl.control"
   [attr.id]="commonFormInput.inputId() ? commonFormInput.inputId() : null"
+  [attr.autocomplete]="commonFormInput.autocomplete() ?? null"
 >
   @for (option of options(); track option.value) {
     <option [value]="option.value">

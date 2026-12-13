@@ -41,5 +41,4 @@ export class SelectDirective {
 
   // Basic select configuration
   readonly options = input.required<SelectOption[]>();
-  readonly disabled = input<boolean>(false);
 }

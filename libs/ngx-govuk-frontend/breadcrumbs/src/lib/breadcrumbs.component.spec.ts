@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { GovUKBreadcrumbDirective } from './breadcrumb/breadcrumb.directive';
 import { GovUKBreadcrumbsComponent } from './breadcrumbs.component';
@@ -75,5 +76,45 @@ describe('GovUKBreadcrumbsComponent', () => {
       expect(breadcrumbItems[1].getAttribute('href')).toBe('/section');
       expect(breadcrumbItems[2].getAttribute('href')).toBe('/section/page');
     });
+  });
+});
+
+describe('GovUKBreadcrumbsComponent current page', () => {
+  @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
+    template: `
+      <ngx-govuk-breadcrumbs>
+        <ngx-govuk-breadcrumb link="/" label="Home" />
+        <ngx-govuk-breadcrumb
+          link="/section/page"
+          label="Current Page"
+          [current]="true"
+        />
+      </ngx-govuk-breadcrumbs>
+    `,
+    imports: [GovUKBreadcrumbsComponent, GovUKBreadcrumbDirective],
+  })
+  class CurrentHostComponent {}
+
+  function render(): HTMLElement[] {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(CurrentHostComponent);
+    fixture.detectChanges();
+    return Array.from(
+      fixture.nativeElement.querySelectorAll('.govuk-breadcrumbs__list-item'),
+    );
+  }
+
+  it('renders the current page as text marked aria-current="page"', () => {
+    const current = render()[1];
+    expect(current.getAttribute('aria-current')).toBe('page');
+    expect(current.textContent?.trim()).toBe('Current Page');
+    expect(current.querySelector('a')).toBeNull();
+  });
+
+  it('keeps the other breadcrumbs as links without aria-current', () => {
+    const home = render()[0];
+    expect(home.hasAttribute('aria-current')).toBe(false);
+    expect(home.querySelector('a')?.getAttribute('href')).toBe('/');
   });
 });

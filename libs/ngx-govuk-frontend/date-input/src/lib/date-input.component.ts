@@ -23,8 +23,8 @@ import {
   injectFieldAria,
   injectNgControl,
   injectUniqueId,
+  inputCommonInputsWithoutAutocomplete,
 } from '@ngx-uk-frontend/core/form-utils';
-import { inputCommonInputs } from 'ngx-govuk-frontend/form-utils';
 import {
   DateInputPart,
   DateInputParts,
@@ -69,7 +69,10 @@ const FIELDS: readonly { part: DateInputPart; label: string }[] = [
     },
   ],
   hostDirectives: [
-    { directive: CommonFormInputDirective, inputs: inputCommonInputs },
+    {
+      directive: CommonFormInputDirective,
+      inputs: inputCommonInputsWithoutAutocomplete,
+    },
   ],
 })
 export class GovUKDateInputComponent

@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  reflectComponentType,
   signal,
   viewChild,
 } from '@angular/core';
@@ -28,18 +29,13 @@ class TestSelectComponent extends SelectDirective {}
 @Component({
   imports: [TestSelectComponent, ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.Eager,
-  template: `<test-select
-    [options]="options()"
-    [disabled]="disabled()"
-    [formControl]="control"
-  />`,
+  template: `<test-select [options]="options()" [formControl]="control" />`,
 })
 class ReactiveHostComponent {
   options = signal<SelectOption[]>([
     { label: 'One', value: '1' },
     { label: 'Two', value: '2' },
   ]);
-  disabled = signal(false);
   control = new FormControl('1');
   select = viewChild.required(TestSelectComponent);
 }
@@ -80,12 +76,11 @@ describe('SelectDirective', () => {
     expect(select.options()).toEqual([{ label: 'Three', value: '3' }]);
   });
 
-  it('is enabled by default and follows the disabled input', () => {
-    const { select, host, fixture } = reactive();
-    expect(select.disabled()).toBe(false);
-    host.disabled.set(true);
-    fixture.detectChanges();
-    expect(select.disabled()).toBe(true);
+  it('declares no disabled input, which no select template renders', () => {
+    const inputs = reflectComponentType(TestSelectComponent)?.inputs.map(
+      (input) => input.propName,
+    );
+    expect(inputs).toEqual(['options']);
   });
 
   it('injects the control it is bound to and the common input directive', () => {
