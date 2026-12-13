@@ -125,3 +125,19 @@ export async function submitApplication(page: Page): Promise<void> {
     page.getByRole('heading', { level: 1, name: 'Application submitted' }),
   ).toBeVisible();
 }
+
+/** Signs in on the sign-in page, which opens the list of applications. */
+export async function signIn(page: Page): Promise<void> {
+  await page.getByLabel('Email address').fill('someone@example.com');
+  await page.getByLabel('Password', { exact: true }).fill('any password');
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Your applications' }),
+  ).toBeVisible();
+}
+
+/** In a new session, opens the list of applications by signing in. */
+export async function openApplications(page: Page): Promise<void> {
+  await page.goto('/applications');
+  await signIn(page);
+}

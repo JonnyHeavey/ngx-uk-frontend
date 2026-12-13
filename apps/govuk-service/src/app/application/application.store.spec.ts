@@ -7,6 +7,7 @@ import {
   STATE_STORAGE,
   STATE_STORAGE_KEY,
 } from './application.store';
+import { SAMPLE_APPLICATIONS } from './sample-applications';
 
 const ABOUT_YOU: AboutYouAnswers = {
   fullName: 'Ada Lovelace',
@@ -42,6 +43,10 @@ function complete(store: ApplicationStore, ...tasks: TaskId[]): void {
 
 const EVERY_TASK: TaskId[] = ['about-you', 'apiary', 'bees', 'documents'];
 
+function referencesOf(store: ApplicationStore): string[] {
+  return store.submittedApplications().map(({ reference }) => reference);
+}
+
 describe('ApplicationStore', () => {
   beforeEach(() => sessionStorage.clear());
 
@@ -57,11 +62,15 @@ describe('ApplicationStore', () => {
       expect(loadStore().taskStatus('about-you')).toBe('not-started');
     });
 
-    it('has no submitted applications', () => {
+    it('holds the sample applications and none sent by the user', () => {
       const store = loadStore();
 
-      expect(store.submittedApplications()).toEqual([]);
+      expect(store.submittedApplications()).toEqual(SAMPLE_APPLICATIONS);
       expect(store.lastSubmittedApplication()).toBeNull();
+    });
+
+    it('is signed out', () => {
+      expect(loadStore().isSignedIn()).toBe(false);
     });
   });
 
@@ -92,7 +101,7 @@ describe('ApplicationStore', () => {
 
       expect(store.submitApplication()).toBeNull();
 
-      expect(store.submittedApplications()).toEqual([]);
+      expect(store.submittedApplications()).toEqual(SAMPLE_APPLICATIONS);
       expect(store.taskStatus('about-you')).toBe('completed');
     });
 
@@ -101,7 +110,7 @@ describe('ApplicationStore', () => {
 
       expect(store.submitApplication()).toBeNull();
 
-      expect(store.submittedApplications()).toEqual([]);
+      expect(store.submittedApplications()).toEqual(SAMPLE_APPLICATIONS);
     });
 
     it('sends the answers with a new reference number and the status submitted', () => {
@@ -141,9 +150,11 @@ describe('ApplicationStore', () => {
 
       store.submitApplication();
 
-      expect(
-        store.submittedApplications().map(({ reference }) => reference),
-      ).toEqual(['BKL-AAAA-AAAA', 'BKL-BBBB-BBBB']);
+      expect(referencesOf(store)).toEqual([
+        ...SAMPLE_APPLICATIONS.map(({ reference }) => reference),
+        'BKL-AAAA-AAAA',
+        'BKL-BBBB-BBBB',
+      ]);
       expect(store.lastSubmittedApplication()?.reference).toBe('BKL-BBBB-BBBB');
     });
   });
@@ -197,6 +208,36 @@ describe('ApplicationStore', () => {
     });
   });
 
+  describe('signIn', () => {
+    it('signs the user in', () => {
+      const store = loadStore();
+
+      store.signIn();
+
+      expect(store.isSignedIn()).toBe(true);
+    });
+  });
+
+  describe('findApplication', () => {
+    it('finds a sample application by its reference', () => {
+      expect(loadStore().findApplication('BKL-DEMO-4567')).toEqual(
+        SAMPLE_APPLICATIONS[2],
+      );
+    });
+
+    it('finds an application the user sent', () => {
+      const store = loadStoreWithReferences('BKL-AAAA-AAAA');
+      complete(store, ...EVERY_TASK);
+      const application = store.submitApplication();
+
+      expect(store.findApplication('BKL-AAAA-AAAA')).toEqual(application);
+    });
+
+    it('is null for a reference the user has no application with', () => {
+      expect(loadStore().findApplication('BKL-NONE-NONE')).toBeNull();
+    });
+  });
+
   describe('after a reload', () => {
     it('keeps the application and its answers', () => {
       const before = loadStore();
@@ -216,8 +257,27 @@ describe('ApplicationStore', () => {
 
       const after = loadStore();
 
-      expect(after.submittedApplications()).toEqual([application]);
+      expect(after.submittedApplications()).toEqual([
+        ...SAMPLE_APPLICATIONS,
+        application,
+      ]);
+      expect(after.lastSubmittedApplication()).toEqual(application);
       expect(after.isApplicationStarted()).toBe(false);
+    });
+
+    it('keeps the user signed in', () => {
+      loadStore().signIn();
+
+      expect(loadStore().isSignedIn()).toBe(true);
+    });
+
+    it('keeps a list the user has no applications in', () => {
+      sessionStorage.setItem(
+        STATE_STORAGE_KEY,
+        JSON.stringify({ version: 1, state: { submittedApplications: [] } }),
+      );
+
+      expect(loadStore().submittedApplications()).toEqual([]);
     });
 
     it('reads a draft saved before submissions were remembered', () => {
@@ -229,7 +289,7 @@ describe('ApplicationStore', () => {
       const store = loadStore();
 
       expect(store.isApplicationStarted()).toBe(true);
-      expect(store.submittedApplications()).toEqual([]);
+      expect(store.submittedApplications()).toEqual(SAMPLE_APPLICATIONS);
     });
 
     it('keeps an application started with no answers', () => {
@@ -257,6 +317,20 @@ describe('ApplicationStore', () => {
           state: { draft: { answers: {} }, submittedApplications: {} },
         }),
       ],
+      [
+        'a last reference that is not text',
+        JSON.stringify({
+          version: 1,
+          state: { draft: { answers: {} }, lastSubmittedReference: 7 },
+        }),
+      ],
+      [
+        'a sign-in that is not true or false',
+        JSON.stringify({
+          version: 1,
+          state: { draft: { answers: {} }, isSignedIn: 'yes' },
+        }),
+      ],
     ])('starts a new session from %s', (_case, saved) => {
       sessionStorage.setItem(STATE_STORAGE_KEY, saved);
 
@@ -264,7 +338,8 @@ describe('ApplicationStore', () => {
 
       expect(store.draft()).toBeNull();
       expect(store.taskStatus('about-you')).toBe('not-started');
-      expect(store.submittedApplications()).toEqual([]);
+      expect(store.submittedApplications()).toEqual(SAMPLE_APPLICATIONS);
+      expect(store.isSignedIn()).toBe(false);
     });
   });
 

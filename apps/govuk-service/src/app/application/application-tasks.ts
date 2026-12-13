@@ -93,3 +93,14 @@ export const CONFIRMATION_PATH = '/apply/confirmation';
 export function changeAnswersPath(task: ApplicationTask): string {
   return `${task.path}/change`;
 }
+
+/** The address of the sign-in page, which opens the list of applications. */
+export const SIGN_IN_PATH = '/sign-in';
+
+/** The address of the list of the user's applications. */
+export const APPLICATIONS_PATH = '/applications';
+
+/** The address of the page that shows one sent application. */
+export function applicationPath(reference: string): string {
+  return `${APPLICATIONS_PATH}/${encodeURIComponent(reference)}`;
+}

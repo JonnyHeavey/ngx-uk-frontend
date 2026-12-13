@@ -1,9 +1,12 @@
-import { Route } from '@angular/router';
+import { inject } from '@angular/core';
+import { ResolveFn, Route } from '@angular/router';
 import { CHECK_ANSWERS_PATH } from './application/application-tasks';
+import { ApplicationStore } from './application/application.store';
 import {
   applicationStartedGuard,
   applicationSubmittedGuard,
   everyTaskCompletedGuard,
+  signedInGuard,
 } from './application/journey.guards';
 import { returnTo } from './question-page/return-path';
 import { pageTitle, SERVICE_NAME } from './service-name';
@@ -65,6 +68,32 @@ export const appRoutes: Route[] = [
       ),
   },
   {
+    path: 'sign-in',
+    title: pageTitle('Sign in'),
+    loadComponent: () =>
+      import('./pages/sign-in/sign-in-page.component').then(
+        (m) => m.SignInPageComponent,
+      ),
+  },
+  {
+    path: 'applications',
+    title: pageTitle('Your applications'),
+    canActivate: [signedInGuard],
+    loadComponent: () =>
+      import('./pages/applications/applications-page.component').then(
+        (m) => m.ApplicationsPageComponent,
+      ),
+  },
+  {
+    path: 'applications/:reference',
+    title: applicationTitle,
+    canActivate: [signedInGuard],
+    loadComponent: () =>
+      import('./pages/application-detail/application-detail-page.component').then(
+        (m) => m.ApplicationDetailPageComponent,
+      ),
+  },
+  {
     path: '**',
     title: pageTitle('Page not found'),
     loadComponent: () =>
@@ -73,6 +102,14 @@ export const appRoutes: Route[] = [
       ),
   },
 ];
+
+/** The title of one application's page: its reference, or page not found when the user has none with it. */
+function applicationTitle(...[route]: Parameters<ResolveFn<string>>): string {
+  const reference = route.paramMap.get('reference') ?? '';
+  return inject(ApplicationStore).findApplication(reference) === null
+    ? pageTitle('Page not found')
+    : pageTitle(`Application ${reference}`);
+}
 
 /**
  * The two routes of a question page: the one the task list links to, and the

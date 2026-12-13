@@ -6,21 +6,20 @@ import {
   signal,
 } from '@angular/core';
 import { APPLICATION_REFERENCE } from './application-reference';
+import { ApplicationStatus } from './application-statuses';
 import {
   APPLICATION_TASKS,
   TaskAnswers,
   TaskId,
   TaskStatus,
 } from './application-tasks';
+import { SAMPLE_APPLICATIONS } from './sample-applications';
 
 /** The application the user is filling in. */
 export interface ApplicationDraft {
   /** The saved answers of each task the user has completed. */
   readonly answers: Partial<TaskAnswers>;
 }
-
-/** Where a sent application has reached. */
-export type ApplicationStatus = 'submitted';
 
 /** An application the user has sent, with every answer it was sent with. */
 export interface SubmittedApplication {
@@ -40,13 +39,19 @@ export interface SubmittedApplication {
 export interface ServiceState {
   /** The application in progress; `null` until the user opens the task list. */
   readonly draft: ApplicationDraft | null;
-  /** The applications the user has sent this session, oldest first. */
+  /** The user's sent applications, oldest first: the samples, then those sent this session. */
   readonly submittedApplications: readonly SubmittedApplication[];
+  /** The reference of the application the user sent last this session; `null` before they send one. */
+  readonly lastSubmittedReference: string | null;
+  /** Whether the user has signed in this session. Sign-in is simulated, so no account is kept. */
+  readonly isSignedIn: boolean;
 }
 
 export const INITIAL_STATE: ServiceState = {
   draft: null,
-  submittedApplications: [],
+  submittedApplications: SAMPLE_APPLICATIONS,
+  lastSubmittedReference: null,
+  isSignedIn: false,
 };
 
 /** The `sessionStorage` key the state is saved under. */
@@ -96,15 +101,33 @@ export class ApplicationStore {
       : null;
   });
 
-  /** The applications the user has sent this session, oldest first. */
+  /** The user's sent applications, oldest first, the samples included. */
   readonly submittedApplications = computed(
     () => this.state().submittedApplications,
   );
 
-  /** The application the user sent last, or `null` before they send one. */
-  readonly lastSubmittedApplication = computed(
-    () => this.submittedApplications().at(-1) ?? null,
-  );
+  /** The application the user sent last this session, or `null` before they send one. */
+  readonly lastSubmittedApplication = computed(() => {
+    const reference = this.state().lastSubmittedReference;
+    return reference === null ? null : this.findApplication(reference);
+  });
+
+  /** Whether the user has signed in this session. */
+  readonly isSignedIn = computed(() => this.state().isSignedIn);
+
+  /** The sent application with the reference number, or `null` if there is none. */
+  findApplication(reference: string): SubmittedApplication | null {
+    return (
+      this.submittedApplications().find(
+        (application) => application.reference === reference,
+      ) ?? null
+    );
+  }
+
+  /** Signs the user in. Sign-in is simulated, so any email address and password are accepted. */
+  signIn(): void {
+    this.update({ isSignedIn: true });
+  }
 
   /** Starts an application, unless one is already in progress. */
   startApplication(): void {
@@ -145,6 +168,7 @@ export class ApplicationStore {
     this.update({
       draft: null,
       submittedApplications: [...this.submittedApplications(), application],
+      lastSubmittedReference: application.reference,
     });
     return application;
   }
@@ -172,7 +196,10 @@ export class ApplicationStore {
       }
       const state = { ...INITIAL_STATE, ...parsed.state };
       return isDraftOrNull(state.draft) &&
-        Array.isArray(state.submittedApplications)
+        Array.isArray(state.submittedApplications) &&
+        (state.lastSubmittedReference === null ||
+          typeof state.lastSubmittedReference === 'string') &&
+        typeof state.isSignedIn === 'boolean'
         ? state
         : INITIAL_STATE;
     } catch {

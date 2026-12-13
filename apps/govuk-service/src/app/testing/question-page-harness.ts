@@ -68,7 +68,10 @@ export class QuestionPageHarness {
 
   /** Presses the page's submit button and waits for the page to settle. */
   async submit(): Promise<void> {
-    this.page.querySelector<HTMLButtonElement>('form button')?.click();
+    // `type="button"` skips buttons inside a field, such as the password input's "Show".
+    this.page
+      .querySelector<HTMLButtonElement>('form button:not([type="button"])')
+      ?.click();
     await this.settle();
   }
 

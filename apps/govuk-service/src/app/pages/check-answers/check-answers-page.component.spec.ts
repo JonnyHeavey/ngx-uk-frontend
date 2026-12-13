@@ -5,6 +5,7 @@ import { appRoutes } from '../../app.routes';
 import { APPLICATION_REFERENCE } from '../../application/application-reference';
 import { TaskId } from '../../application/application-tasks';
 import { ApplicationStore } from '../../application/application.store';
+import { SAMPLE_APPLICATIONS } from '../../application/sample-applications';
 import { QuestionPageHarness } from '../../testing/question-page-harness';
 import { SAMPLE_ANSWERS } from '../../testing/sample-answers';
 import { CheckAnswersPageComponent } from './check-answers-page.component';
@@ -151,7 +152,7 @@ describe('CheckAnswersPageComponent', () => {
       await harness.submit();
 
       expect(TestBed.inject(Router).url).toBe('/apply/check-answers');
-      expect(store.submittedApplications()).toEqual([]);
+      expect(store.submittedApplications()).toEqual(SAMPLE_APPLICATIONS);
       expect(store.isApplicationStarted()).toBe(true);
     });
   });

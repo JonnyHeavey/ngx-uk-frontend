@@ -1,0 +1,41 @@
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <ngx-govuk-frontend-question-error-summary [report]="errors.report()" />
+
+    <h1 class="govuk-heading-l">Sign in to see your applications</h1>
+
+    <p class="govuk-body">
+      This is a demonstration, so you can sign in with any email address and any
+      password. Do not use a real password.
+    </p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <ngx-govuk-form-group
+        label="Email address"
+        labelFor="email"
+        [errorMessage]="errors.message('email')"
+      >
+        <ngx-govuk-text-input
+          formControlName="email"
+          inputId="email"
+          type="email"
+          autocomplete="email"
+        />
+      </ngx-govuk-form-group>
+
+      <ngx-govuk-form-group
+        label="Password"
+        labelFor="password"
+        [errorMessage]="errors.message('password')"
+      >
+        <ngx-govuk-password-input
+          formControlName="password"
+          inputId="password"
+          autocomplete="current-password"
+        />
+      </ngx-govuk-form-group>
+
+      <ngx-govuk-button>Sign in</ngx-govuk-button>
+    </form>
+  </div>
+</div>

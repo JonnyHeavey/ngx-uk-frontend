@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { START_PATH, TASK_LIST_PATH } from './application-tasks';
+import { SIGN_IN_PATH, START_PATH, TASK_LIST_PATH } from './application-tasks';
 import { ApplicationStore } from './application.store';
 
 /**
@@ -40,4 +40,13 @@ export const everyTaskCompletedGuard = redirectUnless(
 export const applicationSubmittedGuard = redirectUnless(
   (store) => store.lastSubmittedApplication() !== null,
   START_PATH,
+);
+
+/**
+ * Guards the pages of the user's applications: opened before the user has
+ * signed in this session, it sends them to the sign-in page.
+ */
+export const signedInGuard = redirectUnless(
+  (store) => store.isSignedIn(),
+  SIGN_IN_PATH,
 );

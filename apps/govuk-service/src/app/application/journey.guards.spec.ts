@@ -94,6 +94,28 @@ describe('journey guards', () => {
     });
   });
 
+  describe.each(['/applications', '/applications/BKL-DEMO-2345'])(
+    'the page %s',
+    (url) => {
+      it('sends the user to the sign-in page before they have signed in', async () => {
+        const harness = await RouterTestingHarness.create();
+
+        await harness.navigateByUrl(url);
+
+        expect(TestBed.inject(Router).url).toBe('/sign-in');
+      });
+
+      it('opens once the user has signed in', async () => {
+        TestBed.inject(ApplicationStore).signIn();
+        const harness = await RouterTestingHarness.create();
+
+        await harness.navigateByUrl(url);
+
+        expect(TestBed.inject(Router).url).toBe(url);
+      });
+    },
+  );
+
   describe('redirectUnless', () => {
     function runGuard(isOpen: boolean) {
       const guard = redirectUnless(() => isOpen, '/apply');
