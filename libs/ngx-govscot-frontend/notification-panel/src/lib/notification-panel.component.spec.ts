@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { GovScotNotificationPanelComponent } from './notification-panel.component';
 
@@ -53,6 +53,7 @@ describe('GovScotNotificationPanelComponent', () => {
 
   it('should project content correctly', () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       selector: 'ngx-govscot-test-wrapper',
       template: `
         <ngx-govscot-notification-panel title="Thank you">
@@ -82,6 +83,7 @@ describe('GovScotNotificationPanelComponent', () => {
 
   it('should work with reference number content', () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       selector: 'ngx-govscot-test-wrapper',
       template: `
         <ngx-govscot-notification-panel title="Application complete">
@@ -115,6 +117,7 @@ describe('GovScotNotificationPanelComponent', () => {
 
   it('should handle multiple paragraphs in content', () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       selector: 'ngx-govscot-test-wrapper',
       template: `
         <ngx-govscot-notification-panel title="Thank you">
@@ -200,6 +203,7 @@ describe('GovScotNotificationPanelComponent', () => {
 
     it('should support the structure from the design system examples', () => {
       @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
         selector: 'ngx-govscot-test-example',
         template: `
           <ngx-govscot-notification-panel title="Thank you">
@@ -234,6 +238,7 @@ describe('GovScotNotificationPanelComponent', () => {
   describe('Real-world usage scenarios', () => {
     it('should work for form submission confirmation', () => {
       @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
         selector: 'ngx-govscot-test-form-success',
         template: `
           <ngx-govscot-notification-panel title="Application submitted">
@@ -266,6 +271,7 @@ describe('GovScotNotificationPanelComponent', () => {
 
     it('should work for payment confirmation', () => {
       @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
         selector: 'ngx-govscot-test-payment',
         template: `
           <ngx-govscot-notification-panel title="Payment successful">

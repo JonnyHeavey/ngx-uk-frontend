@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { GovScotConfirmationMessageComponent } from './confirmation-message.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ngx-govscot-confirmation-message [title]="title" [body]="body">
     </ngx-govscot-confirmation-message>

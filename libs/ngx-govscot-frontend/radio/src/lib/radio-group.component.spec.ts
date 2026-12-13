@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule, Validators } from '@angular/forms';
 import { GovScotRadioGroupComponent } from './radio-group.component';
 
-import { Component, inject, viewChild } from '@angular/core';
+import { Component, inject, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { GovScotRadioOptionDirective } from './radio-option.directive';
 
@@ -14,6 +14,7 @@ interface GovScotRadioOption {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <form [formGroup]="form">
       <ngx-govscot-radio-group
@@ -56,6 +57,7 @@ class TestHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <form [formGroup]="form">
       <ngx-govscot-radio-group
@@ -366,6 +368,7 @@ describe('GovScotRadioGroupComponent - Disabled State', () => {
 describe('GovScotRadioGroupComponent - Integration', () => {
   it('should work with empty options', async () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       template: `
         <form [formGroup]="form">
           <ngx-govscot-radio-group
@@ -402,6 +405,7 @@ describe('GovScotRadioGroupComponent - Integration', () => {
 
   it('should handle radio input values correctly', async () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       template: `
         <form [formGroup]="form">
           <ngx-govscot-radio-group

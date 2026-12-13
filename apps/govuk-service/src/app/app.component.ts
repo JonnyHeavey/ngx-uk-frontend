@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import {
   GovUKBreadcrumbDirective,
@@ -41,6 +41,7 @@ import { GovUKSkipLinkComponent } from 'ngx-govuk-frontend/skip-link';
     GovUKFooterNavigationItemComponent,
   ],
   selector: 'ngx-govuk-frontend-root',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './app.component.html',
 })
 export class AppComponent {}

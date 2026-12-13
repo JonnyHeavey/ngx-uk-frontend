@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { GovScotBreadcrumbDirective } from './breadcrumb/breadcrumb.directive';
@@ -44,6 +44,7 @@ describe('GovScotBreadcrumbsComponent', () => {
 
   it('should render breadcrumb items with links', () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       selector: 'ngx-govscot-test-wrapper',
       template: `
         <ngx-govscot-breadcrumbs>
@@ -105,6 +106,7 @@ describe('GovScotBreadcrumbsComponent', () => {
 
   it('should handle current page aria-current attribute correctly', () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       selector: 'ngx-govscot-test-current',
       template: `
         <ngx-govscot-breadcrumbs>
@@ -139,6 +141,7 @@ describe('GovScotBreadcrumbsComponent', () => {
 
   it('should handle complex routing configurations', () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       selector: 'ngx-govscot-test-complex',
       template: `
         <ngx-govscot-breadcrumbs>
@@ -185,6 +188,7 @@ describe('GovScotBreadcrumbsComponent', () => {
 
   it('should have correct HTML structure', () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       selector: 'ngx-govscot-test-structure',
       template: `
         <ngx-govscot-breadcrumbs>
@@ -221,6 +225,7 @@ describe('GovScotBreadcrumbsComponent', () => {
 
   it('should work with no current page specified', () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       selector: 'ngx-govscot-test-no-current',
       template: `
         <ngx-govscot-breadcrumbs>

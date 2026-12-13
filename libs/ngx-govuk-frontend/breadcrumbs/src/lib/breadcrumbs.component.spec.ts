@@ -1,10 +1,11 @@
-import { Component, viewChild } from '@angular/core';
+import { Component, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { GovUKBreadcrumbDirective } from './breadcrumb/breadcrumb.directive';
 import { GovUKBreadcrumbsComponent } from './breadcrumbs.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ngx-govuk-breadcrumbs>
       @for (item of breadcrumbs; track item.text) {

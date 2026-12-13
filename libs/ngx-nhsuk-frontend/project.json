@@ -23,6 +23,7 @@
     "build": {
       "executor": "@nx/angular:package",
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
       "options": {
         "project": "libs/ngx-nhsuk-frontend/ng-package.json"
       },
@@ -33,8 +34,7 @@
         "development": {
           "tsConfig": "libs/ngx-nhsuk-frontend/tsconfig.lib.json"
         }
-      },
-      "defaultConfiguration": "production"
+      }
     },
     "nx-release-publish": {
       "options": {

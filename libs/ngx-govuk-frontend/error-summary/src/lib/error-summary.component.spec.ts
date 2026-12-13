@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
@@ -6,6 +6,7 @@ import { GovUKErrorSummaryItemDirective } from './error-summary-item.directive';
 import { GovUKErrorSummaryComponent } from './error-summary.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ngx-govuk-error-summary [title]="title">
       <ngx-govuk-error-summary-item

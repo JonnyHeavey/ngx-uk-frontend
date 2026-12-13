@@ -2,16 +2,16 @@
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "emitDecoratorMetadata": true,
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "ignoreDeprecations": "6.0"
   },
-  "exclude": [
-    "../**/*.spec.ts"
-  ],
+  "exclude": ["../**/*.spec.ts"],
   "include": [
     "../**/*.stories.ts",
     "../**/*.component.ts",
     "../**/*.stories.js",
     "*.js",
-    "*.ts"
-, "../radio/src/lib/radio-option.directive.ts"  ]
+    "*.ts",
+    "../radio/src/lib/radio-option.directive.ts"
+  ]
 }

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
@@ -7,6 +7,7 @@ import { GovUKTaskListComponent } from './task-list.component';
 
 // Test host component
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [GovUKTaskListComponent, GovUKTaskListItemDirective],
   template: `
     <ngx-govuk-task-list>

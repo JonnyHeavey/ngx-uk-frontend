@@ -1,10 +1,11 @@
-import { Component, viewChild } from '@angular/core';
+import { Component, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { GovScotContactDetailsComponent } from './contact-details.component';
 import { GovScotContactItemDirective } from './contact-item.directive';
 
 // Test host component to test the declarative API
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ngx-govscot-contact-details
       [title]="title"
@@ -44,6 +45,7 @@ class TestHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ngx-govscot-contact-details title="Social Media Test">
       <ngx-govscot-contact-item
@@ -71,6 +73,7 @@ class SocialMediaTestComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ngx-govscot-contact-details title="Website Test">
       <ngx-govscot-contact-item
@@ -380,6 +383,7 @@ describe('GovScotContactDetailsComponent', () => {
 
 describe('GovScotContactItemDirective', () => {
   @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
       <ngx-govscot-contact-item
         [label]="label"

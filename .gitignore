@@ -49,3 +49,6 @@ storybook-static
 .cursor/mcp.json
 .cursor/rules/*
 .github/instructions/nx.instructions.md
+
+.claude/worktrees
+.claude/settings.local.json

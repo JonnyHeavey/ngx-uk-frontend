@@ -1,10 +1,11 @@
-import { Component, viewChild } from '@angular/core';
+import { Component, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { GovUKServiceNavigationItemDirective } from './item/navigation-item.directive';
 import { GovUKServiceNavigationComponent } from './navigation.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ngx-govuk-service-navigation>
       @for (item of navigationItems; track item.text) {

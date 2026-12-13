@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { GovUKAccordionComponent } from '../accordion/accordion.component';
 import { GovUKAccordionItemComponent } from './accordion-item.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ngx-govuk-accordion id="test-accordion">
       <ngx-govuk-accordion-item

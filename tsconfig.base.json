@@ -241,7 +241,12 @@
         "libs/ngx-govuk-frontend/warning-text/src/index.ts"
       ],
       "ngx-nhsuk-frontend": ["libs/ngx-nhsuk-frontend/src/index.ts"]
-    }
+    },
+    "strict": false,
+    "noUncheckedSideEffectImports": false,
+    "types": ["*"],
+    "esModuleInterop": false,
+    "ignoreDeprecations": "6.0"
   },
   "exclude": ["node_modules", "tmp"]
 }

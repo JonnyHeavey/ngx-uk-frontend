@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { GovScotErrorSummaryItemDirective } from './error-summary-item.directive';
 import { GovScotErrorSummaryComponent } from './error-summary.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ngx-govscot-error-summary>
       <ngx-govscot-error-summary-item text="Test error" targetId="test-field" />

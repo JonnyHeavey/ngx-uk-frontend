@@ -64,9 +64,10 @@ describe('GovScotInsetTextComponent', () => {
 });
 
 // Test host component for content projection testing
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ngx-govscot-inset-text>
       <a href="#">Test link content</a>

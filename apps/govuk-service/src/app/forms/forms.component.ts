@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { GovUKBackLinkComponent } from 'ngx-govuk-frontend/back-link';
 import { GovUKCheckboxComponent } from 'ngx-govuk-frontend/checkbox';
@@ -40,6 +40,7 @@ import { GovUKTextareaComponent } from 'ngx-govuk-frontend/textarea';
     GovUKErrorSummaryComponent,
     GovUKErrorSummaryItemDirective,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './forms.component.html',
 })
 export class FormsComponent {

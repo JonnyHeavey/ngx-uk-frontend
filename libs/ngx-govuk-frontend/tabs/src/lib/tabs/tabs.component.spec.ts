@@ -1,4 +1,4 @@
-import { Component, viewChild } from '@angular/core';
+import { Component, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { GovUKTabComponent } from '../tab/tab.component';
 import { GovUKTabsComponent } from './tabs.component';
@@ -10,6 +10,7 @@ interface GovUKTab {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ngx-govuk-tabs>
       @for (tab of tabs; track tab.id) {

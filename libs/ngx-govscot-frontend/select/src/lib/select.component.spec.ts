@@ -2,10 +2,11 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule, Validators } from '@angular/forms';
 import { GovScotSelectComponent } from './select.component';
 
-import { Component, inject, viewChild } from '@angular/core';
+import { Component, inject, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <form [formGroup]="form">
       <ngx-govscot-select
@@ -32,6 +33,7 @@ class TestHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <form [formGroup]="form">
       <ngx-govscot-select
@@ -210,6 +212,7 @@ describe('GovScotSelectComponent - Disabled State', () => {
 describe('GovScotSelectComponent - Integration', () => {
   it('should work with empty options array', async () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       template: `
         <form [formGroup]="form">
           <ngx-govscot-select
@@ -244,6 +247,7 @@ describe('GovScotSelectComponent - Integration', () => {
 
   it('should handle special characters in option labels and values', async () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       template: `
         <form [formGroup]="form">
           <ngx-govscot-select
