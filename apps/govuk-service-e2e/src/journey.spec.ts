@@ -50,11 +50,16 @@ class JourneyRecorder {
     mkdirSync(this.folder, { recursive: true });
   }
 
-  /** Checks that the page shows `route`, runs axe on it and saves its screenshot. */
+  /**
+   * Checks that the page shows `route`, has one `<main>` and one `<h1>`, runs
+   * axe on it and saves its screenshot.
+   */
   async checkPage(route: string, screenshotName: string): Promise<void> {
     await expect(this.page).toHaveURL(
       (url) => matchRoute(this.routePaths, url.pathname) === route,
     );
+    await expect(this.page.locator('main')).toHaveCount(1);
+    await expect(this.page.locator('h1')).toHaveCount(1);
     await this.expectNoAxeViolations();
     this.checkedRoutes.add(route);
     await this.screenshot(screenshotName);
