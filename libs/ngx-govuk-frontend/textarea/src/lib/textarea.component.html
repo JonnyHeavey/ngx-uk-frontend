@@ -2,7 +2,7 @@
   <div class="govuk-input__wrapper">
     <textarea
       class="govuk-textarea"
-      [class.govuk-textarea--error]="fieldAria.invalid()"
+      [class.govuk-textarea--error]="fieldAria.invalid() || overLimit()"
       [attr.aria-invalid]="fieldAria.invalid() ? 'true' : null"
       [class.govuk-js-character-count]="showCharacterCount()"
       [class]="commonFormInput.extraClasses()"
@@ -12,7 +12,7 @@
       [attr.cols]="cols() ? cols() : null"
       [attr.wrap]="wrap() ? wrap() : null"
       [attr.placeholder]="placeholder() ? placeholder() : null"
-      [attr.maxlength]="maxlength() || null"
+      [attr.maxlength]="showCharacterCount() ? null : maxlength() || null"
       [attr.minlength]="minlength() ? minlength() : null"
       [attr.readonly]="readonly() ? '' : null"
       [attr.disabled]="disabled() ? '' : null"
@@ -32,7 +32,9 @@
   @if (showCharacterCount() && maxlength()) {
     <div
       [attr.id]="characterCountId()"
-      class="govuk-hint govuk-character-count__message"
+      class="govuk-character-count__message"
+      [class.govuk-hint]="!overLimit()"
+      [class.govuk-error-message]="overLimit()"
       [attr.aria-live]="'polite'"
     >
       {{ characterCountMessage() }}

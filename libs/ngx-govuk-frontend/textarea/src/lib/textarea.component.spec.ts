@@ -307,6 +307,51 @@ describe('GovUKTextareaComponent', () => {
       expect(characterCountMessage.getAttribute('aria-live')).toBe('polite');
     });
 
+    it('should not render the native maxlength while the character count shows', () => {
+      hostComponent.showCharacterCount = true;
+      hostComponent.maxlength = 100;
+      fixture.detectChanges();
+
+      const textareaElement =
+        fixture.nativeElement.querySelector('.govuk-textarea');
+      expect(textareaElement.hasAttribute('maxlength')).toBe(false);
+    });
+
+    it('should style the message and the textarea as errors when over the limit', () => {
+      hostComponent.showCharacterCount = true;
+      hostComponent.maxlength = 10;
+      hostComponent.form.get('testTextarea')?.setValue('Eleven char');
+      fixture.detectChanges();
+
+      const message = fixture.nativeElement.querySelector(
+        '.govuk-character-count__message',
+      );
+      const textareaElement =
+        fixture.nativeElement.querySelector('.govuk-textarea');
+      expect(message.textContent).toContain('You have 1 character too many');
+      expect(message.classList).toContain('govuk-error-message');
+      expect(message.classList).not.toContain('govuk-hint');
+      expect(textareaElement.classList).toContain('govuk-textarea--error');
+    });
+
+    it('should style the message as a hint while within the limit', () => {
+      hostComponent.showCharacterCount = true;
+      hostComponent.maxlength = 10;
+      hostComponent.form.get('testTextarea')?.setValue('Nine char');
+      fixture.detectChanges();
+
+      const message = fixture.nativeElement.querySelector(
+        '.govuk-character-count__message',
+      );
+      expect(message.classList).toContain('govuk-hint');
+      expect(message.classList).not.toContain('govuk-error-message');
+      expect(
+        fixture.nativeElement
+          .querySelector('.govuk-textarea')
+          .classList.contains('govuk-textarea--error'),
+      ).toBe(false);
+    });
+
     it('should have correct ID on character count message', () => {
       hostComponent.showCharacterCount = true;
       hostComponent.maxlength = 100;
