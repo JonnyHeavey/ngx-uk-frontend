@@ -83,12 +83,11 @@ class FakeScreen {
 
   readonly matchMedia = (query: string): MediaQueryList => {
     this.queries.push(query);
-    // eslint-disable-next-line @typescript-eslint/no-this-alias
-    const screen = this;
+    const isWide = () => this.wide;
     return {
       media: query,
       get matches() {
-        return screen.wide;
+        return isWide();
       },
       addEventListener: (_type: string, listener: () => void) =>
         this.listeners.add(listener),

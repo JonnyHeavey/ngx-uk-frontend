@@ -2,7 +2,7 @@
   <input
     class="govuk-checkboxes__input"
     type="checkbox"
-    [ngClass]="commonFormInput.extraClasses()"
+    [class]="commonFormInput.extraClasses()"
     [id]="inputId()"
     [attr.disabled]="disabled() ? '' : null"
     [attr.aria-describedby]="hint() ? inputId() + '-item-hint' : null"

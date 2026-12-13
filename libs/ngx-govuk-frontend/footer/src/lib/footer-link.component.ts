@@ -23,5 +23,6 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GovUKFooterLinkComponent {
+  /** The link's address; without one the anchor has no `href`. */
   readonly href = input<string>();
 }

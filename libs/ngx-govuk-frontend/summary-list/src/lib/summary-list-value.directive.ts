@@ -10,5 +10,6 @@ import { Directive, inject, TemplateRef } from '@angular/core';
   selector: '[ngxGovUkSummaryListValue]',
 })
 export class GovUKSummaryListValueDirective {
+  /** The projected value content, which the summary list renders in the value cell. */
   public templateRef = inject(TemplateRef);
 }

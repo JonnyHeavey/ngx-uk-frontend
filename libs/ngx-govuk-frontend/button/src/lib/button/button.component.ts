@@ -1,4 +1,3 @@
-import { NgClass } from '@angular/common';
 import {
   booleanAttribute,
   ChangeDetectionStrategy,
@@ -26,7 +25,6 @@ export type GovUKButtonColorType =
  */
 @Component({
   selector: 'ngx-govuk-button',
-  imports: [NgClass],
   templateUrl: './button.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

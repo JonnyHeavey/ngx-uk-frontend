@@ -1,1 +1,1 @@
-export * from './lib/form-group.directive';
+export { FormGroupDirective } from './lib/form-group.directive';

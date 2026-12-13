@@ -2,7 +2,7 @@
   #fileInput
   class="govuk-file-upload"
   type="file"
-  [ngClass]="commonFormInput.extraClasses()"
+  [class]="commonFormInput.extraClasses()"
   [class.govuk-file-upload--error]="fieldAria.invalid()"
   [attr.aria-invalid]="fieldAria.invalid() ? 'true' : null"
   [attr.aria-describedby]="fieldAria.describedBy()"

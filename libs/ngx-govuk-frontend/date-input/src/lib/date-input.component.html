@@ -17,7 +17,7 @@
           class="govuk-input govuk-date-input__input"
           [class.govuk-input--width-2]="field.part !== 'year'"
           [class.govuk-input--width-4]="field.part === 'year'"
-          [ngClass]="commonFormInput.extraClasses()"
+          [class]="commonFormInput.extraClasses()"
           [class.govuk-input--error]="erroredParts().has(field.part)"
           [attr.aria-invalid]="erroredParts().has(field.part) ? 'true' : null"
           [id]="fieldId(field.part)"

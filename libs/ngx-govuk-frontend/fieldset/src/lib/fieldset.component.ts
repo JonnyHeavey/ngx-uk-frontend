@@ -67,12 +67,15 @@ export class GovUKFieldsetComponent implements FieldContext {
   /** Base of the hint and error ids. */
   readonly fieldId = injectUniqueId('ngx-uk-fieldset');
 
+  /** Id of the hint, `{fieldId}-hint`; null while there is no hint. */
   readonly hintId = computed(() =>
     this.hint() ? `${this.fieldId()}-hint` : null,
   );
+  /** Id of the error message, `{fieldId}-error`; null while there is no error message. */
   readonly errorId = computed(() =>
     this.errorMessage() ? `${this.fieldId()}-error` : null,
   );
+  /** Whether the fieldset shows an error message. */
   readonly hasError = computed(() => !!this.errorMessage());
 
   /** Value for the fieldset's `aria-describedby`: the hint, then the error. */

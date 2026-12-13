@@ -5,7 +5,7 @@
 
   <input
     class="govuk-input"
-    [ngClass]="inputClasses()"
+    [class]="inputClasses()"
     [class.govuk-input--error]="fieldAria.invalid()"
     [attr.aria-invalid]="fieldAria.invalid() ? 'true' : null"
     [attr.aria-describedby]="fieldAria.describedBy()"

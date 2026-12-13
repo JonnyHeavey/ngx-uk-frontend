@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
 import { GovUKBreadcrumbDirective } from './breadcrumb/breadcrumb.directive';
 import { GovUKBreadcrumbsComponent } from './breadcrumbs.component';
 
@@ -14,11 +13,7 @@ import { GovUKBreadcrumbsComponent } from './breadcrumbs.component';
       }
     </ngx-govuk-breadcrumbs>
   `,
-  imports: [
-    GovUKBreadcrumbsComponent,
-    GovUKBreadcrumbDirective,
-    RouterTestingModule,
-  ],
+  imports: [GovUKBreadcrumbsComponent, GovUKBreadcrumbDirective],
 })
 class TestHostComponent {
   breadcrumbs = [
@@ -34,7 +29,9 @@ describe('GovUKBreadcrumbsComponent', () => {
   let fixture: ComponentFixture<TestHostComponent>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({}).compileComponents();
+    await TestBed.configureTestingModule({
+      providers: [provideRouter([])],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(TestHostComponent);
     component = fixture.componentInstance.component();

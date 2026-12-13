@@ -1,4 +1,3 @@
-import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { CommonFormInputDirective } from '@ngx-uk-frontend/core/form-utils';
@@ -21,7 +20,7 @@ export type GovUKSelectOption = SelectOption;
  */
 @Component({
   selector: 'ngx-govuk-select',
-  imports: [NgClass, ReactiveFormsModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './select.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [

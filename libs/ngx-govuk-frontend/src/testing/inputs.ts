@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Type } from '@angular/core';
+import { Component, Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
@@ -23,7 +23,6 @@ export function expectNoInput(
   const template = `<${selector} [formControl]="control" ${attributes} [${input}]="'on'"></${selector}>`;
 
   @Component({
-    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [component, ReactiveFormsModule],
     template,
   })

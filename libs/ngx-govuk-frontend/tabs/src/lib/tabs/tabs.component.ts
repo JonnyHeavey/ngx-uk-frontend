@@ -33,7 +33,6 @@ const ARROW_KEY_STEPS: ReadonlyMap<string, -1 | 1> = new Map<string, -1 | 1>([
   imports: [NgTemplateOutlet],
   templateUrl: './tabs.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
 })
 export class GovUKTabsComponent extends TabsDirective {
   /** Collection of GOV.UK tab components that are children of this tabs component. */

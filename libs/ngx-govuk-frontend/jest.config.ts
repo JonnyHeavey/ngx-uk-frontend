@@ -1,4 +1,3 @@
-/* eslint-disable */
 export default {
   displayName: 'ngx-govuk-frontend',
   preset: '../../jest.preset.js',

@@ -1,4 +1,3 @@
-import { NgClass } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -30,7 +29,7 @@ import { GovUKRadioOptionDirective } from './radio-option.directive';
  */
 @Component({
   selector: 'ngx-govuk-radio-group',
-  imports: [NgClass, ReactiveFormsModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './radio-group.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [

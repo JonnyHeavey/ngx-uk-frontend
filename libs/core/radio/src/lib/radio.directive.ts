@@ -15,16 +15,16 @@ import {
  * - Accessibility attributes
  * - Common radio functionality
  */
-@Directive({
-  selector: '[libRadio]',
-})
+@Directive()
 export class RadioDirective {
-  // Form control integration
+  /** The form control directive bound to the host: `formControl`, `formControlName` or `ngModel`. */
   readonly ngControl = injectNgControl();
+  /** The common inputs (`inputId`, `extraClasses` and, where taken, `autocomplete`) from the host directive. */
   readonly commonFormInput = inject(CommonFormInputDirective);
 
-  // Basic radio configuration
+  /** Shows the smaller radios. Defaults to false. */
   readonly small = input<boolean>(false);
+  /** Lays the options out on one line. Defaults to false. */
   readonly inline = input<boolean>(false);
 
   /**

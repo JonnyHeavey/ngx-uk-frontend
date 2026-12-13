@@ -1,1 +1,1 @@
-export * from './lib/fieldset.component';
+export { GovUKFieldsetComponent } from './lib/fieldset.component';

@@ -1,2 +1,2 @@
-export * from './lib/accordion-item/accordion-item.component';
-export * from './lib/accordion/accordion.component';
+export { GovUKAccordionItemComponent } from './lib/accordion-item/accordion-item.component';
+export { GovUKAccordionComponent } from './lib/accordion/accordion.component';

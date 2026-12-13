@@ -1,4 +1,3 @@
-import { NgClass } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -6,6 +5,7 @@ import {
   input,
 } from '@angular/core';
 
+/** A GOV.UK tag colour; each maps to a `govuk-tag--{colour}` modifier class. */
 export type GovUKTagColor =
   | 'grey'
   | 'green'
@@ -26,7 +26,6 @@ export type GovUKTagColor =
  */
 @Component({
   selector: 'ngx-govuk-tag',
-  imports: [NgClass],
   templateUrl: './tag.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

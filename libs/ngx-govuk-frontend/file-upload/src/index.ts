@@ -1,1 +1,1 @@
-export * from './lib/file-upload.component';
+export { GovUKFileUploadComponent } from './lib/file-upload.component';

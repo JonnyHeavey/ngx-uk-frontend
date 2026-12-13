@@ -1,9 +1,23 @@
-import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Directive,
+  viewChild,
+} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormGroupDirective } from '../index';
 
+/** Puts the selectorless base directive in a template; the provider lets a query for the base class find it. */
+@Directive({
+  selector: '[libFormGroup]',
+  providers: [
+    { provide: FormGroupDirective, useExisting: TestFormGroupDirective },
+  ],
+})
+class TestFormGroupDirective extends FormGroupDirective {}
+
 @Component({
-  imports: [FormGroupDirective],
+  imports: [TestFormGroupDirective],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div

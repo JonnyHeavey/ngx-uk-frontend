@@ -22,10 +22,7 @@ import { ErrorSummaryItemDirective } from './error-summary-item.directive';
  * Components should extend this directive and provide their own templates
  * with design system-specific CSS classes.
  */
-@Directive({
-  selector: '[libErrorSummary]',
-  standalone: true,
-})
+@Directive()
 export class ErrorSummaryDirective {
   private elementRef = inject(ElementRef);
 

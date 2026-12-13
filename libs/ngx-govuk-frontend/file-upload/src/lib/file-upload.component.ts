@@ -1,4 +1,3 @@
-import { NgClass } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -28,7 +27,6 @@ import {
  */
 @Component({
   selector: 'ngx-govuk-file-upload',
-  imports: [NgClass],
   templateUrl: './file-upload.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [
@@ -77,14 +75,17 @@ export class GovUKFileUploadComponent implements ControlValueAccessor {
     }
   }
 
+  /** Registers the callback the forms API gets the chosen file through. */
   registerOnChange(fn: (value: File | null) => void): void {
     this.onChange = fn;
   }
 
+  /** Registers the callback that marks the control touched. */
   registerOnTouched(fn: () => void): void {
     this.onTouched = fn;
   }
 
+  /** Disables or enables the native input with the bound control. */
   setDisabledState(isDisabled: boolean): void {
     this.disabled.set(isDisabled);
   }

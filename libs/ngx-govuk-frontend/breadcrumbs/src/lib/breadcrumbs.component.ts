@@ -18,7 +18,6 @@ import { GovUKBreadcrumbDirective } from './breadcrumb/breadcrumb.directive';
   imports: [RouterLink],
   templateUrl: './breadcrumbs.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
 })
 export class GovUKBreadcrumbsComponent extends BreadcrumbsDirective {
   /** Collection of GOV.UK breadcrumb items that are children of this component. */

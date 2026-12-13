@@ -1,5 +1,6 @@
 import { Directive, input } from '@angular/core';
 
+/** The development phase a phase banner shows. */
 export type Phase = 'alpha' | 'beta';
 
 /**

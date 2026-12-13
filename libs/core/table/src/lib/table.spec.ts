@@ -1,9 +1,21 @@
-import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Directive,
+  viewChild,
+} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TableDirective } from '../index';
 
+/** Puts the selectorless base directive in a template; the provider lets a query for the base class find it. */
+@Directive({
+  selector: '[libTable]',
+  providers: [{ provide: TableDirective, useExisting: TestTableDirective }],
+})
+class TestTableDirective extends TableDirective {}
+
 @Component({
-  imports: [TableDirective],
+  imports: [TestTableDirective],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <table libTable #captioned caption="Dates and amounts"></table>

@@ -1,1 +1,1 @@
-export * from './lib/table.directive';
+export { TableDirective } from './lib/table.directive';

@@ -173,14 +173,17 @@ function toIsoDate(parts: DateInputParts): string | null {
 export class DateInputValidatorRelay implements Validator {
   private target: Validator | null = null;
 
+  /** Sets the date input that receives the calls. */
   attach(target: Validator): void {
     this.target = target;
   }
 
+  /** Passes the call to the attached date input; valid when none is attached. */
   validate(control: AbstractControl): ValidationErrors | null {
     return this.target?.validate(control) ?? null;
   }
 
+  /** Passes the callback to the attached date input. */
   registerOnValidatorChange(fn: () => void): void {
     this.target?.registerOnValidatorChange?.(fn);
   }

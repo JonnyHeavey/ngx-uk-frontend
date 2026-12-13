@@ -1,4 +1,3 @@
-/* eslint-disable */
 export default {
   displayName: 'govuk-service',
   preset: '../../jest.preset.js',

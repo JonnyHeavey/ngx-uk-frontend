@@ -1,9 +1,35 @@
-import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Directive,
+  viewChild,
+} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ErrorSummaryDirective, ErrorSummaryItemDirective } from '../index';
 
+/** Puts the selectorless base directive in a template; the provider lets a query for the base class find it. */
+@Directive({
+  selector: '[libErrorSummary]',
+  providers: [
+    { provide: ErrorSummaryDirective, useExisting: TestErrorSummaryDirective },
+  ],
+})
+class TestErrorSummaryDirective extends ErrorSummaryDirective {}
+
+/** Puts the selectorless base directive in a template; the provider lets a query for the base class find it. */
+@Directive({
+  selector: 'error-summary-item',
+  providers: [
+    {
+      provide: ErrorSummaryItemDirective,
+      useExisting: TestErrorSummaryItemDirective,
+    },
+  ],
+})
+class TestErrorSummaryItemDirective extends ErrorSummaryItemDirective {}
+
 @Component({
-  imports: [ErrorSummaryDirective, ErrorSummaryItemDirective],
+  imports: [TestErrorSummaryDirective, TestErrorSummaryItemDirective],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div libErrorSummary [title]="title">
@@ -21,7 +47,7 @@ class HostComponent {
 }
 
 @Component({
-  imports: [ErrorSummaryDirective],
+  imports: [TestErrorSummaryDirective],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: '<div libErrorSummary></div>',
 })
@@ -30,14 +56,14 @@ class DefaultHostComponent {
 }
 
 @Component({
-  imports: [ErrorSummaryDirective],
+  imports: [TestErrorSummaryDirective],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: '<div libErrorSummary><p id="inner" tabindex="-1"></p></div>',
 })
 class InnerTargetHostComponent {}
 
 @Component({
-  imports: [ErrorSummaryDirective],
+  imports: [TestErrorSummaryDirective],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: '<div libErrorSummary id="own" tabindex="-1"></div>',
 })

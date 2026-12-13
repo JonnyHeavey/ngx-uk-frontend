@@ -8,21 +8,23 @@ export default [
   {
     files: ['**/*.ts'],
     rules: {
+      // Core directives are base classes with no selector; a selector added later
+      // takes the package prefix, as an element or an attribute.
       '@angular-eslint/directive-selector': [
         'error',
-        {
-          type: 'attribute',
-          prefix: 'lib',
-          style: 'camelCase',
-        },
+        [
+          { type: 'element', prefix: 'ngx-uk', style: 'kebab-case' },
+          { type: 'attribute', prefix: 'ngxUk', style: 'camelCase' },
+        ],
       ],
       '@angular-eslint/component-selector': [
         'error',
-        {
-          type: 'element',
-          prefix: 'lib',
-          style: 'kebab-case',
-        },
+        { type: 'element', prefix: 'ngx-uk', style: 'kebab-case' },
+      ],
+      // The no-op value accessor keeps the ControlValueAccessor parameters it ignores.
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
+        { argsIgnorePattern: '^_' },
       ],
     },
   },

@@ -87,6 +87,9 @@
       }
     },
     "lint": {
+      "options": {
+        "max-warnings": 0
+      },
       "inputs": [
         "default",
         "^default",

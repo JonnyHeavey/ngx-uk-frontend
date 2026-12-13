@@ -1,4 +1,3 @@
-import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { CheckboxDirective } from '@ngx-uk-frontend/core/checkbox';
@@ -16,7 +15,7 @@ import { ValueAccessorDirective } from 'ngx-govuk-frontend/form-utils';
  */
 @Component({
   selector: 'ngx-govuk-checkbox',
-  imports: [NgClass, ReactiveFormsModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './checkbox.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [

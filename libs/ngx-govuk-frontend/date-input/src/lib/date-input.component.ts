@@ -1,4 +1,3 @@
-import { NgClass } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -57,7 +56,6 @@ const FIELDS: readonly { part: DateInputPart; label: string }[] = [
  */
 @Component({
   selector: 'ngx-govuk-date-input',
-  imports: [NgClass],
   templateUrl: './date-input.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
@@ -153,18 +151,22 @@ export class GovUKDateInputComponent
     this.parts.set(readDateInputParts(value) ?? EMPTY_DATE_INPUT_PARTS);
   }
 
+  /** Registers the callback the forms API gets the new value through. */
   registerOnChange(fn: (value: DateInputParts | null) => void): void {
     this.onChange = fn;
   }
 
+  /** Registers the callback that marks the control touched. */
   registerOnTouched(fn: () => void): void {
     this.onTouched = fn;
   }
 
+  /** Disables or enables the three fields with the bound control. */
   setDisabledState(isDisabled: boolean): void {
     this.disabled.set(isDisabled);
   }
 
+  /** Validates the date parts against each other and against `min` and `max`. */
   validate(control: AbstractControl): ValidationErrors | null {
     return validateDateInput(control.value, {
       min: this.min(),
@@ -172,6 +174,7 @@ export class GovUKDateInputComponent
     });
   }
 
+  /** Registers the callback that re-runs validation when `min` or `max` changes. */
   registerOnValidatorChange(fn: () => void): void {
     this.onValidatorChange = fn;
   }

@@ -27,10 +27,14 @@ export default [
   },
   ...nx.configs['flat/angular-template'],
   {
-    files: ['**/*.ts'],
+    // The component catalogue keeps the Eager strategy the Angular 22 migration
+    // gave it until the fake service replaces it.
+    files: [
+      '**/src/app/app.component.ts',
+      '**/src/app/demo/demo.component.ts',
+      '**/src/app/forms/forms.component.ts',
+    ],
     rules: {
-      // Newly enabled by the angular-eslint 22 recommended set. The Angular 22 migration marks
-      // components that had no strategy as Eager to keep their behaviour; this rule reports those.
       '@angular-eslint/prefer-on-push-component-change-detection': 'off',
     },
   },

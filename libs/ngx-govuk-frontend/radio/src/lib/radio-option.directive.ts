@@ -1,4 +1,3 @@
-/* eslint-disable @angular-eslint/directive-selector */
 import { Directive } from '@angular/core';
 import { RadioOptionDirective } from '@ngx-uk-frontend/core/radio';
 

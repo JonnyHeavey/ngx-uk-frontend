@@ -1,4 +1,3 @@
-/* eslint-disable @angular-eslint/directive-selector */
 import { booleanAttribute, Directive, input } from '@angular/core';
 import { GovUKTagColor } from 'ngx-govuk-frontend/tag';
 

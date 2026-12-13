@@ -8,13 +8,13 @@ export default [
   {
     files: ['**/*.ts'],
     rules: {
+      // Directives that mark content children are elements, as the components are.
       '@angular-eslint/directive-selector': [
         'error',
-        {
-          type: 'attribute',
-          prefix: 'ngxGovUk',
-          style: 'camelCase',
-        },
+        [
+          { type: 'element', prefix: 'ngx-govuk', style: 'kebab-case' },
+          { type: 'attribute', prefix: 'ngxGovUk', style: 'camelCase' },
+        ],
       ],
       '@angular-eslint/component-selector': [
         'error',
@@ -30,33 +30,23 @@ export default [
     files: ['**/*.spec.ts'],
     rules: {
       '@angular-eslint/prefer-inject': 'off',
+      // Test hosts keep the Angular 22 migration's Eager strategy: tests set plain
+      // properties on them and then call detectChanges.
+      '@angular-eslint/prefer-on-push-component-change-detection': 'off',
     },
   },
   ...nx.configs['flat/angular-template'],
   {
-    files: ['**/*.ts'],
-    rules: {
-      // Newly enabled by the angular-eslint 22 recommended set. The Angular 22 migration marks
-      // components that had no strategy as Eager to keep their behaviour; this rule reports those.
-      '@angular-eslint/prefer-on-push-component-change-detection': 'off',
-    },
-  },
-  {
-    files: ['**/*.html'],
-    rules: {
-      // Newly enabled by the angular-eslint 22 recommended template set; not enforced before the upgrade.
-      '@angular-eslint/template/click-events-have-key-events': 'off',
-      '@angular-eslint/template/interactive-supports-focus': 'off',
-      '@angular-eslint/template/label-has-associated-control': 'off',
-    },
-  },
-  {
     files: ['**/*.json'],
     rules: {
       // Spec helpers under src/testing are not shipped, so their test-only packages are not peers.
+      // govuk-frontend is a peer for its styles and assets, which no source file imports.
       '@nx/dependency-checks': [
         'warn',
-        { ignoredFiles: ['{projectRoot}/src/testing/**'] },
+        {
+          ignoredFiles: ['{projectRoot}/src/testing/**'],
+          ignoredDependencies: ['govuk-frontend'],
+        },
       ],
     },
     languageOptions: {

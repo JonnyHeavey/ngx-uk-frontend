@@ -1,4 +1,3 @@
-import { NgClass } from '@angular/common';
 import {
   booleanAttribute,
   ChangeDetectionStrategy,
@@ -28,7 +27,7 @@ import {
  */
 @Component({
   selector: 'ngx-govuk-textarea',
-  imports: [NgClass, ReactiveFormsModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './textarea.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [
@@ -37,6 +36,7 @@ import {
   ],
 })
 export class GovUKTextareaComponent extends TextareaDirective {
+  /** Shows how many characters remain under `maxlength`. Defaults to false. */
   readonly showCharacterCount = input(false, { transform: booleanAttribute });
 
   /** The id of the character count message, or `null` when none shows. */
@@ -60,6 +60,7 @@ export class GovUKTextareaComponent extends TextareaDirective {
       : maxlength - this.currentLength();
   });
 
+  /** The character count message, or `null` when there is no `maxlength`. */
   readonly characterCountMessage = computed(() => {
     const remaining = this.remainingCharacters();
 

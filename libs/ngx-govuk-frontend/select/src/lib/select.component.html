@@ -1,6 +1,6 @@
 <select
   class="govuk-select"
-  [ngClass]="commonFormInput.extraClasses()"
+  [class]="commonFormInput.extraClasses()"
   [class.govuk-select--error]="fieldAria.invalid()"
   [attr.aria-invalid]="fieldAria.invalid() ? 'true' : null"
   [attr.aria-describedby]="fieldAria.describedBy()"

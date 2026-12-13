@@ -5,7 +5,7 @@
       [class.govuk-textarea--error]="fieldAria.invalid()"
       [attr.aria-invalid]="fieldAria.invalid() ? 'true' : null"
       [class.govuk-js-character-count]="showCharacterCount()"
-      [ngClass]="commonFormInput.extraClasses()"
+      [class]="commonFormInput.extraClasses()"
       [formControl]="ngControl.control"
       [attr.id]="commonFormInput.inputId() ? commonFormInput.inputId() : null"
       [attr.rows]="rows()"

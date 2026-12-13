@@ -1,4 +1,3 @@
-import { NgClass } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -25,7 +24,7 @@ import {
  */
 @Component({
   selector: 'ngx-govuk-password-input',
-  imports: [NgClass, ReactiveFormsModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './password-input.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [
@@ -34,15 +33,19 @@ import {
   ],
 })
 export class GovUKPasswordInputComponent {
+  /** The form control directive bound to the host: `formControl`, `formControlName` or `ngModel`. */
   readonly ngControl = injectNgControl();
+  /** The common inputs (`inputId`, `extraClasses`, `autocomplete`) from the host directive. */
   readonly commonFormInput = inject(CommonFormInputDirective);
   /** The bound control's touched, invalid, errors and disabled state as signals. */
   readonly controlState = injectControlState(this.ngControl);
   /** `aria-describedby` and `aria-invalid` for the native input. */
   readonly fieldAria = injectFieldAria(this.controlState);
 
+  /** Whether the password shows as plain text. */
   readonly isVisible = signal(false);
 
+  /** Shows the password as plain text, or hides it again. */
   toggleVisibility() {
     this.isVisible.set(!this.isVisible());
   }

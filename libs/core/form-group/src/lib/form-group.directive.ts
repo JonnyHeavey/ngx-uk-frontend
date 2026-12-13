@@ -10,10 +10,7 @@ import { FieldContext, injectUniqueId } from '@ngx-uk-frontend/core/form-utils';
  * that renders those ids provides itself as `FIELD_CONTEXT`, so the controls
  * projected into it are described by them.
  */
-@Directive({
-  selector: '[libFormGroup]',
-  standalone: true,
-})
+@Directive()
 export class FormGroupDirective implements FieldContext {
   /** Text of the label. */
   readonly label = input<string>();
@@ -30,11 +27,14 @@ export class FormGroupDirective implements FieldContext {
   /** Base of the hint and error ids: `labelFor` when set, otherwise a generated id. */
   readonly fieldId = injectUniqueId('ngx-uk-field', () => this.labelFor());
 
+  /** Id of the hint, `{fieldId}-hint`; null while there is no hint. */
   readonly hintId = computed(() =>
     this.hint() ? `${this.fieldId()}-hint` : null,
   );
+  /** Id of the error message, `{fieldId}-error`; null while there is no error message. */
   readonly errorId = computed(() =>
     this.errorMessage() ? `${this.fieldId()}-error` : null,
   );
+  /** Whether the group shows an error message. */
   readonly hasError = computed(() => !!this.errorMessage());
 }
