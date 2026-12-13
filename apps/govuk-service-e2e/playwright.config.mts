@@ -13,7 +13,8 @@ const baseURL = `http://localhost:${port}`;
 /**
  * Report, video, trace and screenshots go under `dist/.playwright/`, which
  * Git ignores. Video and trace are kept for every test, passing or failing,
- * because the pull request shows them.
+ * because the pull request shows them. The journey test saves its screenshots
+ * under `journey-screenshots/{project}/` beside the test output.
  */
 export default defineConfig({
   ...nxE2EPreset(import.meta.dirname, {
@@ -36,6 +37,13 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      // The whole journey again at phone width, where the service navigation
+      // collapses behind its "Menu" button.
+      name: 'phone',
+      testMatch: 'journey.spec.ts',
+      use: { ...devices['Pixel 7'] },
     },
   ],
 });

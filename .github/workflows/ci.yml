@@ -54,4 +54,15 @@ jobs:
       - run: npx nx affected -t e2e
         env:
           NX_NO_CLOUD: true
+      # The report holds each test's video and trace; the journey screenshots
+      # sit beside it. Uploaded when the tests fail too, to show what broke.
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: govuk-service-playwright-report
+          path: |
+            dist/.playwright/apps/govuk-service-e2e/playwright-report
+            dist/.playwright/apps/govuk-service-e2e/journey-screenshots
+          if-no-files-found: ignore
+          retention-days: 30
       - run: npx nx build-storybook ngx-govuk-frontend
