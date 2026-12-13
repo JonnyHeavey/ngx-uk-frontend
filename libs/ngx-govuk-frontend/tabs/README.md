@@ -92,6 +92,16 @@ export class TabsExampleComponent {
 </ngx-govuk-tabs>
 ```
 
+## Accessibility
+
+The tabs follow the `govuk-frontend` tabs markup:
+
+- The selected tab link has `aria-selected="true"` and `tabindex="0"`. Every other tab link has `aria-selected="false"` and `tabindex="-1"`, so the Tab key reaches only the selected tab.
+- Each tab link has the `id` `tab_{id}`, an `href` of `#{id}` and an `aria-controls` that names its panel. Each panel has the tab's `id` and is labelled by its tab link.
+- The left and right arrow keys move selection and focus to the previous or next tab. At the first or last tab, the key does nothing.
+
+Each tab `id` must be unique on the page, because it becomes the `id` of the panel.
+
 ## API Reference
 
 ### GovUKTabsComponent
@@ -100,14 +110,14 @@ export class TabsExampleComponent {
 
 | Name        | Type     | Required | Description                                                              |
 | ----------- | -------- | -------- | ------------------------------------------------------------------------ |
-| `title`     | `string` | Yes      | The title for the tabs component                                         |
+| `title`     | `string` | Yes      | The text of the tabs heading, such as "Contents"                         |
 | `activeTab` | `number` | No       | Two-way binding for the index of the currently selected tab (default: 0) |
 
 ### GovUKTabComponent
 
 #### Inputs
 
-| Name    | Type     | Required | Description                       |
-| ------- | -------- | -------- | --------------------------------- |
-| `id`    | `string` | Yes      | The unique identifier for the tab |
-| `title` | `string` | Yes      | The text displayed in the tab     |
+| Name    | Type     | Required | Description                   |
+| ------- | -------- | -------- | ----------------------------- |
+| `id`    | `string` | Yes      | The `id` of the tab's panel   |
+| `title` | `string` | Yes      | The text displayed in the tab |
