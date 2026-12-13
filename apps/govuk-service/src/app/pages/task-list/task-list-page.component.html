@@ -9,6 +9,8 @@
       {{ tasks().length === 1 ? 'section' : 'sections' }}.
     </p>
 
+    <h2 class="govuk-heading-m">Tell us about you and your bees</h2>
+
     <ngx-govuk-task-list>
       @for (task of tasks(); track task.id) {
         <!-- A completed task shows plain text; an open one a blue tag, as in the reference. -->
@@ -19,6 +21,21 @@
           [tagColor]="task.isCompleted ? undefined : 'blue'"
         />
       }
+    </ngx-govuk-task-list>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-7">Apply</h2>
+
+    <ngx-govuk-task-list>
+      <!-- Until every task is completed, the row is plain text with no link. -->
+      <ngx-govuk-task-list-item
+        title="Check your answers"
+        [routerLink]="checkAnswersPath"
+        [noLink]="!canCheckAnswers()"
+        [statusText]="
+          canCheckAnswers() ? 'Not yet started' : 'Cannot start yet'
+        "
+        [tagColor]="canCheckAnswers() ? 'blue' : undefined"
+      />
     </ngx-govuk-task-list>
   </div>
 </div>

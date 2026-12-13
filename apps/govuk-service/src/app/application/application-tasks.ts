@@ -1,10 +1,45 @@
 import { DateInputParts } from 'ngx-govuk-frontend/date-input';
+import {
+  ApiaryRegion,
+  ApiaryType,
+  BeekeepingExperience,
+  BeeSpecies,
+} from './answer-options';
 
 /** The answers to the "About you" task. */
 export interface AboutYouAnswers {
   readonly fullName: string;
   readonly email: string;
   readonly dateOfBirth: DateInputParts;
+}
+
+/** The answers to the "Your apiary" task. */
+export interface ApiaryAnswers {
+  readonly street: string;
+  readonly town: string;
+  readonly postcode: string;
+  readonly region: ApiaryRegion;
+  readonly apiaryType: ApiaryType;
+  readonly hiveCount: number;
+}
+
+/** The answers to the "Your bees" task. */
+export interface BeesAnswers {
+  /** Every kind of bee the applicant keeps; never empty. */
+  readonly species: readonly BeeSpecies[];
+  readonly experience: BeekeepingExperience;
+  readonly hasBeenInspected: boolean;
+  /** What the last inspection found; empty when no inspector has visited. */
+  readonly inspectionDetails: string;
+}
+
+/**
+ * The answers to the "Site plan" task. Only the file's name is kept: the
+ * service has no back end to send the file to, and `sessionStorage`, which
+ * keeps answers across a reload, holds text only.
+ */
+export interface DocumentsAnswers {
+  readonly sitePlanFileName: string;
 }
 
 /**
@@ -14,6 +49,9 @@ export interface AboutYouAnswers {
  */
 export interface TaskAnswers {
   readonly 'about-you': AboutYouAnswers;
+  readonly apiary: ApiaryAnswers;
+  readonly bees: BeesAnswers;
+  readonly documents: DocumentsAnswers;
 }
 
 export type TaskId = keyof TaskAnswers;
@@ -31,7 +69,13 @@ export interface ApplicationTask {
 /** The tasks of the application, in the order the task list shows them. */
 export const APPLICATION_TASKS: readonly ApplicationTask[] = [
   { id: 'about-you', title: 'About you', path: '/apply/about-you' },
+  { id: 'apiary', title: 'Your apiary', path: '/apply/apiary' },
+  { id: 'bees', title: 'Your bees', path: '/apply/bees' },
+  { id: 'documents', title: 'Site plan', path: '/apply/documents' },
 ];
 
 /** The address of the task list, where every question page returns. */
 export const TASK_LIST_PATH = '/apply';
+
+/** The address of the check-answers page, which opens once every task is completed. */
+export const CHECK_ANSWERS_PATH = '/apply/check-answers';

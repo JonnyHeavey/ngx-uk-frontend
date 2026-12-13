@@ -1,0 +1,80 @@
+<ngx-govuk-back-link [link]="taskListPath" />
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <ngx-govuk-frontend-question-error-summary [report]="errors.report()" />
+
+    <h1 class="govuk-heading-l">Your bees</h1>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <ngx-govuk-fieldset
+        legend="Which bees do you keep?"
+        hint="Select all that apply."
+        [errorMessage]="errors.message('species')"
+      >
+        <!-- The library has no checkbox group, so the page gives the boxes their container. -->
+        <div
+          class="govuk-checkboxes"
+          data-module="govuk-checkboxes"
+          formGroupName="species"
+        >
+          @for (bee of beeSpecies; track bee.value) {
+            <ngx-govuk-checkbox
+              [formControlName]="bee.value"
+              [inputId]="'species-' + bee.value"
+              [label]="bee.label"
+            />
+          }
+        </div>
+      </ngx-govuk-fieldset>
+
+      <ngx-govuk-fieldset
+        legend="How long have you kept bees?"
+        [errorMessage]="errors.message('experience')"
+      >
+        <ngx-govuk-radio-group
+          formControlName="experience"
+          inputId="experience"
+        >
+          @for (option of experienceOptions; track option.value) {
+            <ngx-govuk-radio-option
+              [value]="option.value"
+              [label]="option.label"
+            />
+          }
+        </ngx-govuk-radio-group>
+      </ngx-govuk-fieldset>
+
+      <ngx-govuk-fieldset
+        legend="Has a bee inspector visited your apiary before?"
+        [errorMessage]="errors.message('hasBeenInspected')"
+      >
+        <ngx-govuk-radio-group
+          formControlName="hasBeenInspected"
+          inputId="has-been-inspected"
+          [inline]="true"
+        >
+          <ngx-govuk-radio-option value="yes" label="Yes" />
+          <ngx-govuk-radio-option value="no" label="No" />
+        </ngx-govuk-radio-group>
+      </ngx-govuk-fieldset>
+
+      <ngx-govuk-form-group
+        label="If an inspector has visited, what did they find?"
+        labelFor="inspection-details"
+        hint="Include the date of the last visit and any disease the inspector found. Leave this blank if no inspector has visited."
+        [errorMessage]="errors.message('inspectionDetails')"
+      >
+        <ngx-govuk-textarea
+          formControlName="inspectionDetails"
+          inputId="inspection-details"
+          [rows]="5"
+          [maxlength]="mostInspectionDetailCharacters"
+          [showCharacterCount]="true"
+        />
+      </ngx-govuk-form-group>
+
+      <ngx-govuk-button>Save and continue</ngx-govuk-button>
+    </form>
+  </div>
+</div>

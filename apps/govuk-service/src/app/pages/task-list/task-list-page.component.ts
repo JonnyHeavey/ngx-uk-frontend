@@ -9,7 +9,10 @@ import {
   GovUKTaskListComponent,
   GovUKTaskListItemDirective,
 } from 'ngx-govuk-frontend/task-list';
-import { APPLICATION_TASKS } from '../../application/application-tasks';
+import {
+  APPLICATION_TASKS,
+  CHECK_ANSWERS_PATH,
+} from '../../application/application-tasks';
 import { ApplicationStore } from '../../application/application.store';
 
 /** The task list: each task of the application and whether it is completed. */
@@ -35,6 +38,13 @@ export class TaskListPageComponent {
   protected readonly completedCount = computed(
     () => this.tasks().filter((task) => task.isCompleted).length,
   );
+
+  /** The answers can be checked once every task is completed. */
+  protected readonly canCheckAnswers = computed(
+    () => this.completedCount() === this.tasks().length,
+  );
+
+  protected readonly checkAnswersPath = CHECK_ANSWERS_PATH;
 
   constructor() {
     // The task list is where an application begins, so a question page

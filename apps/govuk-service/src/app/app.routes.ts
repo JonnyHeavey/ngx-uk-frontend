@@ -32,6 +32,33 @@ export const appRoutes: Route[] = [
       ),
   },
   {
+    path: 'apply/apiary',
+    title: pageTitle('Your apiary'),
+    canActivate: [applicationStartedGuard],
+    loadComponent: () =>
+      import('./pages/apiary/apiary-page.component').then(
+        (m) => m.ApiaryPageComponent,
+      ),
+  },
+  {
+    path: 'apply/bees',
+    title: pageTitle('Your bees'),
+    canActivate: [applicationStartedGuard],
+    loadComponent: () =>
+      import('./pages/bees/bees-page.component').then(
+        (m) => m.BeesPageComponent,
+      ),
+  },
+  {
+    path: 'apply/documents',
+    title: pageTitle('Upload a site plan'),
+    canActivate: [applicationStartedGuard],
+    loadComponent: () =>
+      import('./pages/documents/documents-page.component').then(
+        (m) => m.DocumentsPageComponent,
+      ),
+  },
+  {
     path: '**',
     title: pageTitle('Page not found'),
     loadComponent: () =>

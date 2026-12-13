@@ -1,0 +1,47 @@
+<ngx-govuk-back-link [link]="taskListPath" />
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <ngx-govuk-frontend-question-error-summary [report]="errors.report()" />
+
+    <h1 class="govuk-heading-l">Upload a site plan</h1>
+
+    <p class="govuk-body">
+      A site plan shows where the hives are and what is around them. The bee
+      inspector uses it to find the apiary.
+    </p>
+
+    <ngx-govuk-details summary="What the site plan must show">
+      <ul class="govuk-list govuk-list--bullet">
+        <li>the boundary of the land the apiary is on</li>
+        <li>where each hive stands</li>
+        <li>paths, roads and buildings within 50 metres of the hives</li>
+        <li>how to reach the apiary from the nearest road</li>
+      </ul>
+    </ngx-govuk-details>
+
+    <ngx-govuk-warning-text>
+      Do not include the names or addresses of your neighbours on the plan.
+    </ngx-govuk-warning-text>
+
+    @if (uploadedFileName) {
+      <p class="govuk-body">
+        You have uploaded <strong>{{ uploadedFileName }}</strong>. Choose a file
+        only if you want to replace it.
+      </p>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <ngx-govuk-form-group
+        label="Upload a file"
+        labelFor="site-plan"
+        [hint]="sitePlanHint"
+        [errorMessage]="errors.message('sitePlan')"
+      >
+        <ngx-govuk-file-upload formControlName="sitePlan" inputId="site-plan" />
+      </ngx-govuk-form-group>
+
+      <ngx-govuk-button>Save and continue</ngx-govuk-button>
+    </form>
+  </div>
+</div>

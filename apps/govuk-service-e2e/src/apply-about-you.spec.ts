@@ -1,4 +1,10 @@
 import type { Page } from '@playwright/test';
+import {
+  answerAboutYou,
+  openTask,
+  openTaskList,
+  taskRow,
+} from './support/journey';
 import { expect, test } from './support/test';
 
 const FIELD_ERRORS = [
@@ -16,26 +22,9 @@ const FIELD_ERRORS = [
   },
 ] as const;
 
-async function openTaskList(page: Page): Promise<void> {
-  await page.goto('/apply');
-  await expect(
-    page.getByRole('heading', {
-      level: 1,
-      name: 'Your beekeeping licence application',
-    }),
-  ).toBeVisible();
-}
-
 async function openAboutYou(page: Page): Promise<void> {
   await openTaskList(page);
-  await page.getByRole('link', { name: 'About you' }).click();
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'About you' }),
-  ).toBeVisible();
-}
-
-function taskRow(page: Page, task: string) {
-  return page.locator('.govuk-task-list__item', { hasText: task });
+  await openTask(page, 'About you', 'About you');
 }
 
 test.describe('Task list', () => {
@@ -47,7 +36,7 @@ test.describe('Task list', () => {
 
     await expect(taskRow(page, 'About you')).toContainText('Not yet started');
     await expect(
-      page.getByText('You have completed 0 of 1 section.'),
+      page.getByText('You have completed 0 of 4 sections.'),
     ).toBeVisible();
     await expectNoAxeViolations();
   });
@@ -160,12 +149,7 @@ test.describe('About you', () => {
 
   test.describe('submitted with valid answers', () => {
     test.beforeEach(async ({ page }) => {
-      await page.getByLabel('Full name').fill('Ada Lovelace');
-      await page.getByLabel('Email address').fill('ada@example.com');
-      await page.getByLabel('Day').fill('10');
-      await page.getByLabel('Month').fill('12');
-      await page.getByLabel('Year').fill('1985');
-      await page.getByRole('button', { name: 'Save and continue' }).click();
+      await answerAboutYou(page);
     });
 
     test('returns to the task list with the task completed', async ({
@@ -175,7 +159,7 @@ test.describe('About you', () => {
       expect(new URL(page.url()).pathname).toBe('/apply');
       await expect(taskRow(page, 'About you')).toContainText('Completed');
       await expect(
-        page.getByText('You have completed 1 of 1 section.'),
+        page.getByText('You have completed 1 of 4 sections.'),
       ).toBeVisible();
       await expectNoAxeViolations();
     });
