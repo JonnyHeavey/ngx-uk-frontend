@@ -242,6 +242,23 @@ describe('PaginationDirective', () => {
       expect(new Set(ellipses.map((e) => e.id)).size).toBe(2);
     });
 
+    it('gives the ellipses the same ids each time the items are worked out', () => {
+      const { fixture, pagination } = setup(1000, 50);
+      const ellipsisIds = () =>
+        pagination
+          .computedItems()
+          .filter((i) => i.ellipsis)
+          .map((i) => i.id);
+      const first = ellipsisIds();
+
+      fixture.componentInstance.currentPage.set(51);
+      fixture.detectChanges();
+      fixture.componentInstance.currentPage.set(50);
+      fixture.detectChanges();
+
+      expect(ellipsisIds()).toEqual(first);
+    });
+
     it('follows a change of the current page', () => {
       const { fixture, pagination } = setup(1000, 1);
       fixture.componentInstance.currentPage.set(50);

@@ -1,1 +1,1 @@
-export * from './lib/pagination.directive';
+export { PaginationDirective } from './lib/pagination.directive';

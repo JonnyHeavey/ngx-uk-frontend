@@ -52,9 +52,6 @@ export class PaginationDirective {
   /** Output event when the next link is clicked */
   readonly nextClick = output<void>();
 
-  /** Counter for generating unique IDs */
-  private ellipsisCounter = 0;
-
   /** Computed total number of pages */
   readonly totalPages = computed(() =>
     Math.ceil(this.itemCount() / this.itemsPerPage()),
@@ -88,19 +85,19 @@ export class PaginationDirective {
     if (currentPage <= 4) {
       // Near the start: show 1 2 3 4 5 ... 100
       items.push(...this.createSequentialItems(2, 5));
-      items.push(this.createEllipsisItem());
+      items.push(this.createEllipsisItem('end'));
       items.push(this.createPageItem(totalPages));
     } else if (currentPage >= totalPages - 3) {
       // Near the end: show 1 ... 96 97 98 99 100
-      items.push(this.createEllipsisItem());
+      items.push(this.createEllipsisItem('start'));
       items.push(...this.createSequentialItems(totalPages - 4, totalPages));
     } else {
       // In the middle: show 1 ... 49 50 51 ... 100
-      items.push(this.createEllipsisItem());
+      items.push(this.createEllipsisItem('start'));
       items.push(
         ...this.createSequentialItems(currentPage - 1, currentPage + 1),
       );
-      items.push(this.createEllipsisItem());
+      items.push(this.createEllipsisItem('end'));
       items.push(this.createPageItem(totalPages));
     }
 
@@ -129,13 +126,15 @@ export class PaginationDirective {
   }
 
   /**
-   * Creates an ellipsis item
+   * Creates an ellipsis item. Its id names the gap it stands for (after the
+   * first page or before the last), so the id is the same each time the items
+   * are worked out and differs between the two gaps.
    */
-  protected createEllipsisItem(): PageItem {
+  protected createEllipsisItem(gap: 'start' | 'end'): PageItem {
     return {
       number: '',
       ellipsis: true,
-      id: `ellipsis-${++this.ellipsisCounter}`,
+      id: `ellipsis-${gap}`,
     };
   }
 

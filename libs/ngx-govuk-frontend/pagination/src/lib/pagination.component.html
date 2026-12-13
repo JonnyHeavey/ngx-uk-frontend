@@ -1,11 +1,17 @@
-<nav class="govuk-pagination" [class.govuk-pagination--block]="isBlockMode()">
+<nav
+  class="govuk-pagination"
+  [class.govuk-pagination--block]="isBlockMode()"
+  [attr.aria-label]="landmarkLabel()"
+>
   @if (hasPreviousPage()) {
     <div class="govuk-pagination__prev">
       <a
         class="govuk-link govuk-pagination__link"
-        href="javascript:void(0)"
         rel="prev"
-        (click)="$event.preventDefault(); previousClick.emit()"
+        [routerLink]="[]"
+        [queryParams]="{ page: previousPage() }"
+        queryParamsHandling="merge"
+        (click)="followsHere($event) && previousClick.emit()"
       >
         <svg
           class="govuk-pagination__icon govuk-pagination__icon--prev"
@@ -44,10 +50,12 @@
             @if (!item.ellipsis) {
               <a
                 class="govuk-link govuk-pagination__link"
-                href="javascript:void(0)"
+                [routerLink]="[]"
+                [queryParams]="{ page: item.pageNumber }"
+                queryParamsHandling="merge"
                 [attr.aria-label]="'Page ' + item.number"
                 [attr.aria-current]="item.current ? 'page' : null"
-                (click)="$event.preventDefault(); onPageClick(item)"
+                (click)="followsHere($event) && onPageClick(item)"
               >
                 {{ item.number }}
               </a>
@@ -64,9 +72,11 @@
     <div class="govuk-pagination__next">
       <a
         class="govuk-link govuk-pagination__link"
-        href="javascript:void(0)"
         rel="next"
-        (click)="$event.preventDefault(); nextClick.emit()"
+        [routerLink]="[]"
+        [queryParams]="{ page: nextPage() }"
+        queryParamsHandling="merge"
+        (click)="followsHere($event) && nextClick.emit()"
       >
         <span class="govuk-pagination__link-title">
           {{ nextTitle() }}<span class="govuk-visually-hidden"> page</span>
