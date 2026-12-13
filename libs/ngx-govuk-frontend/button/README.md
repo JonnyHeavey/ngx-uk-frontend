@@ -45,7 +45,7 @@ export class ExampleComponent {}
 <!-- Disabled button -->
 <ngx-govuk-button [disabled]="true">Disabled button</ngx-govuk-button>
 
-<!-- Start button with forward arrow icon -->
+<!-- Start button: govuk-button--start class and forward arrow icon -->
 <ngx-govuk-button [start]="true">Start now</ngx-govuk-button>
 
 <!-- Button group for related actions -->
@@ -63,3 +63,9 @@ The button component supports the following color variants:
 - secondary
 - warning
 - inverse (for use on dark backgrounds)
+
+### Start button
+
+`[start]="true"` makes a start button: it adds the `govuk-button--start` class and the forward arrow icon, as in the GOV.UK Design System.
+
+The component always renders a `<button>`. The GOV.UK start button is usually a link; to navigate from it, handle `(click)`.

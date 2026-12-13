@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import {
   GovUKCookieBannerComponent,
+  GovUKCookieChoice,
   GovUKCookieConfirmationComponent,
 } from 'ngx-govuk-frontend/cookie-banner';
 import {
@@ -18,9 +19,6 @@ import {
 } from 'ngx-govuk-frontend/service-navigation';
 import { GovUKSkipLinkComponent } from 'ngx-govuk-frontend/skip-link';
 import { SERVICE_NAME } from './service-name';
-
-/** Which cookie message the shell shows above the header. */
-type CookieMessage = 'banner' | 'confirmation' | 'none';
 
 /**
  * The GOV.UK page template every page of the service sits in: skip link,
@@ -48,14 +46,16 @@ type CookieMessage = 'banner' | 'confirmation' | 'none';
 })
 export class AppComponent {
   protected readonly serviceName = SERVICE_NAME;
-  protected readonly cookieMessage = signal<CookieMessage>('banner');
+  /** The user's answer to the cookie banner; `null` until they answer. */
+  protected readonly cookieChoice = signal<GovUKCookieChoice | null>(null);
+  protected readonly cookieMessageHidden = signal(false);
 
-  /** Accepting or rejecting cookies replaces the banner with its confirmation. */
-  protected confirmCookieChoice(): void {
-    this.cookieMessage.set('confirmation');
+  /** Accepting or rejecting cookies replaces the banner with a confirmation of that choice. */
+  protected setCookieChoice(choice: GovUKCookieChoice): void {
+    this.cookieChoice.set(choice);
   }
 
   protected hideCookieMessage(): void {
-    this.cookieMessage.set('none');
+    this.cookieMessageHidden.set(true);
   }
 }

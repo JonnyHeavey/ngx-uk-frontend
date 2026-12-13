@@ -29,7 +29,10 @@ export type GovUKButtonColorType =
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GovUKButtonComponent extends ButtonDirective {
-  /** Whether to show the start icon (forward arrow). Defaults to false. */
+  /**
+   * Whether this is a start button: adds the `govuk-button--start` class and
+   * the start icon (forward arrow). Defaults to false.
+   */
   readonly start = input(false, { transform: booleanAttribute });
 
   /**

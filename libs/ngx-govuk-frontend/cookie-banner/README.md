@@ -38,12 +38,13 @@ import {
 
 ```html
 @if (showConfirmation) {
-<ngx-govuk-cookie-confirmation appName="this service" settingsHref="/cookies" (hide)="hideConfirmation()" />
+<ngx-govuk-cookie-confirmation appName="this service" [choice]="cookieChoice" settingsHref="/cookies" (hide)="hideConfirmation()" />
 }
 ```
 
 ```typescript
 import { Component } from '@angular/core';
+import { GovUKCookieChoice } from 'ngx-govuk-frontend/cookie-banner';
 
 @Component({
   // ...
@@ -51,16 +52,19 @@ import { Component } from '@angular/core';
 export class MyComponent {
   showCookieBanner = true;
   showConfirmation = false;
+  cookieChoice: GovUKCookieChoice = 'accepted';
 
   onAcceptCookies() {
     this.showCookieBanner = false;
     this.showConfirmation = true;
+    this.cookieChoice = 'accepted';
     // Add logic to set cookies
   }
 
   onRejectCookies() {
     this.showCookieBanner = false;
     this.showConfirmation = true;
+    this.cookieChoice = 'rejected';
     // Add logic to reject cookies
   }
 
@@ -69,6 +73,10 @@ export class MyComponent {
   }
 }
 ```
+
+## Confirmation message
+
+The confirmation states the user's choice: "You've accepted additional cookies" when `choice` is `'accepted'`, and "You've rejected additional cookies" when it is `'rejected'`. As in the GOV.UK Design System, the message has `role="alert"`, so screen readers announce it when it replaces the banner.
 
 ## Keyboard and links
 
@@ -88,9 +96,10 @@ export class MyComponent {
 
 ### `GovUKCookieConfirmationComponent`
 
-| Name             | Type     | Description                                                                    |
-| ---------------- | -------- | ------------------------------------------------------------------------------ |
-| `appName`        | `string` | Required. The name of the service, used in the region label.                   |
-| `settingsHref`   | `string` | The address of the "change your cookie settings" link. Defaults to `/cookies`. |
-| `changeSettings` | output   | Emits when the user follows "change your cookie settings".                     |
-| `hide`           | output   | Emits when the user presses "Hide cookie message".                             |
+| Name             | Type                | Description                                                                    |
+| ---------------- | ------------------- | ------------------------------------------------------------------------------ |
+| `appName`        | `string`            | Required. The name of the service, used in the region label.                   |
+| `choice`         | `GovUKCookieChoice` | Required. `'accepted'` or `'rejected'`: the choice the message states.         |
+| `settingsHref`   | `string`            | The address of the "change your cookie settings" link. Defaults to `/cookies`. |
+| `changeSettings` | output              | Emits when the user follows "change your cookie settings".                     |
+| `hide`           | output              | Emits when the user presses "Hide cookie message".                             |

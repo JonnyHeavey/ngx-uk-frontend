@@ -9,6 +9,9 @@ import {
   GovUKButtonGroupComponent,
 } from 'ngx-govuk-frontend/button';
 
+/** The user's answer to the cookie banner, which the confirmation message states. */
+export type GovUKCookieChoice = 'accepted' | 'rejected';
+
 /**
  * This component implements the confirmation message within the GOV.UK Design System cookie banner.
  * It displays after the user accepts or rejects cookies.
@@ -24,6 +27,13 @@ import {
 export class GovUKCookieConfirmationComponent {
   /** The name of the application or service, used in the region label. This input is required, as on the cookie banner. */
   readonly appName = input.required<string>();
+
+  /**
+   * Whether the user accepted or rejected additional cookies. The message says
+   * "You've accepted additional cookies" or "You've rejected additional
+   * cookies". This input is required.
+   */
+  readonly choice = input.required<GovUKCookieChoice>();
 
   /** The address of the page where users change their cookie settings. Defaults to `/cookies`. */
   readonly settingsHref = input('/cookies');

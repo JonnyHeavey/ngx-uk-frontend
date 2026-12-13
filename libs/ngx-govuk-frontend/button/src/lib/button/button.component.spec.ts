@@ -70,6 +70,31 @@ describe('ButtonComponent', () => {
     expect(iconElement).toBeTruthy();
   });
 
+  it('styles a start button with govuk-button--start, as the reference does', () => {
+    fixture.componentRef.setInput('start', true);
+    fixture.detectChanges();
+    const buttonElement: HTMLButtonElement =
+      fixture.nativeElement.querySelector('button');
+    expect(buttonElement.classList).toContain('govuk-button');
+    expect(buttonElement.classList).toContain('govuk-button--start');
+  });
+
+  it('keeps the start modifier alongside a colour modifier', () => {
+    fixture.componentRef.setInput('start', true);
+    fixture.componentRef.setInput('color', 'secondary');
+    fixture.detectChanges();
+    const buttonElement: HTMLButtonElement =
+      fixture.nativeElement.querySelector('button');
+    expect(buttonElement.classList).toContain('govuk-button--start');
+    expect(buttonElement.classList).toContain('govuk-button--secondary');
+  });
+
+  it('does not style a plain button as a start button', () => {
+    const buttonElement: HTMLButtonElement =
+      fixture.nativeElement.querySelector('button');
+    expect(buttonElement.classList).not.toContain('govuk-button--start');
+  });
+
   it('should not show start icon when start is false', () => {
     fixture.componentRef.setInput('start', false);
     fixture.detectChanges();

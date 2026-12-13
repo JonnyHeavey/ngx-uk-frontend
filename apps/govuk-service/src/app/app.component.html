@@ -2,17 +2,18 @@
   >Skip to main content</ngx-govuk-skip-link
 >
 
-@switch (cookieMessage()) {
-  @case ('banner') {
+@if (!cookieMessageHidden()) {
+  @let choice = cookieChoice();
+  @if (choice === null) {
     <ngx-govuk-cookie-banner
       [appName]="serviceName"
-      (accept)="confirmCookieChoice()"
-      (reject)="confirmCookieChoice()"
+      (accept)="setCookieChoice('accepted')"
+      (reject)="setCookieChoice('rejected')"
     />
-  }
-  @case ('confirmation') {
+  } @else {
     <ngx-govuk-cookie-confirmation
       [appName]="serviceName"
+      [choice]="choice"
       (hide)="hideCookieMessage()"
     />
   }

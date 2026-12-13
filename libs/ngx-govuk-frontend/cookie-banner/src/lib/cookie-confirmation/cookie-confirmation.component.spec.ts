@@ -14,6 +14,7 @@ describe('CookieConfirmationComponent', () => {
     fixture = TestBed.createComponent(GovUKCookieConfirmationComponent);
     component = fixture.componentInstance;
     fixture.componentRef.setInput('appName', 'test service');
+    fixture.componentRef.setInput('choice', 'accepted');
     fixture.detectChanges();
   });
 
@@ -66,11 +67,34 @@ describe('CookieConfirmationComponent', () => {
     });
   });
 
-  it('should display acceptance message when cookies are accepted', () => {
-    const messageElement = fixture.nativeElement.querySelector('.govuk-body');
-    expect(messageElement.textContent.trim()).toBe(
-      "You've accepted additional cookies. You can change your cookie settings at any time.",
-    );
+  describe('message', () => {
+    const message = (): string =>
+      fixture.nativeElement
+        .querySelector('.govuk-cookie-banner__content .govuk-body')
+        .textContent.replace(/\s+/g, ' ')
+        .trim();
+
+    it('says the user accepted additional cookies when the choice is accepted', () => {
+      expect(message()).toBe(
+        "You've accepted additional cookies. You can change your cookie settings at any time.",
+      );
+    });
+
+    it('says the user rejected additional cookies when the choice is rejected', () => {
+      fixture.componentRef.setInput('choice', 'rejected');
+      fixture.detectChanges();
+      expect(message()).toBe(
+        "You've rejected additional cookies. You can change your cookie settings at any time.",
+      );
+    });
+
+    it('gives the message role="alert", as the reference markup does', () => {
+      const alert: HTMLElement =
+        fixture.nativeElement.querySelector('[role="alert"]');
+      expect(alert).not.toBeNull();
+      expect(alert.classList).toContain('govuk-cookie-banner__message');
+      expect(alert.textContent).toContain('additional cookies');
+    });
   });
 
   it('should emit hide event when hide button is clicked', () => {
@@ -124,6 +148,12 @@ describe('CookieConfirmationComponent', () => {
   });
 
   it('has no axe violations', async () => {
+    await expectNoAxeViolations(fixture.nativeElement);
+  });
+
+  it('has no axe violations when the choice is rejected', async () => {
+    fixture.componentRef.setInput('choice', 'rejected');
+    fixture.detectChanges();
     await expectNoAxeViolations(fixture.nativeElement);
   });
 });

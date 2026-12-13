@@ -9,6 +9,12 @@ import { GovUKCookieConfirmationComponent } from './cookie-confirmation.componen
 const meta: Meta<GovUKCookieConfirmationComponent> = {
   component: GovUKCookieConfirmationComponent,
   title: 'Cookies/GovUKCookieConfirmationComponent',
+  argTypes: {
+    choice: {
+      options: ['accepted', 'rejected'],
+      control: { type: 'radio' },
+    },
+  },
 };
 export default meta;
 type Story = StoryObj<GovUKCookieConfirmationComponent>;
@@ -22,5 +28,14 @@ export const Primary: Story = {
   render: Template,
   args: {
     appName: 'Test Application',
+    choice: 'accepted',
+  },
+};
+
+export const Rejected: Story = {
+  render: Template,
+  args: {
+    appName: 'Test Application',
+    choice: 'rejected',
   },
 };
