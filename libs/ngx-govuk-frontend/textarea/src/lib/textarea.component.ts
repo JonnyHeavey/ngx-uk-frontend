@@ -4,16 +4,16 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  DestroyRef,
-  inject,
+  effect,
   input,
-  OnInit,
   signal,
   WritableSignal,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
-import { CommonFormInputDirective } from '@ngx-uk-frontend/core/form-utils';
+import {
+  CommonFormInputDirective,
+  injectFieldAria,
+} from '@ngx-uk-frontend/core/form-utils';
 import { TextareaDirective } from '@ngx-uk-frontend/core/textarea';
 import {
   inputCommonInputs,
@@ -36,13 +36,21 @@ import {
     { directive: CommonFormInputDirective, inputs: inputCommonInputs },
   ],
 })
-export class GovUKTextareaComponent
-  extends TextareaDirective
-  implements OnInit
-{
-  private readonly destroyRef = inject(DestroyRef);
-
+export class GovUKTextareaComponent extends TextareaDirective {
   readonly showCharacterCount = input(false, { transform: booleanAttribute });
+
+  /** The id of the character count message, or `null` when none shows. */
+  readonly characterCountId = computed(() => {
+    const id = this.commonFormInput.inputId();
+    return this.showCharacterCount() && this.maxlength() && id
+      ? `${id}-info`
+      : null;
+  });
+
+  /** `aria-describedby` and `aria-invalid`; the description ends with the character count message. */
+  readonly fieldAria = injectFieldAria(this.controlState, {
+    describedBy: () => this.characterCountId(),
+  });
 
   private readonly currentLength: WritableSignal<number> = signal(0);
   private readonly remainingCharacters = computed(() => {
@@ -71,9 +79,18 @@ export class GovUKTextareaComponent
     return `You have ${remaining} ${remaining === 1 ? 'character' : 'characters'} remaining`;
   });
 
-  ngOnInit(): void {
-    this.ngControl.valueChanges
-      ?.pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((value) => this.currentLength.set(value.length));
+  constructor() {
+    super();
+    effect((onCleanup) => {
+      const control = this.ngControl.control;
+      if (!control) {
+        return;
+      }
+      this.currentLength.set(control.value?.length ?? 0);
+      const subscription = control.valueChanges.subscribe((value) =>
+        this.currentLength.set(value?.length ?? 0),
+      );
+      onCleanup(() => subscription.unsubscribe());
+    });
   }
 }

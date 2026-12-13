@@ -2,7 +2,8 @@
   <div class="govuk-input__wrapper">
     <textarea
       class="govuk-textarea"
-      [class.govuk-textarea--error]="ngControl.touched && ngControl.errors"
+      [class.govuk-textarea--error]="fieldAria.invalid()"
+      [attr.aria-invalid]="fieldAria.invalid() ? 'true' : null"
       [class.govuk-js-character-count]="showCharacterCount()"
       [ngClass]="commonFormInput.extraClasses()"
       [formControl]="ngControl.control"
@@ -24,19 +25,13 @@
       "
       [attr.spellcheck]="spellcheck() !== undefined ? spellcheck() : null"
       [attr.autocapitalize]="autocapitalize() ? autocapitalize() : null"
-      [attr.aria-describedby]="
-        showCharacterCount() && commonFormInput.inputId()
-          ? commonFormInput.inputId() + '-info'
-          : null
-      "
+      [attr.aria-describedby]="fieldAria.describedBy()"
     ></textarea>
   </div>
 
   @if (showCharacterCount() && maxlength()) {
     <div
-      [attr.id]="
-        commonFormInput.inputId() ? commonFormInput.inputId() + '-info' : null
-      "
+      [attr.id]="characterCountId()"
       class="govuk-hint govuk-character-count__message"
       [attr.aria-live]="'polite'"
     >

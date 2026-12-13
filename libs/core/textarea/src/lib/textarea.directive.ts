@@ -1,6 +1,7 @@
 import { Directive, inject, input } from '@angular/core';
 import {
   CommonFormInputDirective,
+  injectControlState,
   injectNgControl,
 } from '@ngx-uk-frontend/core/form-utils';
 
@@ -10,7 +11,7 @@ import {
  *
  * This directive handles:
  * - Basic textarea configuration
- * - Form control integration
+ * - Form control integration: the bound control's state as signals
  * - Accessibility attributes
  * - Common input attributes
  */
@@ -21,6 +22,8 @@ export class TextareaDirective {
   // Form control integration
   readonly ngControl = injectNgControl();
   readonly commonFormInput = inject(CommonFormInputDirective);
+  /** The bound control's touched, invalid, errors and disabled state as signals. */
+  readonly controlState = injectControlState(this.ngControl);
 
   // Basic textarea configuration
   readonly rows = input<number>(2);

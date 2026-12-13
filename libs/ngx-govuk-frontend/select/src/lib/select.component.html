@@ -1,6 +1,8 @@
 <select
   class="govuk-select"
-  [class.govuk-select--error]="ngControl.touched && ngControl.errors"
+  [class.govuk-select--error]="fieldAria.invalid()"
+  [attr.aria-invalid]="fieldAria.invalid() ? 'true' : null"
+  [attr.aria-describedby]="fieldAria.describedBy()"
   [formControl]="ngControl.control"
   [attr.id]="commonFormInput.inputId() ? commonFormInput.inputId() : null"
 >

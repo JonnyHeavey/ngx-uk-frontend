@@ -6,10 +6,14 @@ import {
   signal,
 } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
-import { CommonFormInputDirective } from '@ngx-uk-frontend/core/form-utils';
+import {
+  CommonFormInputDirective,
+  injectControlState,
+  injectFieldAria,
+  injectNgControl,
+} from '@ngx-uk-frontend/core/form-utils';
 import {
   ValueAccessorDirective,
-  injectNgControl,
   inputCommonInputs,
 } from 'ngx-govuk-frontend/form-utils';
 
@@ -32,6 +36,10 @@ import {
 export class GovUKPasswordInputComponent {
   readonly ngControl = injectNgControl();
   readonly commonFormInput = inject(CommonFormInputDirective);
+  /** The bound control's touched, invalid, errors and disabled state as signals. */
+  readonly controlState = injectControlState(this.ngControl);
+  /** `aria-describedby` and `aria-invalid` for the native input. */
+  readonly fieldAria = injectFieldAria(this.controlState);
 
   readonly isVisible = signal(false);
 

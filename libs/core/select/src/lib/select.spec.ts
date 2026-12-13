@@ -94,6 +94,18 @@ describe('SelectDirective', () => {
     expect(select.commonFormInput).toBeInstanceOf(CommonFormInputDirective);
   });
 
+  it('exposes the bound control state and field ARIA as signals', () => {
+    const { select, host } = reactive();
+    expect(select.controlState.touched()).toBe(false);
+    expect(select.fieldAria.invalid()).toBe(false);
+    expect(select.fieldAria.describedBy()).toBeNull();
+
+    host.control.setErrors({ required: true });
+    host.control.markAsTouched();
+    expect(select.controlState.showError()).toBe(true);
+    expect(select.fieldAria.invalid()).toBe(true);
+  });
+
   it('works with template-driven binding', () => {
     const fixture = TestBed.createComponent(TemplateHostComponent);
     fixture.detectChanges();

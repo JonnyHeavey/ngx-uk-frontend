@@ -103,6 +103,17 @@ describe('TextareaDirective', () => {
     );
   });
 
+  it('exposes the bound control state as signals', () => {
+    const host = reactive();
+    const state = host.plain().controlState;
+    expect(state.showError()).toBe(false);
+
+    host.control.setErrors({ required: true });
+    host.control.markAsTouched();
+    expect(state.touched()).toBe(true);
+    expect(state.showError()).toBe(true);
+  });
+
   it('works with template-driven binding', () => {
     const fixture = TestBed.createComponent(TemplateHostComponent);
     fixture.detectChanges();
