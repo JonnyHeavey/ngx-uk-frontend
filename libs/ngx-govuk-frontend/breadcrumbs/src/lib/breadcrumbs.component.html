@@ -10,11 +10,12 @@
         </li>
       } @else {
         <li class="govuk-breadcrumbs__list-item">
-          <a class="govuk-breadcrumbs__link" [routerLink]="item.link()"
-            >{{ item.label() }}<ng-content
-          /></a>
+          <a class="govuk-breadcrumbs__link" [routerLink]="item.link()">{{
+            item.label()
+          }}</a>
         </li>
       }
     }
   </ol>
+  <ng-content />
 </nav>

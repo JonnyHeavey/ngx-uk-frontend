@@ -152,6 +152,13 @@ describe('GovUKBreadcrumbsComponent item without a link', () => {
     );
   });
 
+  it('does not place breadcrumb elements inside a link', () => {
+    const fixture = render();
+    expect(
+      fixture.nativeElement.querySelector('a ngx-govuk-breadcrumb'),
+    ).toBeNull();
+  });
+
   it('has no axe violations', async () => {
     await expectNoAxeViolations(render().nativeElement);
   });
