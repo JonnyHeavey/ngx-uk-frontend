@@ -99,28 +99,110 @@ describe('GovUKTaskListComponent', () => {
     );
   });
 
-  it('should render tasks without href as spans', () => {
+  it('should render the title of a task without a link in a div, as the reference does', () => {
     const thirdTaskNameContainer = fixture.debugElement.queryAll(
       By.css('.govuk-task-list__name-and-hint'),
     )[2];
     const link = thirdTaskNameContainer.query(By.css('a'));
-    const span = thirdTaskNameContainer.query(By.css('span'));
+    const title = thirdTaskNameContainer.nativeElement.firstElementChild;
 
     expect(link).toBeNull();
-    expect(span).toBeTruthy();
-    expect(span.nativeElement.textContent.trim()).toBe('Test task 3');
+    expect(title.tagName).toBe('DIV');
+    expect(title.textContent.trim()).toBe('Test task 3');
   });
 
-  it('should render tasks with noLink as spans even if href is provided', () => {
+  it('should render the title of a task with noLink in a div even if href is provided', () => {
     const fourthTaskNameContainer = fixture.debugElement.queryAll(
       By.css('.govuk-task-list__name-and-hint'),
     )[3];
     const link = fourthTaskNameContainer.query(By.css('a'));
-    const span = fourthTaskNameContainer.query(By.css('span'));
+    const title = fourthTaskNameContainer.nativeElement.firstElementChild;
 
     expect(link).toBeNull();
-    expect(span).toBeTruthy();
-    expect(span.nativeElement.textContent.trim()).toBe('Test task with noLink');
+    expect(title.tagName).toBe('DIV');
+    expect(title.textContent.trim()).toBe('Test task with noLink');
+  });
+
+  it('should show the status of a task with noLink as one that cannot start yet', () => {
+    const statuses = fixture.debugElement
+      .queryAll(By.css('.govuk-task-list__status'))
+      .map((status) =>
+        status.nativeElement.classList.contains(
+          'govuk-task-list__status--cannot-start-yet',
+        ),
+      );
+
+    expect(statuses).toEqual([false, false, true, true]);
+  });
+
+  it('should give each status an id and each hint an id', () => {
+    const items: HTMLElement[] = fixture.debugElement
+      .queryAll(By.css('.govuk-task-list__item'))
+      .map((item) => item.nativeElement);
+    const statusIds = items.map(
+      (item) => item.querySelector('.govuk-task-list__status')?.id,
+    );
+    const hintId = items[0].querySelector('.govuk-task-list__hint')?.id;
+
+    statusIds.forEach((id) => expect(id).toMatch(/-status$/));
+    expect(new Set(statusIds).size).toBe(4);
+    expect(hintId).toMatch(/-hint$/);
+  });
+
+  it('should describe each link by its hint and its status', () => {
+    const items: HTMLElement[] = fixture.debugElement
+      .queryAll(By.css('.govuk-task-list__item'))
+      .map((item) => item.nativeElement);
+    const idOf = (item: HTMLElement, selector: string) =>
+      item.querySelector(selector)?.id;
+
+    const [withHint, withoutHint] = items;
+
+    expect(withHint.querySelector('a')?.getAttribute('aria-describedby')).toBe(
+      `${idOf(withHint, '.govuk-task-list__hint')} ${idOf(withHint, '.govuk-task-list__status')}`,
+    );
+    expect(
+      withoutHint.querySelector('a')?.getAttribute('aria-describedby'),
+    ).toBe(idOf(withoutHint, '.govuk-task-list__status'));
+  });
+});
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [GovUKTaskListComponent, GovUKTaskListItemDirective],
+  template: `
+    <ngx-govuk-task-list>
+      <ngx-govuk-task-list-item
+        title="One"
+        href="#"
+        hint="First"
+        statusText="Completed"
+      />
+    </ngx-govuk-task-list>
+    <ngx-govuk-task-list>
+      <ngx-govuk-task-list-item
+        title="Two"
+        href="#"
+        hint="Second"
+        statusText="Completed"
+      />
+    </ngx-govuk-task-list>
+  `,
+})
+class TwoListsHostComponent {}
+
+describe('GovUKTaskListComponent ids', () => {
+  it('gives two task lists on a page different ids', () => {
+    TestBed.configureTestingModule({
+      imports: [TwoListsHostComponent, RouterModule.forRoot([])],
+    });
+    const fixture = TestBed.createComponent(TwoListsHostComponent);
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    const ids = Array.from(root.querySelectorAll('[id]')).map((el) => el.id);
+
+    expect(ids).toHaveLength(4);
+    expect(new Set(ids).size).toBe(4);
   });
 });
 

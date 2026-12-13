@@ -4,6 +4,7 @@ import {
   contentChildren,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { injectUniqueId } from '@ngx-uk-frontend/core/form-utils';
 import { GovUKTagComponent } from 'ngx-govuk-frontend/tag';
 import { GovUKTaskListItemDirective } from './task-list-item.directive';
 
@@ -38,4 +39,15 @@ export class GovUKTaskListComponent {
    * This allows the component to iterate through the child task list items.
    */
   readonly taskItems = contentChildren(GovUKTaskListItemDirective);
+
+  /** Base of the item ids, generated so that two task lists never share one. */
+  readonly listId = injectUniqueId('ngx-uk-task-list');
+
+  /**
+   * Id of an item's hint or status, `{listId}-{n}-hint` or `{listId}-{n}-status`
+   * where `n` counts the items from 1, as the reference's ids do.
+   */
+  itemId(index: number, part: 'hint' | 'status'): string {
+    return `${this.listId()}-${index + 1}-${part}`;
+  }
 }

@@ -28,6 +28,12 @@ test.describe('Check your answers on the task list', () => {
     const row = taskRow(page, 'Check your answers');
     await expect(row).toContainText('Cannot start yet');
     await expect(row.getByRole('link')).toHaveCount(0);
+    const status = row.locator('.govuk-task-list__status');
+    await expect(status).toHaveClass(
+      /\bgovuk-task-list__status--cannot-start-yet\b/,
+    );
+    // govuk-frontend 5.x shows the status in its secondary text colour, #505a5f.
+    await expect(status).toHaveCSS('color', 'rgb(80, 90, 95)');
   });
 
   test('opens once every task is completed', async ({

@@ -64,12 +64,20 @@ import {
 
 ### GovUKTaskListItemDirective Inputs
 
-| Name         | Type            | Required | Description                                                                         |
-| ------------ | --------------- | -------- | ----------------------------------------------------------------------------------- |
-| `title`      | `string`        | Yes      | The title of the task to display                                                    |
-| `statusText` | `string`        | Yes      | Text to display as the status of the task                                           |
-| `href`       | `string`        | No       | URL for the task link                                                               |
-| `routerLink` | `string`        | No       | Angular router link for the task                                                    |
-| `hint`       | `string`        | No       | Hint text to display below the task title                                           |
-| `tagColor`   | `GovUKTagColor` | No       | Color of the tag to use for the status (if provided, status will be shown as a tag) |
-| `noLink`     | `boolean`       | No       | When true, the task item will not be rendered as a link (default: false)            |
+| Name         | Type            | Required | Description                                                                                                                    |
+| ------------ | --------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `title`      | `string`        | Yes      | The title of the task to display                                                                                               |
+| `statusText` | `string`        | Yes      | Text to display as the status of the task                                                                                      |
+| `href`       | `string`        | No       | URL for the task link                                                                                                          |
+| `routerLink` | `string`        | No       | Angular router link for the task                                                                                               |
+| `hint`       | `string`        | No       | Hint text to display below the task title                                                                                      |
+| `tagColor`   | `GovUKTagColor` | No       | Color of the tag to use for the status (if provided, status will be shown as a tag)                                            |
+| `noLink`     | `boolean`       | No       | When true, the task item will not be rendered as a link, and its status is shown as one that cannot start yet (default: false) |
+
+## Markup
+
+Each item renders as the `govuk-frontend` 5.x reference does:
+
+- A task with a link has `govuk-task-list__item--with-link`, and the link's `aria-describedby` names the hint, when there is one, and then the status, so a screen reader announces the status with the task.
+- A task with `noLink` renders its title as plain text in a `div`, and its status carries `govuk-task-list__status--cannot-start-yet`, which shows it in grey. Use it for a task that cannot start yet.
+- The hint has the id `{id}-{n}-hint` and the status `{id}-{n}-status`, where `{id}` is generated and unique on the page and `n` counts the items from 1.

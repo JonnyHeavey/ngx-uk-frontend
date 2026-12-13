@@ -1,29 +1,38 @@
 <ul class="govuk-task-list">
-  @for (item of taskItems(); track item) {
+  @for (item of taskItems(); track item; let index = $index) {
+    @let hintId = item.hint() ? itemId(index, 'hint') : null;
+    @let statusId = itemId(index, 'status');
     <li
       class="govuk-task-list__item"
       [class.govuk-task-list__item--with-link]="!item.noLink()"
     >
       <div class="govuk-task-list__name-and-hint">
         @if (item.noLink()) {
-          <span>{{ item.title() }}</span>
+          <div>{{ item.title() }}</div>
         } @else {
           <a
             class="govuk-link govuk-task-list__link"
             [attr.href]="item.href() ? item.href() : null"
             [routerLink]="item.routerLink()"
+            [attr.aria-describedby]="
+              hintId ? hintId + ' ' + statusId : statusId
+            "
           >
             {{ item.title() }}
           </a>
         }
 
         @if (item.hint()) {
-          <div class="govuk-task-list__hint">
+          <div class="govuk-task-list__hint" [id]="hintId">
             {{ item.hint() }}
           </div>
         }
       </div>
-      <div class="govuk-task-list__status">
+      <div
+        class="govuk-task-list__status"
+        [class.govuk-task-list__status--cannot-start-yet]="item.noLink()"
+        [id]="statusId"
+      >
         @let tagColor = item.tagColor();
         @if (tagColor) {
           <ngx-govuk-tag [color]="tagColor">

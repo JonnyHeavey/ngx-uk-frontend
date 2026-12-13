@@ -65,6 +65,14 @@ The group renders the hint and the error message whether or not it has a label.
 </ngx-govuk-form-group>
 ```
 
+## Markup and spacing
+
+The `ngx-govuk-form-group` element is the form group: it carries `govuk-form-group`, and `govuk-form-group--error` while an error shows, with no wrapper `div` inside it. Form groups placed together, such as the fields of an address in `ngx-govuk-fieldset`, are siblings, so the Design System stylesheet keeps its bottom margin between them and removes it from the last one only.
+
+The element also carries `govuk-!-display-block`, because a custom element is inline unless styled, and an inline element takes no bottom margin. That override class sets `display: block !important`, so the `hidden` attribute does not hide a form group; use `@if` to leave one out.
+
+Sibling form groups and fieldsets nested in one wrapper are spaced by element name: when an `ngx-govuk-fieldset` is followed by an `ngx-govuk-form-group` inside another form group or fieldset, the stylesheet treats each as the last of its type and the fieldset loses its bottom margin. The GOV.UK Design System advises against nesting fieldsets.
+
 ## Accessibility
 
 - The hint has the id `{id}-hint` and the error message has the id `{id}-error`. `{id}` is the value of `labelFor`. Without `labelFor`, the group generates an id that is unique on the page.

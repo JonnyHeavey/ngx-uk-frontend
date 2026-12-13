@@ -39,6 +39,34 @@ test.describe('Your apiary', () => {
     ]);
   });
 
+  test('keeps the Design System spacing between the address fields', async ({
+    page,
+  }) => {
+    // A form group outside any fieldset keeps the stylesheet's bottom margin.
+    const formGroupMargin = await page
+      .locator('.govuk-form-group', { has: page.locator('#apiary-region') })
+      .evaluate((group) => parseFloat(getComputedStyle(group).marginBottom));
+    const gapBetween = async (fieldId: string, nextLabel: string) => {
+      const fieldBottom = await page
+        .locator(`#${fieldId}`)
+        .evaluate((field) => field.getBoundingClientRect().bottom);
+      const labelTop = await page
+        .locator('label', { hasText: nextLabel })
+        .evaluate((label) => label.getBoundingClientRect().top);
+      return labelTop - fieldBottom;
+    };
+
+    expect(formGroupMargin).toBeGreaterThan(0);
+    expect(await gapBetween('apiary-street', 'Town or city')).toBeCloseTo(
+      formGroupMargin,
+      0,
+    );
+    expect(await gapBetween('apiary-town', 'Postcode')).toBeCloseTo(
+      formGroupMargin,
+      0,
+    );
+  });
+
   test('completes the task with valid answers', async ({
     page,
     expectNoAxeViolations,

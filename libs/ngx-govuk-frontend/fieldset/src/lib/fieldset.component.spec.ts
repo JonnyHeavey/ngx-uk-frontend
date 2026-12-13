@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
+import { GovUKFormGroupComponent } from 'ngx-govuk-frontend/form-group';
 import { GovUKTextInputComponent } from 'ngx-govuk-frontend/text-input';
 import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { createZonelessFixture } from '../../../src/testing/zoneless';
@@ -295,5 +296,81 @@ describe('GovUKFieldsetComponent description', () => {
         fixture.nativeElement.querySelector('.govuk-form-group').classList,
       ).toContain('govuk-form-group--error');
     });
+  });
+});
+
+/**
+ * govuk-frontend's rule that takes the bottom margin off the last form group
+ * nested in another; a form group it matches sits flush with the next field.
+ */
+const LAST_NESTED_FORM_GROUP =
+  '.govuk-form-group .govuk-form-group:last-of-type';
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <ngx-govuk-fieldset legend="Address" [errorMessage]="errorMessage">
+      <ngx-govuk-form-group label="Building and street" labelFor="street">
+        <input class="govuk-input" id="street" />
+      </ngx-govuk-form-group>
+      <ngx-govuk-form-group label="Town or city" labelFor="town">
+        <input class="govuk-input" id="town" />
+      </ngx-govuk-form-group>
+      <ngx-govuk-form-group label="Postcode" labelFor="postcode">
+        <input class="govuk-input" id="postcode" />
+      </ngx-govuk-form-group>
+    </ngx-govuk-fieldset>
+  `,
+  imports: [GovUKFieldsetComponent, GovUKFormGroupComponent],
+})
+class AddressHostComponent {
+  errorMessage = '';
+}
+
+describe('GovUKFieldsetComponent spacing', () => {
+  function render(errorMessage = '') {
+    const fixture = TestBed.createComponent(AddressHostComponent);
+    fixture.componentInstance.errorMessage = errorMessage;
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    const fieldsetHost = root.querySelector(
+      'ngx-govuk-fieldset',
+    ) as HTMLElement;
+    const nestedGroups = Array.from(
+      root.querySelectorAll<HTMLElement>('fieldset .govuk-form-group'),
+    );
+    return { root, fieldsetHost, nestedGroups };
+  }
+
+  it('lets only the last form group inside it lose its bottom margin', () => {
+    const { nestedGroups } = render();
+
+    expect(nestedGroups).toHaveLength(3);
+    expect(nestedGroups.map((g) => g.matches(LAST_NESTED_FORM_GROUP))).toEqual([
+      false,
+      false,
+      true,
+    ]);
+  });
+
+  it('is its own form group, shown as a block so that its bottom margin applies', () => {
+    const { fieldsetHost } = render();
+
+    expect(fieldsetHost.classList).toContain('govuk-form-group');
+    expect(fieldsetHost.classList).toContain('govuk-!-display-block');
+    expect(fieldsetHost.firstElementChild?.tagName).toBe('FIELDSET');
+  });
+
+  it('puts the error state on the form group it is', () => {
+    expect(render().fieldsetHost.classList).not.toContain(
+      'govuk-form-group--error',
+    );
+    expect(render('Enter the address').fieldsetHost.classList).toContain(
+      'govuk-form-group--error',
+    );
+  });
+
+  it('has no axe violations with form groups inside it', async () => {
+    await expectNoAxeViolations(render('Enter the address').root);
   });
 });

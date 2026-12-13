@@ -49,8 +49,9 @@ export class GovUKTaskListItemDirective {
   readonly tagColor = input<GovUKTagColor>();
 
   /**
-   * When true, the task item will not be rendered as a link
-   * This is useful for tasks that are not yet available or accessible
+   * When true, the task item will not be rendered as a link, and its status
+   * is shown in grey with `govuk-task-list__status--cannot-start-yet`, as the
+   * reference shows a task that cannot start yet
    * @default false
    */
   readonly noLink = input(false, { transform: booleanAttribute });

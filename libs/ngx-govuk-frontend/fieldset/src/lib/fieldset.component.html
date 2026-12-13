@@ -1,34 +1,32 @@
-<div class="govuk-form-group" [class.govuk-form-group--error]="hasError()">
-  <fieldset
-    class="govuk-fieldset"
-    [attr.role]="role() || null"
-    [attr.aria-describedby]="describedBy()"
+<fieldset
+  class="govuk-fieldset"
+  [attr.role]="role() || null"
+  [attr.aria-describedby]="describedBy()"
+>
+  <legend
+    class="govuk-fieldset__legend"
+    [class.govuk-fieldset__legend--l]="isPageTitle()"
   >
-    <legend
-      class="govuk-fieldset__legend"
-      [class.govuk-fieldset__legend--l]="isPageTitle()"
-    >
-      @if (isPageTitle()) {
-        <h1 class="govuk-fieldset__heading">
-          {{ legend() }}
-        </h1>
-      } @else {
+    @if (isPageTitle()) {
+      <h1 class="govuk-fieldset__heading">
         {{ legend() }}
-      }
-    </legend>
-
-    @if (hint()) {
-      <div class="govuk-hint" [id]="hintId()">
-        {{ hint() }}
-      </div>
+      </h1>
+    } @else {
+      {{ legend() }}
     }
+  </legend>
 
-    @if (errorMessage()) {
-      <p class="govuk-error-message" [id]="errorId()">
-        <span class="govuk-visually-hidden">Error:</span> {{ errorMessage() }}
-      </p>
-    }
+  @if (hint()) {
+    <div class="govuk-hint" [id]="hintId()">
+      {{ hint() }}
+    </div>
+  }
 
-    <ng-content />
-  </fieldset>
-</div>
+  @if (errorMessage()) {
+    <p class="govuk-error-message" [id]="errorId()">
+      <span class="govuk-visually-hidden">Error:</span> {{ errorMessage() }}
+    </p>
+  }
+
+  <ng-content />
+</fieldset>

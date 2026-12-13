@@ -22,6 +22,11 @@ import {
  * `aria-describedby`, and provides them as the field context for the controls
  * projected into it.
  *
+ * The host element is the `govuk-form-group` that wraps the `<fieldset>`, as
+ * the form group component's host is, so form groups and fieldsets nested in
+ * one keep the stylesheet's spacing. `govuk-!-display-block` makes the custom
+ * element a block, so its bottom margin applies.
+ *
  * @see https://design-system.service.gov.uk/components/fieldset/
  */
 @Component({
@@ -30,6 +35,8 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: FIELD_CONTEXT, useExisting: GovUKFieldsetComponent }],
   host: {
+    class: 'govuk-form-group govuk-!-display-block',
+    '[class.govuk-form-group--error]': 'hasError()',
     // `role` belongs on the inner <fieldset>; keep a static attribute off the host.
     '[attr.role]': 'null',
   },

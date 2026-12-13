@@ -237,3 +237,73 @@ describe('GovUKFormGroupComponent accessibility', () => {
     await expectNoAxeViolations(fixture.nativeElement);
   });
 });
+
+/**
+ * govuk-frontend's rule that takes the bottom margin off the last form group
+ * nested in another; a form group it matches sits flush with the next field.
+ */
+const LAST_NESTED_FORM_GROUP =
+  '.govuk-form-group .govuk-form-group:last-of-type';
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <ngx-govuk-form-group label="Outer" labelFor="outer">
+      <input class="govuk-input" id="outer" />
+      <ngx-govuk-form-group label="First" labelFor="first">
+        <input class="govuk-input" id="first" />
+      </ngx-govuk-form-group>
+      <ngx-govuk-form-group label="Second" labelFor="second">
+        <input class="govuk-input" id="second" />
+      </ngx-govuk-form-group>
+    </ngx-govuk-form-group>
+  `,
+  imports: [GovUKFormGroupComponent],
+})
+class NestedHostComponent {}
+
+describe('GovUKFormGroupComponent spacing', () => {
+  function render() {
+    const fixture = TestBed.createComponent(NestedHostComponent);
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    return { root };
+  }
+
+  it('is itself the form group, shown as a block so that its bottom margin applies', () => {
+    const fixture = TestBed.createComponent(TestHostComponent);
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement.querySelector(
+      'ngx-govuk-form-group',
+    );
+
+    expect(host.classList).toContain('govuk-form-group');
+    expect(host.classList).toContain('govuk-!-display-block');
+    expect(host.querySelector('.govuk-form-group')).toBeNull();
+  });
+
+  it('lets only the last form group nested in another lose its bottom margin', () => {
+    const { root } = render();
+    const nested = Array.from(
+      root.querySelectorAll<HTMLElement>('.govuk-form-group .govuk-form-group'),
+    );
+
+    expect(nested).toHaveLength(2);
+    expect(nested.map((g) => g.matches(LAST_NESTED_FORM_GROUP))).toEqual([
+      false,
+      true,
+    ]);
+  });
+
+  it('keeps the error state on the form group when an error shows', () => {
+    const fixture = TestBed.createComponent(TestHostComponent);
+    fixture.componentInstance.errorMessage = 'Enter your full name';
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement.querySelector(
+      'ngx-govuk-form-group',
+    );
+
+    expect(host.classList).toContain('govuk-form-group');
+    expect(host.classList).toContain('govuk-form-group--error');
+  });
+});
