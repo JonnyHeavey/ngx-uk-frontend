@@ -1,17 +1,14 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 import {
-  GovUKBreadcrumbDirective,
-  GovUKBreadcrumbsComponent,
-} from 'ngx-govuk-frontend/breadcrumbs';
+  GovUKCookieBannerComponent,
+  GovUKCookieConfirmationComponent,
+} from 'ngx-govuk-frontend/cookie-banner';
 import {
   GovUKFooterComponent,
   GovUKFooterLinkComponent,
   GovUKFooterLinksComponent,
   GovUKFooterMetaComponent,
-  GovUKFooterNavigationComponent,
-  GovUKFooterNavigationItemComponent,
-  GovUKFooterNavigationSectionComponent,
 } from 'ngx-govuk-frontend/footer';
 import { GovUKHeaderComponent } from 'ngx-govuk-frontend/header';
 import { GovUKPhaseBannerComponent } from 'ngx-govuk-frontend/phase-banner';
@@ -20,28 +17,45 @@ import {
   GovUKServiceNavigationItemDirective,
 } from 'ngx-govuk-frontend/service-navigation';
 import { GovUKSkipLinkComponent } from 'ngx-govuk-frontend/skip-link';
+import { SERVICE_NAME } from './service-name';
 
+/** Which cookie message the shell shows above the header. */
+type CookieMessage = 'banner' | 'confirmation' | 'none';
+
+/**
+ * The GOV.UK page template every page of the service sits in: skip link,
+ * cookie message, header, service navigation, phase banner with the
+ * demonstration notice, one `<main>` in the width container, and footer.
+ */
 @Component({
+  selector: 'ngx-govuk-frontend-root',
   imports: [
     RouterOutlet,
-    RouterLink,
+    GovUKSkipLinkComponent,
+    GovUKCookieBannerComponent,
+    GovUKCookieConfirmationComponent,
     GovUKHeaderComponent,
-    GovUKFooterComponent,
-    GovUKFooterLinkComponent,
-    GovUKFooterLinksComponent,
-    GovUKFooterMetaComponent,
-    GovUKPhaseBannerComponent,
-    GovUKBreadcrumbsComponent,
-    GovUKBreadcrumbDirective,
     GovUKServiceNavigationComponent,
     GovUKServiceNavigationItemDirective,
-    GovUKSkipLinkComponent,
-    GovUKFooterNavigationComponent,
-    GovUKFooterNavigationSectionComponent,
-    GovUKFooterNavigationItemComponent,
+    GovUKPhaseBannerComponent,
+    GovUKFooterComponent,
+    GovUKFooterLinksComponent,
+    GovUKFooterLinkComponent,
+    GovUKFooterMetaComponent,
   ],
-  selector: 'ngx-govuk-frontend-root',
-  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AppComponent {}
+export class AppComponent {
+  protected readonly serviceName = SERVICE_NAME;
+  protected readonly cookieMessage = signal<CookieMessage>('banner');
+
+  /** Accepting or rejecting cookies replaces the banner with its confirmation. */
+  protected confirmCookieChoice(): void {
+    this.cookieMessage.set('confirmation');
+  }
+
+  protected hideCookieMessage(): void {
+    this.cookieMessage.set('none');
+  }
+}

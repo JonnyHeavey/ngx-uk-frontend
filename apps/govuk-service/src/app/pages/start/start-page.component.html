@@ -1,0 +1,38 @@
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Apply for a beekeeping licence</h1>
+
+    <p class="govuk-body">Use this service to apply for a licence to:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>keep honey bees at an apiary you own or rent</li>
+      <li>move hives to a new site</li>
+      <li>sell honey or bees from your apiary</li>
+    </ul>
+
+    <p class="govuk-body">Applying takes around 15 minutes.</p>
+
+    <ngx-govuk-inset-text>
+      You need a separate licence for each apiary. You can apply for another
+      apiary after you finish this application.
+    </ngx-govuk-inset-text>
+
+    <ngx-govuk-button [start]="true" (click)="startApplication()"
+      >Start now</ngx-govuk-button
+    >
+
+    <h2 class="govuk-heading-m">Before you start</h2>
+    <p class="govuk-body">You will need:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>the address of your apiary</li>
+      <li>the number of hives you keep or plan to keep</li>
+      <li>a site plan that shows where the hives stand</li>
+    </ul>
+
+    <ngx-govuk-details summary="If you have not kept bees before">
+      <p class="govuk-body">
+        You can still apply. Tell us about any training you have done, and we
+        may ask a bee inspector to visit your apiary before we decide.
+      </p>
+    </ngx-govuk-details>
+  </div>
+</div>

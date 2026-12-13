@@ -144,6 +144,12 @@
         "cwd": "workspaceRoot",
         "targetName": "lint"
       }
+    },
+    {
+      "plugin": "@nx/playwright/plugin",
+      "options": {
+        "targetName": "e2e"
+      }
     }
   ],
   "nxCloudId": "677ecd1b56a1a452bf34e66d",

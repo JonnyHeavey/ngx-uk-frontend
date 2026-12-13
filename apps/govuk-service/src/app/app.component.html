@@ -1,94 +1,55 @@
-<div class="govuk-frontend-supported govuk-template--rebranded">
-  <ngx-govuk-header logoLink="" />
+<ngx-govuk-skip-link href="#main-content"
+  >Skip to main content</ngx-govuk-skip-link
+>
 
-  <ngx-govuk-service-navigation>
-    <ngx-govuk-service-navigation-item label="Home" link="/" />
-    <ngx-govuk-service-navigation-item label="Forms" link="/forms" />
-  </ngx-govuk-service-navigation>
+@switch (cookieMessage()) {
+  @case ('banner') {
+    <ngx-govuk-cookie-banner
+      [appName]="serviceName"
+      (accept)="confirmCookieChoice()"
+      (reject)="confirmCookieChoice()"
+    />
+  }
+  @case ('confirmation') {
+    <ngx-govuk-cookie-confirmation
+      [appName]="serviceName"
+      (hide)="hideCookieMessage()"
+    />
+  }
+}
 
-  <ngx-govuk-phase-banner
-    >This service is in beta, please let us know if its
-    broken</ngx-govuk-phase-banner
-  >
+<ngx-govuk-header logoLink="/" [appName]="serviceName" appLink="/" />
 
-  <ngx-govuk-breadcrumbs>
-    <ngx-govuk-breadcrumb label="Home" link="/" />
-    <ngx-govuk-breadcrumb label="Forms" link="/forms" />
-  </ngx-govuk-breadcrumbs>
+<ngx-govuk-service-navigation>
+  <ngx-govuk-service-navigation-item label="Apply" link="/" />
+</ngx-govuk-service-navigation>
 
-  <ngx-govuk-skip-link href="#main-content"
-    >Skip to main content</ngx-govuk-skip-link
-  >
+<div class="govuk-width-container">
+  <!-- A labelled section is a landmark, so the notice sits inside one. -->
+  <section aria-label="Demonstration notice">
+    <ngx-govuk-phase-banner phase="alpha">
+      This is a demonstration service, not a real government service. It shows
+      the components of
+      <a
+        class="govuk-link"
+        href="https://github.com/JonnyHeavey/ngx-uk-frontend"
+        >ngx-govuk-frontend</a
+      >.
+    </ngx-govuk-phase-banner>
+  </section>
 
-  <main id="main-content" class="govuk-main-wrapper">
-    <router-outlet></router-outlet>
+  <main class="govuk-main-wrapper" id="main-content" tabindex="-1">
+    <router-outlet />
   </main>
-
-  <ngx-govuk-footer>
-    <ngx-govuk-footer-navigation>
-      <ngx-govuk-footer-navigation-section
-        title="Services and information"
-        width="two-thirds"
-        [columns]="2"
-      >
-        <ngx-govuk-footer-navigation-item [routerLink]="['/benefits']"
-          >Benefits</ngx-govuk-footer-navigation-item
-        >
-        <ngx-govuk-footer-navigation-item href="/births-deaths-marriages"
-          >Births, deaths, marriages and care</ngx-govuk-footer-navigation-item
-        >
-        <ngx-govuk-footer-navigation-item href="/business"
-          >Business and self-employed</ngx-govuk-footer-navigation-item
-        >
-        <ngx-govuk-footer-navigation-item href="/childcare-parenting"
-          >Childcare and parenting</ngx-govuk-footer-navigation-item
-        >
-        <ngx-govuk-footer-navigation-item href="/citizenship"
-          >Citizenship and living in the UK</ngx-govuk-footer-navigation-item
-        >
-        <ngx-govuk-footer-navigation-item href="/crime"
-          >Crime, justice and the law</ngx-govuk-footer-navigation-item
-        >
-        <ngx-govuk-footer-navigation-item href="/disabled"
-          >Disabled people</ngx-govuk-footer-navigation-item
-        >
-        <ngx-govuk-footer-navigation-item href="/driving"
-          >Driving and transport</ngx-govuk-footer-navigation-item
-        >
-      </ngx-govuk-footer-navigation-section>
-      <ngx-govuk-footer-navigation-section
-        title="Government departments"
-        width="one-third"
-      >
-        <ngx-govuk-footer-navigation-item href="/how-government-works"
-          >How government works</ngx-govuk-footer-navigation-item
-        >
-        <ngx-govuk-footer-navigation-item href="/departments"
-          >Departments</ngx-govuk-footer-navigation-item
-        >
-        <ngx-govuk-footer-navigation-item href="/worldwide"
-          >Worldwide</ngx-govuk-footer-navigation-item
-        >
-        <ngx-govuk-footer-navigation-item href="/policies"
-          >Policies</ngx-govuk-footer-navigation-item
-        >
-      </ngx-govuk-footer-navigation-section>
-    </ngx-govuk-footer-navigation>
-    <ngx-govuk-footer-links>
-      <ngx-govuk-footer-link href="https://www.gov.uk"
-        >GOV.UK</ngx-govuk-footer-link
-      >
-      <ngx-govuk-footer-link href="/forms">Forms</ngx-govuk-footer-link>
-      <ngx-govuk-footer-link href="https://design-system.service.gov.uk"
-        >Design System</ngx-govuk-footer-link
-      >
-      <ngx-govuk-footer-link href="https://www.gov.wales"
-        ><span lang="cy">Cymraeg</span></ngx-govuk-footer-link
-      >
-    </ngx-govuk-footer-links>
-    <ngx-govuk-footer-meta>
-      Built with
-      <a href="https://angular.dev" class="govuk-footer__link">Angular</a>
-    </ngx-govuk-footer-meta>
-  </ngx-govuk-footer>
 </div>
+
+<ngx-govuk-footer>
+  <ngx-govuk-footer-links>
+    <ngx-govuk-footer-link href="/cookies">Cookies</ngx-govuk-footer-link>
+  </ngx-govuk-footer-links>
+  <ngx-govuk-footer-meta>
+    A demonstration built with
+    <a class="govuk-footer__link" href="https://angular.dev">Angular</a>
+    and ngx-govuk-frontend.
+  </ngx-govuk-footer-meta>
+</ngx-govuk-footer>

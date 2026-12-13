@@ -47,4 +47,11 @@ jobs:
       # - run: npx nx-cloud record -- echo Hello World
       # Nx Affected runs only tasks affected by the changes in this PR/commit. Learn more: https://nx.dev/ci/features/affected
       - run: npx nx affected -t lint test build
+
+      # The browser tests run on this runner, which has the browser installed,
+      # so Nx Cloud does not hand them to its agents.
+      - run: npx playwright install --with-deps chromium
+      - run: npx nx affected -t e2e
+        env:
+          NX_NO_CLOUD: true
       - run: npx nx build-storybook ngx-govuk-frontend

@@ -14,7 +14,6 @@
         "outputPath": "dist/apps/govuk-service",
         "index": "apps/govuk-service/src/index.html",
         "browser": "apps/govuk-service/src/main.ts",
-        "polyfills": ["zone.js"],
         "tsConfig": "apps/govuk-service/tsconfig.app.json",
         "assets": [
           "apps/govuk-service/src/favicon.ico",
@@ -36,7 +35,6 @@
           }
         ],
         "styles": [
-          "apps/govuk-service/src/styles.scss",
           "node_modules/govuk-frontend/dist/govuk/govuk-frontend.min.css"
         ],
         "scripts": []
