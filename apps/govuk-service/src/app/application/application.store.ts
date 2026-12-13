@@ -72,11 +72,23 @@ interface SavedState {
   readonly state: Partial<ServiceState>;
 }
 
-/** Where the store keeps its state between page loads. */
-export const STATE_STORAGE = new InjectionToken<Storage>('STATE_STORAGE', {
-  providedIn: 'root',
-  factory: () => sessionStorage,
-});
+/**
+ * Where the store keeps its state between page loads; `null` when the browser
+ * blocks site data, where reading the `sessionStorage` global throws.
+ */
+export const STATE_STORAGE = new InjectionToken<Storage | null>(
+  'STATE_STORAGE',
+  {
+    providedIn: 'root',
+    factory: () => {
+      try {
+        return sessionStorage;
+      } catch {
+        return null;
+      }
+    },
+  },
+);
 
 /**
  * The service's one store. It holds the answers in signals and saves every
@@ -220,8 +232,8 @@ export class ApplicationStore {
 
   private load(): ServiceState {
     try {
-      const saved = this.storage.getItem(STATE_STORAGE_KEY);
-      if (saved === null) {
+      const saved = this.storage?.getItem(STATE_STORAGE_KEY);
+      if (saved === null || saved === undefined) {
         return INITIAL_STATE;
       }
       const parsed = JSON.parse(saved) as Partial<SavedState> | null;
@@ -246,7 +258,7 @@ export class ApplicationStore {
   private save(state: ServiceState): void {
     const saved: SavedState = { version: STATE_VERSION, state };
     try {
-      this.storage.setItem(STATE_STORAGE_KEY, JSON.stringify(saved));
+      this.storage?.setItem(STATE_STORAGE_KEY, JSON.stringify(saved));
     } catch {
       // Without storage the answers still last until the page reloads.
     }

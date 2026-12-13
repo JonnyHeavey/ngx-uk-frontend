@@ -490,5 +490,24 @@ describe('ApplicationStore', () => {
 
       expect(store.answers('about-you')).toEqual(ABOUT_YOU);
     });
+
+    it('starts a new session when reading the sessionStorage global throws', () => {
+      const blocked = jest
+        .spyOn(window, 'sessionStorage', 'get')
+        .mockImplementation(() => {
+          throw new DOMException('Blocked', 'SecurityError');
+        });
+      try {
+        const store = loadStore();
+
+        store.saveAnswers('about-you', ABOUT_YOU);
+
+        expect(blocked).toHaveBeenCalled();
+        expect(store.draft()).not.toBeNull();
+        expect(store.answers('about-you')).toEqual(ABOUT_YOU);
+      } finally {
+        blocked.mockRestore();
+      }
+    });
   });
 });
