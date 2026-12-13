@@ -3,6 +3,14 @@ export default {
   displayName: 'ngx-govuk-frontend',
   preset: '../../jest.preset.js',
   setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
+  collectCoverageFrom: [
+    'src/**/*.ts',
+    '*/src/**/*.ts',
+    '!**/*.spec.ts',
+    '!**/*.stories.ts',
+    '!**/test-setup.ts',
+    '!**/*.d.ts',
+  ],
   coverageDirectory: '../../coverage/libs/ngx-govuk-frontend',
   transform: {
     '^.+\\.(ts|mjs|js|html)$': [

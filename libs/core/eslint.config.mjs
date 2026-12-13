@@ -26,6 +26,17 @@ export default [
       ],
     },
   },
+  {
+    // Test hosts and test subclasses of the abstract base directives are throwaway
+    // declarations: they keep the Angular 22 migration's Eager strategy and use the
+    // element names of the thing under test, not the library prefix.
+    files: ['**/*.spec.ts'],
+    rules: {
+      '@angular-eslint/prefer-on-push-component-change-detection': 'off',
+      '@angular-eslint/component-selector': 'off',
+      '@angular-eslint/directive-selector': 'off',
+    },
+  },
   ...nx.configs['flat/angular-template'],
   {
     files: ['**/*.json'],
