@@ -2,7 +2,24 @@
   <div class="govuk-width-container">
     <div class="govuk-service-navigation__container">
       <nav aria-label="Menu" class="govuk-service-navigation__wrapper">
-        <ul class="govuk-service-navigation__list">
+        @if (collapsible()) {
+          <button
+            type="button"
+            class="govuk-service-navigation__toggle"
+            [attr.aria-controls]="listId()"
+            [attr.aria-expanded]="narrowScreen() ? menuOpen() : null"
+            [hidden]="!narrowScreen()"
+            [attr.aria-hidden]="narrowScreen() ? null : 'true'"
+            (click)="toggleMenu()"
+          >
+            Menu
+          </button>
+        }
+        <ul
+          class="govuk-service-navigation__list"
+          [id]="listId()"
+          [hidden]="listHidden()"
+        >
           @for (item of items(); track $index) {
             <li
               class="govuk-service-navigation__item"

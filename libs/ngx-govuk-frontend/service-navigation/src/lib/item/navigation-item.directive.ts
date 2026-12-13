@@ -3,7 +3,7 @@ import { Directive, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Directive({
-  selector: 'ngx-govuk-service-navigaiton-item',
+  selector: 'ngx-govuk-service-navigation-item',
 })
 export class GovUKServiceNavigationItemDirective {
   readonly label = input.required<string>();

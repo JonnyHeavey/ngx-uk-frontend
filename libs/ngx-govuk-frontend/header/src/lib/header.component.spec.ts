@@ -1,18 +1,27 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import { provideRouter } from '@angular/router';
+import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { GovUKHeaderComponent } from './header.component';
 
-describe('HeaderComponent', () => {
+describe('GovUKHeaderComponent', () => {
   let component: GovUKHeaderComponent;
   let fixture: ComponentFixture<GovUKHeaderComponent>;
 
+  function logoLink(): HTMLAnchorElement {
+    return (fixture.nativeElement as HTMLElement).querySelector(
+      'a.govuk-header__link--homepage',
+    ) as HTMLAnchorElement;
+  }
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [GovUKHeaderComponent, RouterTestingModule],
+      imports: [GovUKHeaderComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(GovUKHeaderComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('logoLink', '/');
     fixture.detectChanges();
   });
 
@@ -32,6 +41,15 @@ describe('HeaderComponent', () => {
     );
     expect(logoElement).toBeTruthy();
     expect(logoElement.getAttribute('aria-label')).toBe('GOV.UK');
+  });
+
+  it('links the logo to the logoLink address', () => {
+    expect(logoLink().getAttribute('href')).toBe('/');
+
+    fixture.componentRef.setInput('logoLink', 'https://www.gov.uk/');
+    fixture.detectChanges();
+
+    expect(logoLink().getAttribute('href')).toBe('https://www.gov.uk/');
   });
 
   it('should not render service name when appName is not provided', () => {
@@ -75,5 +93,12 @@ describe('HeaderComponent', () => {
       '.govuk-header__service-name',
     );
     expect(serviceNameElement.getAttribute('href')).toBe('/');
+  });
+
+  it('has no accessibility violations', async () => {
+    fixture.componentRef.setInput('appName', 'Test Service');
+    fixture.detectChanges();
+
+    await expectNoAxeViolations(fixture.nativeElement);
   });
 });
