@@ -1,0 +1,10 @@
+@for (report of reports(); track report.attempt) {
+  <ngx-govuk-error-summary>
+    @for (entry of report.entries; track entry.targetId) {
+      <ngx-govuk-error-summary-item
+        [text]="entry.text"
+        [targetId]="entry.targetId"
+      />
+    }
+  </ngx-govuk-error-summary>
+}
