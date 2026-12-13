@@ -7,13 +7,13 @@
   "tags": [],
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:browser",
+      "executor": "@angular-devkit/build-angular:application",
       "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/govuk-service",
         "index": "apps/govuk-service/src/index.html",
-        "main": "apps/govuk-service/src/main.ts",
+        "browser": "apps/govuk-service/src/main.ts",
         "polyfills": ["zone.js"],
         "tsConfig": "apps/govuk-service/tsconfig.app.json",
         "assets": [
@@ -58,12 +58,9 @@
           "outputHashing": "all"
         },
         "development": {
-          "buildOptimizer": false,
           "optimization": false,
-          "vendorChunk": true,
           "extractLicenses": false,
-          "sourceMap": true,
-          "namedChunks": true
+          "sourceMap": true
         }
       }
     },
