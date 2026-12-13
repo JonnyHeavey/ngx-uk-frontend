@@ -3,10 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  effect,
   input,
-  signal,
-  WritableSignal,
 } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import {
@@ -52,7 +49,10 @@ export class GovUKTextareaComponent extends TextareaDirective {
     describedBy: () => this.characterCountId(),
   });
 
-  private readonly currentLength: WritableSignal<number> = signal(0);
+  private readonly currentLength = computed(() => {
+    const value = this.controlState.value();
+    return typeof value === 'string' ? value.length : 0;
+  });
   private readonly remainingCharacters = computed(() => {
     const maxlength = this.maxlength();
     return maxlength === null || maxlength === undefined
@@ -79,19 +79,4 @@ export class GovUKTextareaComponent extends TextareaDirective {
 
     return `You have ${remaining} ${remaining === 1 ? 'character' : 'characters'} remaining`;
   });
-
-  constructor() {
-    super();
-    effect((onCleanup) => {
-      const control = this.ngControl.control;
-      if (!control) {
-        return;
-      }
-      this.currentLength.set(control.value?.length ?? 0);
-      const subscription = control.valueChanges.subscribe((value) =>
-        this.currentLength.set(value?.length ?? 0),
-      );
-      onCleanup(() => subscription.unsubscribe());
-    });
-  }
 }

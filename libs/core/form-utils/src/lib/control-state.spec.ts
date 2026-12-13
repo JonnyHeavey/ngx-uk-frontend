@@ -112,6 +112,17 @@ describe('injectControlState', () => {
     expect(state.disabled()).toBe(true);
   });
 
+  it('follows the value of the control', () => {
+    const fixture = TestBed.createComponent(ReactiveHostComponent);
+    fixture.detectChanges();
+    const { state } = probe(fixture);
+    expect(state.value()).toBe('');
+
+    fixture.componentInstance.control.setValue('Sam');
+
+    expect(state.value()).toBe('Sam');
+  });
+
   it('reads a control that formControlName binds after the component is created', () => {
     const fixture = TestBed.createComponent(NamedHostComponent);
     fixture.detectChanges();

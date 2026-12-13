@@ -15,6 +15,7 @@ function fakeState(): ControlState & { showError: WritableSignal<boolean> } {
     invalid: signal(false),
     errors: signal(null),
     disabled: signal(false),
+    value: signal(null),
     showError: signal(false),
   };
 }

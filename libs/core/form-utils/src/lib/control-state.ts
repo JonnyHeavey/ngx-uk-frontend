@@ -16,6 +16,8 @@ export interface ControlState {
   readonly errors: Signal<ValidationErrors | null>;
   /** Whether the control is disabled. */
   readonly disabled: Signal<boolean>;
+  /** The control's current value. */
+  readonly value: Signal<unknown>;
   /** Touched and invalid: when a GOV.UK control shows its error styling. */
   readonly showError: Signal<boolean>;
 }
@@ -34,6 +36,7 @@ export interface ControlState {
  */
 export function injectControlState(ngControl: NgControl): ControlState {
   const changes = signal(0);
+  const value = signal<unknown>(null);
 
   effect((onCleanup) => {
     const control = ngControl.control;
@@ -43,7 +46,14 @@ export function injectControlState(ngControl: NgControl): ControlState {
     const subscription = control.events.subscribe(() =>
       changes.update((count) => count + 1),
     );
-    onCleanup(() => subscription.unsubscribe());
+    const valueSubscription = control.valueChanges.subscribe((next) =>
+      value.set(next),
+    );
+    onCleanup(() => {
+      subscription.unsubscribe();
+      valueSubscription.unsubscribe();
+    });
+    value.set(control.value);
     changes.update((count) => count + 1);
   });
 
@@ -62,6 +72,7 @@ export function injectControlState(ngControl: NgControl): ControlState {
     invalid,
     errors: read((control) => control.errors, null),
     disabled: read((control) => control.disabled, false),
+    value: value.asReadonly(),
     showError: computed(() => touched() && invalid()),
   };
 }
