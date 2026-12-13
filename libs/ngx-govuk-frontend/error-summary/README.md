@@ -13,6 +13,10 @@ Use this component at the top of a page to summarise any errors a user has made.
 </ngx-govuk-error-summary>
 ```
 
+## Focus
+
+When the error summary renders, keyboard focus moves to it, so a screen reader announces the title and the list of errors. Render the component only while there are errors to show.
+
 ## Configuration
 
 The error summary component uses Angular Router's fragment navigation to scroll to the elements with errors. For this to work correctly, you must enable anchor scrolling in your application.

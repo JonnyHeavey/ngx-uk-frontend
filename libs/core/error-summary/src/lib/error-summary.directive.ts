@@ -13,7 +13,9 @@ import { ErrorSummaryItemDirective } from './error-summary-item.directive';
  *
  * This directive provides common functionality for error summary components
  * across different design systems. It handles:
- * - Auto-focus on render
+ * - Moving keyboard focus to the summary on render. The focus target is the
+ *   element in the template that carries `tabindex="-1"`; the host element
+ *   when the template has none.
  * - Title property with default value
  * - Content children query for error items
  *
@@ -39,10 +41,10 @@ export class ErrorSummaryDirective {
   readonly title = input<string>('There is a problem');
 
   constructor() {
-    // Focus on the error summary when it's rendered
     afterNextRender(() => {
-      const element = this.elementRef.nativeElement as HTMLElement;
-      element.focus();
+      const host = this.elementRef.nativeElement as HTMLElement;
+      const target = host.querySelector<HTMLElement>('[tabindex="-1"]') ?? host;
+      target.focus();
     });
   }
 }

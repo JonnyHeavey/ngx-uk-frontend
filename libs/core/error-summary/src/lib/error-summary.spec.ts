@@ -29,7 +29,33 @@ class DefaultHostComponent {
   summary = viewChild.required(ErrorSummaryDirective);
 }
 
+@Component({
+  imports: [ErrorSummaryDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '<div libErrorSummary><p id="inner" tabindex="-1"></p></div>',
+})
+class InnerTargetHostComponent {}
+
+@Component({
+  imports: [ErrorSummaryDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '<div libErrorSummary id="own" tabindex="-1"></div>',
+})
+class HostTargetHostComponent {}
+
 describe('ErrorSummaryDirective', () => {
+  it('focuses the descendant that carries tabindex -1', () => {
+    const fixture = TestBed.createComponent(InnerTargetHostComponent);
+    fixture.detectChanges();
+    expect(document.activeElement?.id).toBe('inner');
+  });
+
+  it('focuses its own element when no descendant carries tabindex -1', () => {
+    const fixture = TestBed.createComponent(HostTargetHostComponent);
+    fixture.detectChanges();
+    expect(document.activeElement?.id).toBe('own');
+  });
+
   it('defaults the title to "There is a problem"', () => {
     const fixture = TestBed.createComponent(DefaultHostComponent);
     fixture.detectChanges();
