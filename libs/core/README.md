@@ -10,6 +10,13 @@ This library serves as a placeholder for shared utilities, types, and base funct
 
 This is currently a placeholder library. Components and services will be added as needed.
 
+## Version Compatibility
+
+| @ngx-uk-frontend/core Version | Angular Version Support |
+| ------------------------------ | ----------------------- |
+| 1.x                            | 21, 22                  |
+| 2.x                            | 22                      |
+
 ## Building
 
 Run `nx build core` to build the library. The build artifacts will be stored in the `dist/` directory.

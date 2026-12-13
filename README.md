@@ -18,8 +18,8 @@ This monorepo contains a collection of libraries which implement/wrap existing U
 
 ### Prerequisites
 
-- Node.js (LTS version recommended)
-- Angular 21+
+- Node.js 24
+- Angular 22
 - Nx CLI
 
 ### Getting Started

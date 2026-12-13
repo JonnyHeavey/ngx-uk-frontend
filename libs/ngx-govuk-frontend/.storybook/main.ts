@@ -19,8 +19,8 @@ export default config;
 // Check https://storybook.js.org/docs/react/builders/webpack#extending-storybooks-webpack-config
 // and https://nx.dev/recipes/storybook/custom-builder-configs
 
-// require.resolve is synchronous; the workspace's Node typings declare
-// import.meta.resolve as an optional async function.
+// Storybook needs the directory of each addon package. createRequire
+// resolves the package.json subpath, which the package exports map allows.
 function getAbsolutePath(value: string): string {
   return dirname(require.resolve(`${value}/package.json`));
 }
