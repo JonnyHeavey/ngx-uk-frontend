@@ -551,6 +551,35 @@ describe('GovUKTextareaComponent outside a form group', () => {
   });
 });
 
+describe('GovUKTextareaComponent character count without an inputId', () => {
+  it('gives the message an id and describes the textarea by it', async () => {
+    @Component({
+      imports: [GovUKTextareaComponent, ReactiveFormsModule],
+      changeDetection: ChangeDetectionStrategy.OnPush,
+      template: `<ngx-govuk-textarea
+        [formControl]="control"
+        [maxlength]="20"
+        showCharacterCount
+      />`,
+    })
+    class NoIdHostComponent {
+      control = new FormControl('');
+    }
+    const fixture = TestBed.createComponent(NoIdHostComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const message = fixture.nativeElement.querySelector(
+      '.govuk-character-count__message',
+    );
+    const field = fixture.nativeElement.querySelector(
+      'textarea.govuk-textarea',
+    );
+    expect(message.id).toMatch(/-info$/);
+    expect(field.getAttribute('aria-describedby')).toBe(message.id);
+  });
+});
+
 describe('GovUKTextareaComponent character count of an initial value', () => {
   it('counts the value the control holds before the user types', async () => {
     @Component({

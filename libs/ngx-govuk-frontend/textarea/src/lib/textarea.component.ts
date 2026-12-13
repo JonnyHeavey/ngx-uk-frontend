@@ -9,6 +9,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import {
   CommonFormInputDirective,
   injectFieldAria,
+  injectUniqueId,
 } from '@ngx-uk-frontend/core/form-utils';
 import { TextareaDirective } from '@ngx-uk-frontend/core/textarea';
 import {
@@ -36,13 +37,16 @@ export class GovUKTextareaComponent extends TextareaDirective {
   /** Shows how many characters remain under `maxlength`. Defaults to false. */
   readonly showCharacterCount = input(false, { transform: booleanAttribute });
 
+  private readonly baseId = injectUniqueId('ngx-govuk-textarea', () =>
+    this.commonFormInput.inputId(),
+  );
+
   /** The id of the character count message, or `null` when none shows. */
-  readonly characterCountId = computed(() => {
-    const id = this.commonFormInput.inputId();
-    return this.showCharacterCount() && this.maxlength() && id
-      ? `${id}-info`
-      : null;
-  });
+  readonly characterCountId = computed(() =>
+    this.showCharacterCount() && this.maxlength()
+      ? `${this.baseId()}-info`
+      : null,
+  );
 
   /** `aria-describedby` and `aria-invalid`; the description ends with the character count message. */
   readonly fieldAria = injectFieldAria(this.controlState, {
