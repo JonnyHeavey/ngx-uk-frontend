@@ -55,9 +55,12 @@ test.describe('Task list', () => {
     await expect(page).toHaveURL((url) => url.pathname === '/apply');
   });
 
-  test('opens from the start button', async ({ page }) => {
+  test('opens from the start button, which is a link', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'Start now' }).click();
+    const start = page.getByRole('button', { name: 'Start now' });
+    await expect(start).toHaveJSProperty('tagName', 'A');
+    await expect(start).toHaveAttribute('href', '/apply');
+    await start.click();
 
     await expect(page).toHaveURL(/\/apply$/);
   });

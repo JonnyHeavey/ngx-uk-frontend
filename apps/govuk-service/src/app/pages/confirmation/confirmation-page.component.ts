@@ -39,8 +39,8 @@ export class ConfirmationPageComponent {
   );
 
   /**
-   * `ngx-govuk-button` renders only a `<button>`, so it opens the task list,
-   * which starts a new application, from its click handler.
+   * Opens the task list, which starts a new application, from the button's
+   * click handler.
    */
   protected applyAgain(): void {
     void this.router.navigateByUrl(TASK_LIST_PATH);

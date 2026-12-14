@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { GovUKButtonComponent } from 'ngx-govuk-frontend/button';
 import { GovUKDetailsComponent } from 'ngx-govuk-frontend/details';
 import { GovUKInsetTextComponent } from 'ngx-govuk-frontend/inset-text';
@@ -14,14 +13,4 @@ import { GovUKInsetTextComponent } from 'ngx-govuk-frontend/inset-text';
   templateUrl: './start-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class StartPageComponent {
-  private readonly router = inject(Router);
-
-  /**
-   * `ngx-govuk-button` renders only a `<button>`, so the start button
-   * navigates from its click handler instead of being a link.
-   */
-  protected startApplication(): void {
-    void this.router.navigateByUrl('/apply');
-  }
-}
+export class StartPageComponent {}

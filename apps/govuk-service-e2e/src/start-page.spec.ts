@@ -59,6 +59,19 @@ test.describe('Start page', () => {
     ).toBeFocused();
   });
 
+  test('starts the application with a link that Space activates', async ({
+    page,
+  }) => {
+    const start = page.getByRole('button', { name: 'Start now' });
+    await expect(start).toHaveJSProperty('tagName', 'A');
+    await expect(start).toHaveAttribute('href', '/apply');
+
+    await start.focus();
+    await page.keyboard.press('Space');
+
+    await expect(page).toHaveURL(/\/apply$/);
+  });
+
   test('says the service is a demonstration', async ({ page }) => {
     await expect(page.locator('.govuk-phase-banner')).toContainText(
       'This is a demonstration service, not a real government service.',
