@@ -2,7 +2,7 @@ import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import { provideRouter, Router, withInMemoryScrolling } from '@angular/router';
 import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { createZonelessFixture } from '../../../src/testing/zoneless';
 import { GovUKErrorSummaryItemDirective } from './error-summary-item.directive';
@@ -223,6 +223,30 @@ describe('GovUKErrorSummaryComponent', () => {
 
   it('has no axe violations', async () => {
     await expectNoAxeViolations(fixture.nativeElement);
+  });
+
+  it('keeps the link address in step with the query parameters of the route', async () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [provideRouter([{ path: '**', children: [] }])],
+    });
+    const router = TestBed.inject(Router);
+    const routed = TestBed.createComponent(TestHostComponent);
+    const hrefs = () =>
+      Array.from(
+        (routed.nativeElement as HTMLElement).querySelectorAll('a'),
+      ).map((a) => a.getAttribute('href'));
+
+    routed.detectChanges();
+    await router.navigateByUrl('/?page=1');
+    await routed.whenStable();
+    routed.detectChanges();
+    expect(hrefs()).toEqual(['/?page=1#error-1', '/?page=1#error-2']);
+
+    await router.navigateByUrl('/?page=2');
+    await routed.whenStable();
+    routed.detectChanges();
+    expect(hrefs()).toEqual(['/?page=2#error-1', '/?page=2#error-2']);
   });
 
   describe('without Zone.js', () => {

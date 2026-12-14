@@ -9,13 +9,13 @@
     </h2>
     <div class="govuk-error-summary__body">
       <ul class="govuk-list govuk-error-summary__list">
-        @for (item of errorItems(); track item) {
+        @for (link of links(); track link.item) {
           <li>
             <a
-              [href]="href(item.targetId())"
-              (click)="follow($event, item.targetId())"
+              [href]="link.href"
+              (click)="follow($event, link.item.targetId())"
             >
-              {{ item.text() }}
+              {{ link.item.text() }}
             </a>
           </li>
         }
