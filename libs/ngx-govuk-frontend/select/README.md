@@ -82,8 +82,8 @@ nationalityError(): string | undefined {
 
 ## Error state and accessibility
 
-- The select shows the error class `govuk-select--error` and has `aria-invalid="true"` while its form group shows an error message, or while its control is touched and invalid.
-- Inside a form group, the select's `aria-describedby` names the group's hint and, while one shows, its error message. Outside a form group, the select has no `aria-describedby`.
+- The select shows the error class `govuk-select--error` and has `aria-invalid="true"` while the form group or fieldset around it shows an error message, or while its control is touched and invalid.
+- Inside a form group or fieldset, the select's `aria-describedby` names the hint of the nearest one and, while one shows, its error message. Outside both, the select has no `aria-describedby`.
 - The select is disabled while its control is disabled.
 - The select reads its control's state as signals, so its error state updates in an application without Zone.js, for example after `form.markAllAsTouched()`.
 
