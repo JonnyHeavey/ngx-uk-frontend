@@ -84,7 +84,7 @@ dateOfBirthError(): string | undefined {
 
 - The bound control holds a `DateInputParts` object with the three fields as the user typed them, for example `{ day: '7', month: '03', year: '2007' }`. The component does not pad or convert the parts.
 - The control holds `null` when all three fields are empty.
-- Setting the control to a `DateInputParts` object fills the fields. Setting it to `null` empties them. Any other value empties the fields and is an `invalidDate` error.
+- Setting the control to a `DateInputParts` object fills the fields. Setting it to `null`, `undefined` or `''` empties them. Any other value empties the fields and is an `invalidDate` error.
 
 ## Validation
 
