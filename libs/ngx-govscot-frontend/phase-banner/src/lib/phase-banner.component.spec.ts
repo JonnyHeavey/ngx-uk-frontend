@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { GovScotPhaseBannerComponent } from './phase-banner.component';
 
@@ -71,6 +71,7 @@ describe('GovScotPhaseBannerComponent', () => {
 
   it('should project content correctly', () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       selector: 'ngx-govscot-test-wrapper',
       template: `
         <ngx-govscot-phase-banner>
@@ -125,6 +126,7 @@ describe('GovScotPhaseBannerComponent', () => {
 
   it('should work with complex content projection', () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       selector: 'ngx-govscot-test-complex',
       template: `
         <ngx-govscot-phase-banner phase="alpha">

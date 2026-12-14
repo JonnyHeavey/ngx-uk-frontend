@@ -1,9 +1,11 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { expectNoAxeViolations } from '../../../../src/testing/axe';
 import { GovUKAccordionComponent } from '../accordion/accordion.component';
 import { GovUKAccordionItemComponent } from './accordion-item.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ngx-govuk-accordion id="test-accordion">
       <ngx-govuk-accordion-item
@@ -61,5 +63,21 @@ describe('GovUKAccordionItemComponent', () => {
     );
     expect(content).toBeTruthy();
     expect(content?.textContent).toBe('Test Content');
+  });
+});
+
+describe('GovUKAccordionItemComponent accessibility', () => {
+  it('has no axe violations with a heading, summary and open content', async () => {
+    await TestBed.configureTestingModule({
+      imports: [TestComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(TestComponent);
+    fixture.detectChanges();
+    fixture.nativeElement
+      .querySelector('.govuk-accordion__section-button')
+      .click();
+    fixture.detectChanges();
+
+    await expectNoAxeViolations(fixture.nativeElement);
   });
 });

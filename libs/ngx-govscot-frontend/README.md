@@ -18,7 +18,8 @@ The following table shows which versions of NgxGovScotFrontend are compatible wi
 
 | NgxGovScotFrontend Version | Angular Version Support |
 | -------------------------- | ----------------------- |
-| 1.0.0                      | 20, 21                  |
+| 0.0.6 and earlier          | 20, 21                  |
+| versions after 0.0.6       | 22                      |
 
 **Note:** We recommend using the latest version of NgxGovScotFrontend that supports your Angular version for the best experience and latest features.
 

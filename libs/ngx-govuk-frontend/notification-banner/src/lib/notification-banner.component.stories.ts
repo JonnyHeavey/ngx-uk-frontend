@@ -29,3 +29,18 @@ export const Primary: Story = {
     title: 'Important',
   },
 };
+
+export const Success: Story = {
+  render: (args) => ({
+    props: { ...args },
+    template: `<ngx-govuk-notification-banner ${argsToTemplate(args)}>
+      <p class="govuk-notification-banner__heading">
+        You've set your cookie preferences.
+      </p>
+    </ngx-govuk-notification-banner>`,
+  }),
+  args: {
+    type: 'success',
+    disableAutoFocus: true,
+  },
+};

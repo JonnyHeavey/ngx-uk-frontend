@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { provideRouter } from '@angular/router';
@@ -6,6 +6,7 @@ import { provideRouter } from '@angular/router';
 import { GovScotTextInputComponent } from './text-input.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ngx-govscot-text-input
       [formControl]="control"

@@ -4,6 +4,7 @@ import {
   contentChildren,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { injectUniqueId } from '@ngx-uk-frontend/core/form-utils';
 import { GovUKTagComponent } from 'ngx-govuk-frontend/tag';
 import { GovUKTaskListItemDirective } from './task-list-item.directive';
 
@@ -23,13 +24,6 @@ import { GovUKTaskListItemDirective } from './task-list-item.directive';
   selector: 'ngx-govuk-task-list',
   templateUrl: './task-list.component.html',
   imports: [GovUKTagComponent, RouterLink],
-  styles: [
-    `
-      a {
-        cursor: pointer;
-      }
-    `,
-  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GovUKTaskListComponent {
@@ -38,4 +32,24 @@ export class GovUKTaskListComponent {
    * This allows the component to iterate through the child task list items.
    */
   readonly taskItems = contentChildren(GovUKTaskListItemDirective);
+
+  /** Base of the item ids, generated so that two task lists never share one. */
+  readonly listId = injectUniqueId('ngx-uk-task-list');
+
+  /**
+   * Id of an item's hint or status, `{listId}-{n}-hint` or `{listId}-{n}-status`
+   * where `n` counts the items from 1, as the reference's ids do.
+   */
+  itemId(index: number, part: 'hint' | 'status'): string {
+    return `${this.listId()}-${index + 1}-${part}`;
+  }
+
+  /**
+   * Whether an item's title is a link: it has an address (`href` or
+   * `link`) and is not `noLink`. The reference renders the link, and
+   * `govuk-task-list__item--with-link`, only for an item with an address.
+   */
+  hasLink(item: GovUKTaskListItemDirective): boolean {
+    return !item.noLink() && !!(item.link() || item.href());
+  }
 }

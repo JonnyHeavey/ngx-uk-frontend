@@ -1,5 +1,5 @@
 import { NgClass } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { CheckboxDirective } from '@ngx-uk-frontend/core/checkbox';
 import {
@@ -24,4 +24,6 @@ import {
     { directive: CommonFormInputDirective, inputs: inputCommonInputs },
   ],
 })
-export class GovScotCheckboxComponent extends CheckboxDirective {}
+export class GovScotCheckboxComponent extends CheckboxDirective {
+  readonly checked = input<boolean>(false);
+}

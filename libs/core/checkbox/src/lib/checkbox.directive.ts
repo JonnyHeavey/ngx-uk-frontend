@@ -14,20 +14,21 @@ import {
  * - Accessibility attributes
  * - Common checkbox functionality
  */
-@Directive({
-  selector: '[libCheckbox]',
-})
+@Directive()
 export class CheckboxDirective {
-  // Form control integration
+  /** The form control directive bound to the host: `formControl`, `formControlName` or `ngModel`. */
   readonly ngControl = injectNgControl();
+  /** The common inputs (`inputId`, `extraClasses` and, where taken, `autocomplete`) from the host directive. */
   readonly commonFormInput = inject(CommonFormInputDirective);
 
-  // Basic checkbox configuration
+  /** Text of the checkbox label. */
   readonly label = input.required<string>();
+  /** Id of the native checkbox; the label's `for` names it. */
   readonly inputId = input.required<string>();
+  /** Hint text shown under the label. */
   readonly hint = input<string>();
+  /** Disables the native checkbox. Defaults to false. */
   readonly disabled = input<boolean>(false);
-  readonly checked = input<boolean>(false);
 
   /**
    * Toggles the checkbox state between checked and unchecked.

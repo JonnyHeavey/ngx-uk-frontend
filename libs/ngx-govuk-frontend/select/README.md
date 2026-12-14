@@ -28,12 +28,13 @@ import { ReactiveFormsModule } from '@angular/forms';
 
 ```html
 <form [formGroup]="form">
-  <div class="govuk-form-group">
-    <label class="govuk-label" for="country">Country</label>
-    <ngx-govuk-select [options]="countryOptions" formControlName="country" inputId="country"> </ngx-govuk-select>
-  </div>
+  <ngx-govuk-form-group label="Country" labelFor="country">
+    <ngx-govuk-select [options]="countryOptions" formControlName="country" inputId="country" />
+  </ngx-govuk-form-group>
 </form>
 ```
+
+The select also works with template-driven forms: use `name="country" [(ngModel)]="country"` in place of `formControlName`.
 
 ```typescript
 import { Component, OnInit } from '@angular/core';
@@ -64,22 +65,27 @@ export class SelectExampleComponent implements OnInit {
 }
 ```
 
-### With error message
+### With a hint and an error message
 
 ```html
-<div class="govuk-form-group" [class.govuk-form-group--error]="hasError()">
-  <label class="govuk-label" for="nationality">Nationality</label>
-  <div *ngIf="hasError()" class="govuk-error-message"><span class="govuk-visually-hidden">Error:</span> Please select a nationality</div>
-  <ngx-govuk-select [options]="nationalityOptions" formControlName="nationality" inputId="nationality"> </ngx-govuk-select>
-</div>
+<ngx-govuk-form-group label="Nationality" labelFor="nationality" hint="Choose the option on your passport" [errorMessage]="nationalityError()">
+  <ngx-govuk-select [options]="nationalityOptions" formControlName="nationality" inputId="nationality" />
+</ngx-govuk-form-group>
 ```
 
 ```typescript
-hasError(): boolean {
-  const control = this.form.get('nationality');
-  return control?.invalid && control?.touched;
+nationalityError(): string | undefined {
+  const control = this.form.controls.nationality;
+  return control.touched && control.invalid ? 'Select a nationality' : undefined;
 }
 ```
+
+## Error state and accessibility
+
+- The select shows the error class `govuk-select--error` and has `aria-invalid="true"` while the form group or fieldset around it shows an error message, or while its control is touched and invalid.
+- Inside a form group or fieldset, the select's `aria-describedby` names the hint of the nearest one and, while one shows, its error message. Outside both, the select has no `aria-describedby`.
+- The select is disabled while its control is disabled.
+- The select reads its control's state as signals, so its error state updates in an application without Zone.js, for example after `form.markAllAsTouched()`.
 
 ## API Reference
 
@@ -88,7 +94,7 @@ hasError(): boolean {
 | Name           | Type                  | Required | Description                                           |
 | -------------- | --------------------- | -------- | ----------------------------------------------------- |
 | `options`      | `GovUKSelectOption[]` | Yes      | Array of options to display in the select dropdown    |
-| `inputId`      | `string`              | Yes      | ID attribute for the select element                   |
+| `inputId`      | `string`              | No       | ID attribute for the select element                   |
 | `autocomplete` | `string`              | No       | HTML autocomplete attribute                           |
 | `extraClasses` | `string`              | No       | Additional CSS classes to apply to the select element |
 

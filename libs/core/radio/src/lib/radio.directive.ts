@@ -2,6 +2,7 @@ import { Directive, inject, input } from '@angular/core';
 import {
   CommonFormInputDirective,
   injectNgControl,
+  injectUniqueId,
 } from '@ngx-uk-frontend/core/form-utils';
 
 /**
@@ -14,17 +15,34 @@ import {
  * - Accessibility attributes
  * - Common radio functionality
  */
-@Directive({
-  selector: '[libRadio]',
-})
+@Directive()
 export class RadioDirective {
-  // Form control integration
+  /** The form control directive bound to the host: `formControl`, `formControlName` or `ngModel`. */
   readonly ngControl = injectNgControl();
+  /** The common inputs (`inputId`, `extraClasses` and, where taken, `autocomplete`) from the host directive. */
   readonly commonFormInput = inject(CommonFormInputDirective);
 
-  // Basic radio configuration
+  /** Shows the smaller radios. Defaults to false. */
   readonly small = input<boolean>(false);
+  /** Lays the options out on one line. Defaults to false. */
   readonly inline = input<boolean>(false);
+
+  /**
+   * Id of the group: `inputId` when the consumer sets it, otherwise a generated
+   * id. It names the native radios, so they form one group, and is the base of
+   * each option's id.
+   */
+  readonly groupId = injectUniqueId('ngx-uk-radio', () =>
+    this.commonFormInput.inputId(),
+  );
+
+  /**
+   * Id of the option at `index`, following the GOV.UK scheme: the first option
+   * takes the group id, later ones `{groupId}-{n}` where `n` counts from 2.
+   */
+  optionId(index: number): string {
+    return index === 0 ? this.groupId() : `${this.groupId()}-${index + 1}`;
+  }
 
   /**
    * Sets the selected value of the radio group.

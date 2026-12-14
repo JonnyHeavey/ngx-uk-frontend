@@ -1,1 +1,1 @@
-export * from './lib/textarea.component';
+export { GovUKTextareaComponent } from './lib/textarea.component';

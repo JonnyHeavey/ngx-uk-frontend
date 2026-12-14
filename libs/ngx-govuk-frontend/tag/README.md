@@ -16,7 +16,6 @@ import { GovUKTagComponent } from 'ngx-govuk-frontend/tag';
 
 @Component({
   selector: 'app-example',
-  standalone: true,
   imports: [GovUKTagComponent],
   template: `
     <ngx-govuk-tag>Active</ngx-govuk-tag>
@@ -53,3 +52,12 @@ The tag component supports the following colors:
 - red
 - orange
 - yellow
+
+## API Reference
+
+### Inputs
+
+| Name           | Type            | Default  | Description                         |
+| -------------- | --------------- | -------- | ----------------------------------- |
+| `color`        | `GovUKTagColor` | `'blue'` | The colour of the tag               |
+| `extraClasses` | `string`        | -        | Classes to add to the tag's element |

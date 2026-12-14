@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   GovScotStatusTagColor,
@@ -36,6 +36,7 @@ describe('GovScotStatusTagComponent', () => {
 
   it('should render content projected text', () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       selector: 'ngx-govscot-test-wrapper',
       template: '<ngx-govscot-status-tag>Active</ngx-govscot-status-tag>',
       imports: [GovScotStatusTagComponent],
@@ -122,6 +123,7 @@ describe('GovScotStatusTagComponent', () => {
   describe('Real-world usage scenarios', () => {
     it('should work with green color and Complete text', () => {
       @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
         selector: 'ngx-govscot-test-wrapper-green',
         template: `
           <ngx-govscot-status-tag color="green">
@@ -142,6 +144,7 @@ describe('GovScotStatusTagComponent', () => {
 
     it('should work with blue color and In progress text', () => {
       @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
         selector: 'ngx-govscot-test-wrapper-blue',
         template: `
           <ngx-govscot-status-tag color="blue">
@@ -162,6 +165,7 @@ describe('GovScotStatusTagComponent', () => {
 
     it('should work with grey color and Not started text', () => {
       @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
         selector: 'ngx-govscot-test-wrapper-grey',
         template: `
           <ngx-govscot-status-tag color="grey">
@@ -182,6 +186,7 @@ describe('GovScotStatusTagComponent', () => {
 
     it('should work with red color and Failed text', () => {
       @Component({
+        changeDetection: ChangeDetectionStrategy.Eager,
         selector: 'ngx-govscot-test-wrapper-red',
         template: `
           <ngx-govscot-status-tag color="red"> Failed </ngx-govscot-status-tag>

@@ -1,0 +1,54 @@
+<ngx-govuk-back-link [link]="returnPath" />
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <ngx-govuk-frontend-question-error-summary [report]="errors.report()" />
+
+    <h1 class="govuk-heading-l">About you</h1>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <ngx-govuk-form-group
+        label="Full name"
+        labelFor="full-name"
+        [errorMessage]="errors.message('fullName')"
+      >
+        <ngx-govuk-text-input
+          formControlName="fullName"
+          inputId="full-name"
+          autocomplete="name"
+        />
+      </ngx-govuk-form-group>
+
+      <ngx-govuk-form-group
+        label="Email address"
+        labelFor="email"
+        hint="We'll only use this to send you updates about your application"
+        [errorMessage]="errors.message('email')"
+      >
+        <ngx-govuk-text-input
+          formControlName="email"
+          inputId="email"
+          type="email"
+          autocomplete="email"
+          [spellcheck]="false"
+        />
+      </ngx-govuk-form-group>
+
+      <ngx-govuk-fieldset
+        legend="Date of birth"
+        hint="For example, 27 3 1985"
+        role="group"
+        [errorMessage]="errors.message('dateOfBirth')"
+      >
+        <ngx-govuk-date-input
+          formControlName="dateOfBirth"
+          inputId="date-of-birth"
+          [min]="earliestDateOfBirth"
+          [max]="latestDateOfBirth"
+        />
+      </ngx-govuk-fieldset>
+
+      <ngx-govuk-button>Save and continue</ngx-govuk-button>
+    </form>
+  </div>
+</div>

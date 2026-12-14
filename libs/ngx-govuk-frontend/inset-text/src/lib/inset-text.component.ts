@@ -11,6 +11,5 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   selector: 'ngx-govuk-inset-text',
   templateUrl: './inset-text.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
 })
 export class GovUKInsetTextComponent {}

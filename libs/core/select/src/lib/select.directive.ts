@@ -1,6 +1,8 @@
 import { Directive, inject, input } from '@angular/core';
 import {
   CommonFormInputDirective,
+  injectControlState,
+  injectFieldAria,
   injectNgControl,
 } from '@ngx-uk-frontend/core/form-utils';
 
@@ -19,20 +21,23 @@ export interface SelectOption {
  * for select components across different design systems.
  *
  * This directive handles:
- * - Form control integration
+ * - Form control integration: the bound control's state as signals, and the
+ *   `aria-describedby` and `aria-invalid` the field context calls for
  * - Basic select configuration
  * - Accessibility attributes
  * - Common select functionality
  */
-@Directive({
-  selector: '[libSelect]',
-})
+@Directive()
 export class SelectDirective {
-  // Form control integration
+  /** The form control directive bound to the host: `formControl`, `formControlName` or `ngModel`. */
   readonly ngControl = injectNgControl();
+  /** The common inputs (`inputId`, `extraClasses` and, where taken, `autocomplete`) from the host directive. */
   readonly commonFormInput = inject(CommonFormInputDirective);
+  /** The bound control's touched, invalid, errors and disabled state as signals. */
+  readonly controlState = injectControlState(this.ngControl);
+  /** `aria-describedby` and `aria-invalid` for the native select. */
+  readonly fieldAria = injectFieldAria(this.controlState);
 
-  // Basic select configuration
+  /** The options of the select, in display order. */
   readonly options = input.required<SelectOption[]>();
-  readonly disabled = input<boolean>(false);
 }

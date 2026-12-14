@@ -6,5 +6,6 @@ import { Directive, inject, TemplateRef } from '@angular/core';
  */
 @Directive()
 export class SummaryListValueDirective {
+  /** The projected value content, which the summary list renders in the value cell. */
   readonly templateRef = inject(TemplateRef<unknown>);
 }

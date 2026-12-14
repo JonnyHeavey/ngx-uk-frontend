@@ -1,2 +1,2 @@
-export * from './lib/breadcrumb.directive';
-export * from './lib/breadcrumbs.directive';
+export { BreadcrumbDirective } from './lib/breadcrumb.directive';
+export { BreadcrumbsDirective } from './lib/breadcrumbs.directive';

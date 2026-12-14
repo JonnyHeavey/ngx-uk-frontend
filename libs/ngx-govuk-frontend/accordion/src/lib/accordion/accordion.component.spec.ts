@@ -1,9 +1,11 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { expectNoAxeViolations } from '../../../../src/testing/axe';
 import { GovUKAccordionItemComponent } from '../accordion-item/accordion-item.component';
 import { GovUKAccordionComponent } from './accordion.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ngx-govuk-accordion id="test-accordion">
       <ngx-govuk-accordion-item itemId="1" heading="Section 1">
@@ -40,6 +42,14 @@ describe('GovUKAccordionComponent', () => {
 
   it('should render the accordion with the correct ID', () => {
     expect(accordionElement.id).toBe('test-accordion');
+  });
+
+  it('should put the id on one element only', () => {
+    const withId = fixture.nativeElement.querySelectorAll(
+      '[id="test-accordion"]',
+    );
+    expect(withId.length).toBe(1);
+    expect(withId[0]).toBe(accordionElement);
   });
 
   it('should render the accordion items', () => {
@@ -179,5 +189,87 @@ describe('GovUKAccordionComponent', () => {
     // Show all button should now be in "show all" state
     expect(showAllButton.getAttribute('aria-expanded')).toBe('false');
     expect(showAllButton.textContent?.trim()).toContain('Show all sections');
+  });
+});
+
+describe('GovUKAccordionComponent expanded items', () => {
+  @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
+    template: `
+      <ngx-govuk-accordion id="opened" [initialExpanded]="initialExpanded">
+        <ngx-govuk-accordion-item itemId="1" heading="Section 1" expanded>
+          <p>Content 1</p>
+        </ngx-govuk-accordion-item>
+        <ngx-govuk-accordion-item itemId="2" heading="Section 2">
+          <p>Content 2</p>
+        </ngx-govuk-accordion-item>
+        <ngx-govuk-accordion-item itemId="3" heading="Section 3">
+          <p>Content 3</p>
+        </ngx-govuk-accordion-item>
+      </ngx-govuk-accordion>
+    `,
+    imports: [GovUKAccordionComponent, GovUKAccordionItemComponent],
+  })
+  class ExpandedHostComponent {
+    initialExpanded: string[] = [];
+    readonly accordion = viewChild.required(GovUKAccordionComponent);
+  }
+
+  function render(initialExpanded: string[] = []) {
+    const fixture = TestBed.createComponent(ExpandedHostComponent);
+    fixture.componentInstance.initialExpanded = initialExpanded;
+    fixture.detectChanges();
+    const expanded = Array.from(
+      fixture.nativeElement.querySelectorAll(
+        '.govuk-accordion__section--expanded .govuk-accordion__section-button',
+      ) as NodeListOf<HTMLElement>,
+    ).map((button) => button.getAttribute('aria-controls'));
+    return { fixture, expanded };
+  }
+
+  it('opens an item marked expanded when the accordion first renders', () => {
+    expect(render().expanded).toEqual(['opened-content-1']);
+  });
+
+  it('opens the items of initialExpanded as well', () => {
+    expect(render(['3']).expanded).toEqual([
+      'opened-content-1',
+      'opened-content-3',
+    ]);
+  });
+
+  it('lets the user close an item marked expanded', () => {
+    const { fixture } = render();
+    const button: HTMLElement = fixture.nativeElement.querySelector(
+      '.govuk-accordion__section-button',
+    );
+    button.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.accordion().expandedItems()).toEqual([]);
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+  });
+});
+
+describe('GovUKAccordionComponent accessibility', () => {
+  it('has no axe violations when collapsed', async () => {
+    await TestBed.configureTestingModule({
+      imports: [TestComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(TestComponent);
+    fixture.detectChanges();
+
+    await expectNoAxeViolations(fixture.nativeElement);
+  });
+
+  it('has no axe violations when every section is open', async () => {
+    await TestBed.configureTestingModule({
+      imports: [TestComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(TestComponent);
+    fixture.detectChanges();
+    fixture.nativeElement.querySelector('.govuk-accordion__show-all').click();
+    fixture.detectChanges();
+
+    await expectNoAxeViolations(fixture.nativeElement);
   });
 });
