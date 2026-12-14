@@ -28,6 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Footer links.** The `ngx-govuk-footer-link` element is not rendered in the page. `ngx-govuk-footer-links` renders the list item and the anchor, so attributes and directives on `ngx-govuk-footer-link`, such as `lang` or `routerLink`, are dropped. Put markup such as `<span lang="cy">` inside the link, and use `href` for the address.
 - **Form group and fieldset markup.** `ngx-govuk-form-group` and `ngx-govuk-fieldset` do not render an inner `div.govuk-form-group`. The host element is the form group and carries `govuk-form-group`, `govuk-form-group--error` and `govuk-!-display-block`. Styles or tests that select `ngx-govuk-form-group > .govuk-form-group` must select the host. The `hidden` attribute does not hide either element; use `@if`.
 - **Checkbox markup.** `ngx-govuk-checkbox` does not render a wrapping `div.govuk-checkboxes__item`. The host element carries `govuk-checkboxes__item`, so the `hidden` attribute does not hide it; use `@if`. Put the checkboxes of a set in one `div.govuk-checkboxes`.
+- **Accordion id.** The accordion renders its `id` on `div.govuk-accordion` only. The `ngx-govuk-accordion` host carried it too, so the id was on the page twice. A selector such as `ngx-govuk-accordion#faq` matches nothing, and `document.getElementById` returns the inner `div`.
+- **Service navigation current page.** The link of the item that matches the router's address has `aria-current="page"`. It had `aria-current="true"`, so a selector or test that looks for `[aria-current="true"]` on the current page matches nothing. `aria-current="true"` now marks an item in the current section; see `section`.
 - **Task list items.** A task list item with neither `href` nor `routerLink` renders its title in a `div`, without `govuk-task-list__item--with-link`. It was an anchor with no address and had the modifier class. A `noLink` item renders its title in a `div`; it was a `span`.
 - **Breadcrumbs and summary list actions with no address.** A breadcrumb with no `link`, and a summary list action with neither `href` nor `routerLink`, render their text without an anchor. Each was an anchor with no address.
 - **Textarea with character count.** With `showCharacterCount` the textarea does not carry the native `maxlength`, so the user can type past the limit. The count shows "You have N characters too many" and the textarea shows the error style. Add `Validators.maxLength` to the control to stop an over-limit answer.
@@ -44,6 +46,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `ngx-govuk-cookie-banner` has a `viewHref` input and `ngx-govuk-cookie-confirmation` has a `settingsHref` input. Both default to `/cookies`.
 - `ngx-govuk-notification-banner` has `type` (`'success'`, exported as `GovUKNotificationBannerType`), `disableAutoFocus` and `titleId` inputs. A success banner has `role="alert"`, is titled "Success" and takes focus when it appears. `title` is optional and defaults to "Important" for other banners.
 - `ngx-govuk-service-navigation` shows a "Menu" button that toggles the list on a screen narrower than the GOV.UK tablet breakpoint, when it has more than one item. The open menu closes when a navigation ends or an item is followed.
+- `ngx-govuk-button` renders a link, `<a role="button" draggable="false">`, when it has `href` or `routerLink`. The link has the start icon, the colours and Space activation of the `govuk-frontend` button. `routerLink` wins over `href`, and `disabled` and `type` do not apply to a link. The button entry point imports `@angular/router`, which is already a peer dependency.
+- `ngx-govuk-button` has a `type` input (`'submit'`, `'button'` or `'reset'`, exported as `GovUKButtonType`). Default `submit`. The inner `<button>` always renders `type`, and the button renders `data-module="govuk-button"`.
+- `ngx-govuk-service-navigation-item` has `section`, `current` and `active` inputs:
+  - `section` is a router link. The item is in the current section, with `aria-current="true"`, at that address and below it.
+  - `current` and `active` set the current page and the current section by hand. `false` switches the router check off, and the current page wins over the current section.
+  - Both states carry the `govuk-service-navigation__item--active` class and the `<strong>` fallback.
+  - A relative `link` or `section` resolves from the router root for this check.
 - `ngx-govuk-tabs` gives each tab and panel the `govuk-frontend` roles and ARIA attributes, and the left and right arrow keys move between tabs.
 - New type exports: `DateInputParts` (`date-input`), `PaginationMode` (`pagination`), `Phase` (`phase-banner`), `GovUKTagColor` (`task-list`), `GovUKCookieChoice` (`cookie-banner`) and `GovUKNotificationBannerType` (`notification-banner`).
 
@@ -58,9 +67,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `[spellcheck]="false"` on the text input renders `spellcheck="false"`.
 - The header logo links to `logoLink`. It linked to `#`.
 - `[start]="true"` on `ngx-govuk-button` adds `govuk-button--start`.
+- The cookie banner's "Accept" and "Reject" buttons and the confirmation's "Hide" button render `type="button"`, so they do not submit a form around them.
+- The current page in `ngx-govuk-service-navigation` ignores the query string and fragment. An item whose `link` is `/applications` is the current page at `/applications?page=2`. Before, the query parameters had to match.
 - The cookie banner's "View cookies" and the confirmation's "change your cookie settings" links have an address, so they are in the tab order.
 - Two notification banners on a page do not share the title id `govuk-notification-banner-title`.
-- The accordion renders its `id` on `div.govuk-accordion` only. The `ngx-govuk-accordion` host carried it too, so the id was on the page twice. A selector such as `ngx-govuk-accordion#faq` matches nothing.
 - The tabs heading shows `title`. It was always "Contents".
 - These inputs change the render; they had no effect: `autocomplete` and `extraClasses` on the select, `extraClasses` on the radio group, `width` and `fixedWidth` on the text input, `current` on a breadcrumb, and `expanded` on an accordion item.
 - The footer links render a `<ul>` whose children are `<li>` elements, as the reference markup does.
@@ -68,6 +78,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A task list item that cannot start yet shows its status in grey with `govuk-task-list__status--cannot-start-yet`. Each task link's `aria-describedby` names its hint and status.
 - A summary list action or a task list item given only `href` renders that address. A `RouterLink` on the same anchor removed it.
 - `ngx-govuk-tag` does not add an `undefined` class when `extraClasses` is unset.
+
+## [3.0.0] - 2025-12-27
+
+### Breaking Changes
+
+- **Core 1.x.** The library needs `@ngx-uk-frontend/core` `^1.0.0`. Version 2.x needed `^0.0.4`. Core 1.0.0 accepts Angular `^21.0.0 || ^22.0.0`, so an application on Angular 20 does not satisfy the peer range of core. The library's own Angular peer range stays `^20.0.0 || ^21.0.0`.
+
+### Internal
+
+- The workspace moves to Angular 21 and Nx 22.3.3, with TypeScript 5.9.3, Storybook 10.1.10 and Jest 30. The library's component source does not change.
 
 ## [2.0.0] - 2025-06-15
 
