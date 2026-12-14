@@ -3,10 +3,12 @@
     <a class="govuk-link" [routerLink]="route">
       <ng-container [ngTemplateOutlet]="linkContent" />
     </a>
-  } @else {
-    <a class="govuk-link" [attr.href]="href() ?? null">
+  } @else if (href(); as address) {
+    <a class="govuk-link" [attr.href]="address">
       <ng-container [ngTemplateOutlet]="linkContent" />
     </a>
+  } @else {
+    <ng-container [ngTemplateOutlet]="linkContent" />
   }
 </ng-template>
 

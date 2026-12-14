@@ -290,3 +290,50 @@ describe('GovUKSummaryListActionComponent links', () => {
     expect(router.url).toBe('/target');
   });
 });
+
+describe('GovUKSummaryListActionComponent without an address', () => {
+  @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+      GovUKSummaryListComponent,
+      GovUKSummaryListItemComponent,
+      GovUKSummaryListActionsComponent,
+      GovUKSummaryListActionComponent,
+    ],
+    template: `
+      <ngx-govuk-summary-list>
+        <ngx-govuk-summary-list-item key="Name" value="Sarah Philips">
+          <ngx-govuk-summary-list-actions>
+            <ngx-govuk-summary-list-action visuallyHiddenText="name">
+              Change
+            </ngx-govuk-summary-list-action>
+          </ngx-govuk-summary-list-actions>
+        </ngx-govuk-summary-list-item>
+      </ngx-govuk-summary-list>
+    `,
+  })
+  class NoAddressHostComponent {}
+
+  function render(): ComponentFixture<NoAddressHostComponent> {
+    TestBed.configureTestingModule({ imports: [RouterModule.forRoot([])] });
+    const fixture = TestBed.createComponent(NoAddressHostComponent);
+    fixture.detectChanges();
+    return fixture;
+  }
+
+  it('renders the action as text, not an anchor without an href', () => {
+    const fixture = render();
+    const actions = fixture.nativeElement.querySelector(
+      '.govuk-summary-list__actions',
+    );
+    expect(actions.querySelector('a')).toBeNull();
+    expect(actions.textContent).toContain('Change');
+    expect(
+      actions.querySelector('.govuk-visually-hidden')?.textContent?.trim(),
+    ).toBe('name');
+  });
+
+  it('has no axe violations', async () => {
+    await expectNoAxeViolations(render().nativeElement);
+  });
+});
