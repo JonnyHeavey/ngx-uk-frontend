@@ -51,6 +51,37 @@ class ReactiveHostComponent {
 }
 
 @Component({
+  selector: 'lib-value-probe',
+  hostDirectives: [ValueAccessorDirective],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `{{ record(state.value()) }}`,
+})
+class ValueProbeComponent {
+  readonly ngControl = injectNgControl();
+  readonly state = injectControlState(this.ngControl);
+  /** Every value the template read, in render order. */
+  readonly rendered: unknown[] = [];
+
+  record(value: unknown) {
+    this.rendered.push(value);
+    return value;
+  }
+}
+
+@Component({
+  imports: [ValueProbeComponent, ReactiveFormsModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<form [formGroup]="group">
+    <lib-value-probe formControlName="name" />
+  </form>`,
+})
+class ValueHostComponent {
+  readonly group = new FormGroup({
+    name: new FormControl('Sam'),
+  });
+}
+
+@Component({
   imports: [ProbeComponent, ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<form [formGroup]="group">
@@ -124,10 +155,14 @@ describe('injectControlState', () => {
   });
 
   it('reads the value the control already holds at the first render', () => {
-    const fixture = TestBed.createComponent(NamedHostComponent);
+    const fixture = TestBed.createComponent(ValueHostComponent);
     fixture.detectChanges();
+    const { rendered } = fixture.debugElement
+      .query(By.directive(ValueProbeComponent))
+      .injector.get(ValueProbeComponent);
 
-    expect(probe(fixture).state.value()).toBe('Sam');
+    // The first pass runs before the post-render subscription bumps the signals.
+    expect(rendered[0]).toBe('Sam');
   });
 
   it('reads a control that formControlName binds after the component is created', () => {
