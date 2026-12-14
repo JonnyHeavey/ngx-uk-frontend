@@ -20,10 +20,11 @@ export const test = base.extend<ServiceFixtures>({
   expectNoAxeViolations: async ({ page }, use) => {
     await use(async () => {
       const { violations: found } = await new AxeBuilder({ page }).analyze();
-      // The GOV.UK page template puts the cookie banner before the skip link,
-      // so while the banner shows axe no longer treats the skip link as the
-      // first focusable element and reports it as content outside a landmark.
-      // Only that one node is let through, and only with the banner showing.
+      // The GOV.UK page template puts the cookie banner before the skip link.
+      // axe counts an in-page link as a skip link only before the first link
+      // to another page, and the banner's "View cookies" link comes first, so
+      // axe reports the skip link as content outside a landmark. Only that one
+      // node is ignored, and only with the banner showing.
       const bannerShowing = await page.locator('.govuk-cookie-banner').count();
       const violations = found
         .map((violation) => ({

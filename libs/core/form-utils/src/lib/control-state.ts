@@ -36,13 +36,11 @@ export interface ControlState {
  * `injectNgControl()`:
  * `readonly controlState = injectControlState(this.ngControl);`
  *
- * Every signal is a `computed` that reads the control when it is evaluated,
- * so each reads the control's state at the first render. After that render
- * the helper subscribes to the control's `events` and `valueChanges`, once Angular forms has
- * bound the control for every binding kind, and bumps a version signal on
- * each event so the computeds read the control again. It stops watching when
- * the component is destroyed. If the binding later swaps in a different
- * control, the signals do not follow that control's events.
+ * Each signal reads the control when it is evaluated, so the first render shows
+ * the control's state. After that render, once Angular forms has bound the
+ * control for every binding kind, the helper watches the control's `events` and
+ * `valueChanges` until the component is destroyed. If the binding later swaps
+ * in a different control, the signals do not follow that control's events.
  */
 export function injectControlState(ngControl: NgControl): ControlState {
   const changes = signal(0);
