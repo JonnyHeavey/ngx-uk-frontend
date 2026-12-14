@@ -72,28 +72,27 @@ export class GovUKServiceNavigationComponent {
   protected readonly listId = injectUniqueId('ngx-govuk-service-navigation');
 
   /**
-   * What each item is to the page the router is at, in the order of `items`.
-   * The router's `isActive` signals are made again only when the items or their
-   * `link` and `section` change, not on every change-detection pass.
+   * For each item, in the order of `items`, whether the router is at its `link`
+   * and within its `section`. These read only the items, never the router's
+   * address, so a navigation leaves them alone.
    */
-  protected readonly states = computed(() => {
-    const matchers = this.items().map((item) => {
-      const link = item.link();
-      const section = item.section();
-      return {
-        item,
-        page:
-          link === undefined ? undefined : this.activeSignal(link, PAGE_MATCH),
-        section: this.activeSignal(section, SECTION_MATCH),
-      };
-    });
-    return matchers.map(({ item, page, section }): ItemState => {
+  private readonly matchers = computed(() =>
+    this.items().map((item) => ({
+      item,
+      page: this.activeSignal(item.link(), PAGE_MATCH),
+      section: this.activeSignal(item.section(), SECTION_MATCH),
+    })),
+  );
+
+  /** What each item is to the page the router is at, in the order of `items`. */
+  protected readonly states = computed(() =>
+    this.matchers().map(({ item, page, section }): ItemState => {
       if (item.current() ?? page?.() ?? false) {
         return 'page';
       }
       return (item.active() ?? section?.() ?? false) ? 'section' : null;
-    });
-  });
+    }),
+  );
 
   /** Whether the list collapses on a narrow screen: only with more than one item. */
   protected readonly collapsible = computed(() => this.items().length > 1);

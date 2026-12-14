@@ -321,6 +321,22 @@ describe('GovUKServiceNavigationComponent', () => {
       expect(linkFor('Apply').getAttribute('aria-current')).toBe('true');
     });
 
+    it('does not read the links of the items again when the page changes', async () => {
+      await visit('/guidance');
+      const router = TestBed.inject(Router);
+      const apply = router.parseUrl('/apply');
+      const bees = router.parseUrl('/apply/bees');
+      const parseUrl = jest.spyOn(router, 'parseUrl');
+
+      await router.navigateByUrl(apply);
+      section.detectChanges();
+      await router.navigateByUrl(bees);
+      section.detectChanges();
+
+      expect(linkFor('Apply').getAttribute('aria-current')).toBe('true');
+      expect(parseUrl).not.toHaveBeenCalled();
+    });
+
     it('lets current=true mark an item as the page by hand', async () => {
       await visit('/apply/bees');
       section.componentInstance.forceCurrent.set(true);
