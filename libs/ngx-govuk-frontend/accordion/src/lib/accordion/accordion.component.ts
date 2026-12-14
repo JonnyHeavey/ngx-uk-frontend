@@ -24,6 +24,9 @@ import { GovUKAccordionItemComponent } from '../accordion-item/accordion-item.co
   templateUrl: './accordion.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [CdkAccordion],
+  // The id input names the inner `.govuk-accordion`; drop the static attribute
+  // from the host so the id is not on the page twice.
+  host: { '[attr.id]': 'null' },
 })
 export class GovUKAccordionComponent
   extends AccordionDirective

@@ -335,3 +335,20 @@ describe('GovUKTabsComponent', () => {
     });
   });
 });
+
+describe('GovUKTabsComponent ids', () => {
+  it('renders each tab id on one element only', () => {
+    const fixture = TestBed.createComponent(TwoTabSetsHostComponent);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+
+    for (const id of [
+      'crime-day',
+      'crime-week',
+      'housing-day',
+      'housing-week',
+    ]) {
+      expect(root.querySelectorAll(`[id="${id}"]`).length).toBe(1);
+    }
+  });
+});

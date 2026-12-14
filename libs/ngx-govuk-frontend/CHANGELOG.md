@@ -60,6 +60,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `[start]="true"` on `ngx-govuk-button` adds `govuk-button--start`.
 - The cookie banner's "View cookies" and the confirmation's "change your cookie settings" links have an address, so they are in the tab order.
 - Two notification banners on a page do not share the title id `govuk-notification-banner-title`.
+- The accordion renders its `id` on the `govuk-accordion` element only. The `ngx-govuk-accordion` host no longer carries it too, so the id is not on the page twice.
 - The tabs heading shows `title`. It was always "Contents".
 - These inputs change the render; they had no effect: `autocomplete` and `extraClasses` on the select, `extraClasses` on the radio group, `width` and `fixedWidth` on the text input, `current` on a breadcrumb, and `expanded` on an accordion item.
 - The footer links render a `<ul>` whose children are `<li>` elements, as the reference markup does.

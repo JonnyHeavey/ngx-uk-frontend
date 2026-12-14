@@ -44,6 +44,14 @@ describe('GovUKAccordionComponent', () => {
     expect(accordionElement.id).toBe('test-accordion');
   });
 
+  it('should put the id on one element only', () => {
+    const withId = fixture.nativeElement.querySelectorAll(
+      '[id="test-accordion"]',
+    );
+    expect(withId.length).toBe(1);
+    expect(withId[0]).toBe(accordionElement);
+  });
+
   it('should render the accordion items', () => {
     const sectionElements = accordionElement.querySelectorAll(
       '.govuk-accordion__section',
