@@ -72,9 +72,9 @@ export class GovUKServiceNavigationComponent {
   protected readonly listId = injectUniqueId('ngx-govuk-service-navigation');
 
   /**
-   * For each item, in the order of `items`, whether the router is at its `link`
-   * and within its `section`. These read only the items, never the router's
-   * address, so a navigation leaves them alone.
+   * For each item, in the order of `items`, signals of whether the router is at
+   * its `link` and within its `section`. The list is built from the items alone
+   * and does not track the router's address, so a navigation does not rebuild it.
    */
   private readonly matchers = computed(() =>
     this.items().map((item) => ({
