@@ -62,14 +62,14 @@ export class ExampleComponent {}
 
 ### Inputs
 
-| Name       | Type                                      | Default     | Description                                                                                       |
-| ---------- | ----------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------- |
-| `color`    | `GovUKButtonColorType`                    | `'primary'` | The color variant. See Available colors.                                                          |
-| `start`    | `boolean`                                 | `false`     | Makes a start button. See Start button.                                                           |
-| `disabled` | `boolean`                                 | `false`     | Disables the button. Does not apply to a link.                                                    |
-| `type`     | `'submit' \| 'button' \| 'reset'`         | `'submit'`  | The `type` of the button. Ignored when the button is a link.                                      |
-| `href`     | `string`                                  | none        | Renders the button as a link to this URL. See Links.                                              |
-| `link`     | `string \| readonly unknown[] \| UrlTree` | none        | Renders the button as a link that uses the Angular router; `null` or empty means none. See Links. |
+| Name       | Type                                      | Default     | Description                                                                                      |
+| ---------- | ----------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------ |
+| `color`    | `GovUKButtonColorType`                    | `'primary'` | The color variant. See Available colors.                                                         |
+| `start`    | `boolean`                                 | `false`     | Makes a start button. See Start button.                                                          |
+| `disabled` | `boolean`                                 | `false`     | Disables the button. Does not apply to a link.                                                   |
+| `type`     | `'submit' \| 'button' \| 'reset'`         | `'submit'`  | The `type` of the button. Ignored when the button is a link.                                     |
+| `href`     | `string`                                  | none        | Renders the button as a link to this URL. See Links.                                             |
+| `link`     | `string \| readonly unknown[] \| UrlTree` | none        | Renders the button as a link that uses the Angular router; `null` or `''` means none. See Links. |
 
 ### Button type
 
@@ -96,6 +96,6 @@ Set `href` or `link` and the component renders `<a href role="button" draggable=
 
 - `href` renders a plain link, for a page outside the app.
 - `link` navigates in the app through the Angular router, without a full page load. It takes a path, a commands array or a `UrlTree`. Your application must provide the router (`provideRouter`).
-- Use `link`, not `routerLink`. In a template that imports Angular's `RouterLink`, `routerLink` on `ngx-govuk-button` puts that directive on the element itself, which then becomes a tab stop and navigates twice on a click.
+- Use `link`, not `routerLink`. In a template that imports Angular's `RouterLink`, `routerLink` on `ngx-govuk-button` puts that directive on the element itself. The element becomes a second tab stop, and the component renders a `<button>`, not a link.
 - Space activates the link, as it does a button, so the keyboard behaves as in govuk-frontend.
 - `type` and `disabled` have no effect on a link. The Design System macro has no disabled link either.

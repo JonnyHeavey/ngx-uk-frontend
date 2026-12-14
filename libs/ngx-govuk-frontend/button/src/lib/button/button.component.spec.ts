@@ -199,7 +199,7 @@ describe('ButtonComponent', () => {
       expect(fixture.nativeElement.querySelector('button')).not.toBeNull();
     });
 
-    it('treats an empty link as unset, as the sibling components do', () => {
+    it('treats an empty link as unset, as summary list and task list links do', () => {
       fixture.componentRef.setInput('link', '');
       fixture.componentRef.setInput('href', '/apply');
       fixture.detectChanges();
