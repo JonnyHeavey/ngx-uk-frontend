@@ -79,7 +79,7 @@ import { GovUKFieldsetComponent } from 'ngx-govuk-frontend/fieldset';
 
 ## Markup and spacing
 
-The `ngx-govuk-fieldset` element is the form group that wraps the `<fieldset>`: it carries `govuk-form-group`, and `govuk-form-group--error` while an error shows, as `ngx-govuk-form-group` does. Form groups inside the fieldset are siblings, so the Design System stylesheet keeps its bottom margin between them and removes it from the last one only. The element also carries `govuk-!-display-block`, so its own bottom margin applies; that class overrides the `hidden` attribute, so use `@if` to leave a fieldset out. See the form group README for the one nesting this does not space as the reference does.
+The `ngx-govuk-fieldset` element is the form group that wraps the `<fieldset>`: it carries `govuk-form-group`, and `govuk-form-group--error` while an error shows, as `ngx-govuk-form-group` does. Form groups inside the fieldset are siblings, so the Design System stylesheet keeps its bottom margin between them and removes it from the last one only. The element also carries `govuk-!-display-block`, so its own bottom margin applies; that class overrides the `hidden` attribute, so use `@if` to leave a fieldset out. An `ngx-govuk-fieldset` followed by an `ngx-govuk-form-group` inside another wrapper loses its bottom margin; see [Markup and spacing](../form-group/README.md#markup-and-spacing).
 
 ## Accessibility
 
