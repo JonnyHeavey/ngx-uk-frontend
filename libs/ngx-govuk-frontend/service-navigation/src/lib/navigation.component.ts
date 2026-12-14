@@ -14,6 +14,7 @@ import {
   NavigationEnd,
   Router,
   RouterLink,
+  UrlTree,
 } from '@angular/router';
 import { injectUniqueId } from '@ngx-uk-frontend/core/form-utils';
 import { GovUKServiceNavigationItemDirective } from './item/navigation-item.directive';
@@ -111,9 +112,7 @@ export class GovUKServiceNavigationComponent {
     if (page) {
       return 'page';
     }
-    const active =
-      item.active() ??
-      (section !== undefined && this.matches(section, SECTION_MATCH));
+    const active = item.active() ?? this.matches(section, SECTION_MATCH);
     return active ? 'section' : null;
   }
 
@@ -131,13 +130,20 @@ export class GovUKServiceNavigationComponent {
   }
 
   private matches(
-    link: NonNullable<RouterLink['routerLink']>,
+    link: RouterLink['routerLink'],
     options: IsActiveMatchOptions,
   ): boolean {
-    const tree =
-      typeof link === 'string'
-        ? this.router.parseUrl(link.startsWith('/') ? link : `/${link}`)
-        : this.router.createUrlTree(Array.isArray(link) ? link : [link]);
+    if (link === undefined || link === null) {
+      return false;
+    }
+    let tree: UrlTree;
+    if (link instanceof UrlTree) {
+      tree = link;
+    } else if (typeof link === 'string') {
+      tree = this.router.parseUrl(link.startsWith('/') ? link : `/${link}`);
+    } else {
+      tree = this.router.createUrlTree(link);
+    }
     return this.router.isActive(tree, options);
   }
 
