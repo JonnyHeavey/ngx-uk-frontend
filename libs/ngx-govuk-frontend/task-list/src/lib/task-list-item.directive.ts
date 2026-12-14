@@ -1,4 +1,5 @@
 import { booleanAttribute, Directive, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { GovUKTagColor } from 'ngx-govuk-frontend/tag';
 
 /**
@@ -32,16 +33,17 @@ export class GovUKTaskListItemDirective {
   /**
    * Optional URL for the task link, which the browser loads
    * If provided and noLink is false, the task title will be rendered as a link to this URL.
-   * With neither href nor routerLink, the title is plain text, as the reference renders it
+   * With neither href nor link, the title is plain text, as the reference renders it
    */
   readonly href = input<string>();
 
   /**
    * Optional Angular router link for the task, which the router follows
    * If provided and noLink is false, the task title will be rendered as a link to this URL.
-   * It wins over href when both are set
+   * It wins over href when both are set. The input is not called `routerLink`,
+   * so Angular's `RouterLink` does not also match the host element.
    */
-  readonly routerLink = input<string>();
+  readonly link = input<RouterLink['routerLink']>();
 
   /**
    * Color of the tag to use for the status

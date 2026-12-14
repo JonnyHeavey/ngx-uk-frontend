@@ -16,7 +16,7 @@
         <!-- A completed task shows plain text; an open one a blue tag, as in the reference. -->
         <ngx-govuk-task-list-item
           [title]="task.title"
-          [routerLink]="task.path"
+          [link]="task.path"
           [statusText]="task.isCompleted ? 'Completed' : 'Not yet started'"
           [tagColor]="task.isCompleted ? undefined : 'blue'"
         />
@@ -29,7 +29,7 @@
       <!-- Until every task is completed, the row is plain text with no link. -->
       <ngx-govuk-task-list-item
         title="Check your answers"
-        [routerLink]="checkAnswersPath"
+        [link]="checkAnswersPath"
         [noLink]="!canCheckAnswers()"
         [statusText]="
           canCheckAnswers() ? 'Not yet started' : 'Cannot start yet'

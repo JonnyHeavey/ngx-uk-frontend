@@ -2,10 +2,12 @@ import {
   ApplicationRef,
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
+  viewChild,
 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { Router, RouterModule } from '@angular/router';
+import { Router, RouterLink, RouterModule } from '@angular/router';
 import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { GovUKSummaryListActionComponent } from './summary-list-action.component';
 import { GovUKSummaryListActionsComponent } from './summary-list-actions.component';
@@ -246,7 +248,7 @@ describe('GovUKSummaryListActionComponent links', () => {
         <ngx-govuk-summary-list-item key="Address" value="72 Guild Street">
           <ngx-govuk-summary-list-actions>
             <ngx-govuk-summary-list-action
-              routerLink="/target"
+              link="/target"
               visuallyHiddenText="address"
             >
               Change
@@ -280,12 +282,12 @@ describe('GovUKSummaryListActionComponent links', () => {
     expect(hrefLink.getAttribute('href')).toBe('/elsewhere/name');
   });
 
-  it('gives an action set by routerLink its address and follows it with the router', async () => {
-    const [, routerLink] = await renderLinks();
+  it('gives an action set by link its address and follows it with the router', async () => {
+    const [, routed] = await renderLinks();
     const router = TestBed.inject(Router);
 
-    expect(routerLink.getAttribute('href')).toBe('/target');
-    routerLink.click();
+    expect(routed.getAttribute('href')).toBe('/target');
+    routed.click();
     await TestBed.inject(ApplicationRef).whenStable();
     expect(router.url).toBe('/target');
   });
@@ -335,5 +337,55 @@ describe('GovUKSummaryListActionComponent without an address', () => {
 
   it('has no axe violations', async () => {
     await expectNoAxeViolations(render().nativeElement);
+  });
+});
+
+describe('GovUKSummaryListActionComponent in a template that imports RouterLink', () => {
+  @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [
+      GovUKSummaryListComponent,
+      GovUKSummaryListItemComponent,
+      GovUKSummaryListActionsComponent,
+      GovUKSummaryListActionComponent,
+      RouterLink,
+    ],
+    template: `
+      <ngx-govuk-summary-list>
+        <ngx-govuk-summary-list-item key="Name" value="Sarah Philips">
+          <ngx-govuk-summary-list-actions>
+            <ngx-govuk-summary-list-action link="/target">
+              Change
+            </ngx-govuk-summary-list-action>
+          </ngx-govuk-summary-list-actions>
+        </ngx-govuk-summary-list-item>
+      </ngx-govuk-summary-list>
+    `,
+  })
+  class RouterLinkHostComponent {
+    readonly action = viewChild.required(GovUKSummaryListActionComponent, {
+      read: ElementRef,
+    });
+  }
+
+  it('does not make the host focusable and navigates once on a click', () => {
+    TestBed.configureTestingModule({
+      imports: [RouterModule.forRoot([])],
+    });
+    const navigate = jest
+      .spyOn(TestBed.inject(Router), 'navigateByUrl')
+      .mockResolvedValue(true);
+    const fixture = TestBed.createComponent(RouterLinkHostComponent);
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.componentInstance.action().nativeElement;
+
+    fixture.nativeElement
+      .querySelector('.govuk-summary-list__actions a')
+      .click();
+
+    expect({
+      tabindex: host.getAttribute('tabindex'),
+      navigations: navigate.mock.calls.length,
+    }).toEqual({ tabindex: null, navigations: 1 });
   });
 });

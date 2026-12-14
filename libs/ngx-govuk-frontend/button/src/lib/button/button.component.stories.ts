@@ -137,7 +137,7 @@ export const StartLink: Story = {
     docs: {
       description: {
         story:
-          'A start button as a link, which is how the GOV.UK Design System shows it. Use href, or routerLink to navigate inside the app.',
+          'A start button as a link, which is how the GOV.UK Design System shows it. Use href, or link to navigate inside the app.',
       },
     },
   },

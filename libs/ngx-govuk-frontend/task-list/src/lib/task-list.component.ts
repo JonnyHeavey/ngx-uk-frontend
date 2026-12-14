@@ -46,10 +46,10 @@ export class GovUKTaskListComponent {
 
   /**
    * Whether an item's title is a link: it has an address (`href` or
-   * `routerLink`) and is not `noLink`. The reference renders the link, and
+   * `link`) and is not `noLink`. The reference renders the link, and
    * `govuk-task-list__item--with-link`, only for an item with an address.
    */
   hasLink(item: GovUKTaskListItemDirective): boolean {
-    return !item.noLink() && !!(item.routerLink() || item.href());
+    return !item.noLink() && !!(item.link() || item.href());
   }
 }

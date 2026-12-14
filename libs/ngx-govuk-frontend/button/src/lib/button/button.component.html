@@ -1,11 +1,11 @@
-@if (routerLink() !== undefined) {
+@if (link() !== undefined) {
   <a
     role="button"
     draggable="false"
     data-module="govuk-button"
     class="govuk-button"
     [class]="classes()"
-    [routerLink]="routerLink()"
+    [routerLink]="link()"
     (keydown.space)="activateWithSpace($event)"
   >
     <ng-container [ngTemplateOutlet]="content" />

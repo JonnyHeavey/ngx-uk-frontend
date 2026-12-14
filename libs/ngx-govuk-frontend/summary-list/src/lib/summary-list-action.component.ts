@@ -23,15 +23,17 @@ import { RouterLink } from '@angular/router';
 export class GovUKSummaryListActionComponent {
   /**
    * The URL for the action link, which the browser loads.
-   * Use either href or routerLink; routerLink wins when both are set.
+   * Use either href or link; link wins when both are set.
    */
   readonly href = input<string>();
 
   /**
    * The Angular router link for the action, which the router follows.
-   * Use either href or routerLink; routerLink wins when both are set.
+   * Use either href or link; link wins when both are set. The input is not
+   * called `routerLink`, so Angular's `RouterLink` does not also match the
+   * host element.
    */
-  readonly routerLink = input<string>();
+  readonly link = input<RouterLink['routerLink']>();
 
   /**
    * Optional visually hidden text for improved accessibility

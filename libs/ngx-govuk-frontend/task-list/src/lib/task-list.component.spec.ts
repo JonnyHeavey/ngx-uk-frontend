@@ -2,10 +2,12 @@ import {
   ApplicationRef,
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
+  viewChild,
 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { Router, RouterModule } from '@angular/router';
+import { Router, RouterLink, RouterModule } from '@angular/router';
 import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { GovUKTaskListItemDirective } from './task-list-item.directive';
 import { GovUKTaskListComponent } from './task-list.component';
@@ -241,7 +243,7 @@ describe('GovUKTaskListComponent links', () => {
         />
         <ngx-govuk-task-list-item
           title="By route"
-          routerLink="/target"
+          link="/target"
           statusText="Not yet started"
         />
         <ngx-govuk-task-list-item
@@ -283,7 +285,7 @@ describe('GovUKTaskListComponent links', () => {
     );
   });
 
-  it('gives a task set by routerLink its address and follows it with the router', async () => {
+  it('gives a task set by link its address and follows it with the router', async () => {
     const [, byRoute] = await renderItems();
     const link = byRoute.querySelector('a') as HTMLAnchorElement;
 
@@ -310,5 +312,45 @@ describe('GovUKTaskListComponent links', () => {
     expect(noAddress.querySelector('a')).toBeNull();
     expect(title?.tagName).toBe('DIV');
     expect(title?.textContent?.trim()).toBe('No address');
+  });
+});
+
+describe('GovUKTaskListItemDirective in a template that imports RouterLink', () => {
+  @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [GovUKTaskListComponent, GovUKTaskListItemDirective, RouterLink],
+    template: `
+      <ngx-govuk-task-list>
+        <ngx-govuk-task-list-item
+          title="By route"
+          link="/target"
+          statusText="Not yet started"
+        />
+      </ngx-govuk-task-list>
+    `,
+  })
+  class RouterLinkHostComponent {
+    readonly item = viewChild.required(GovUKTaskListItemDirective, {
+      read: ElementRef,
+    });
+  }
+
+  it('does not make the host focusable and navigates once on a click', () => {
+    TestBed.configureTestingModule({
+      imports: [RouterModule.forRoot([])],
+    });
+    const navigate = jest
+      .spyOn(TestBed.inject(Router), 'navigateByUrl')
+      .mockResolvedValue(true);
+    const fixture = TestBed.createComponent(RouterLinkHostComponent);
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.componentInstance.item().nativeElement;
+
+    fixture.nativeElement.querySelector('.govuk-task-list__link').click();
+
+    expect({
+      tabindex: host.getAttribute('tabindex'),
+      navigations: navigate.mock.calls.length,
+    }).toEqual({ tabindex: null, navigations: 1 });
   });
 });

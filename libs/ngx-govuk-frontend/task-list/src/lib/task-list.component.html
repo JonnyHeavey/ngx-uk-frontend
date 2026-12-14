@@ -10,7 +10,7 @@
         @let describedBy = hintId ? hintId + ' ' + statusId : statusId;
         @if (!hasLink(item)) {
           <div>{{ item.title() }}</div>
-        } @else if (item.routerLink(); as route) {
+        } @else if (item.link(); as route) {
           <a
             class="govuk-link govuk-task-list__link"
             [routerLink]="route"

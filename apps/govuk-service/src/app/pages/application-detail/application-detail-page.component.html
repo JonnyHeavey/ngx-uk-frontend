@@ -29,7 +29,7 @@
         @if (shown.withdrawPath; as withdrawPath) {
           <ngx-govuk-summary-list-card-actions>
             <ngx-govuk-summary-list-action
-              [routerLink]="withdrawPath"
+              [link]="withdrawPath"
               [visuallyHiddenText]="'application ' + shown.reference"
               >Withdraw</ngx-govuk-summary-list-action
             >

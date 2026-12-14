@@ -1,5 +1,5 @@
 <ng-template #actionTemplate>
-  @if (routerLink(); as route) {
+  @if (link(); as route) {
     <a class="govuk-link" [routerLink]="route">
       <ng-container [ngTemplateOutlet]="linkContent" />
     </a>

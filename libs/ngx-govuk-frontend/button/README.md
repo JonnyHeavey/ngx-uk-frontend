@@ -51,7 +51,7 @@ export class ExampleComponent {}
 <ngx-govuk-button href="/start" [start]="true">Start now</ngx-govuk-button>
 
 <!-- Start button as a link that navigates inside the app -->
-<ngx-govuk-button routerLink="/apply" [start]="true">Start now</ngx-govuk-button>
+<ngx-govuk-button link="/apply" [start]="true">Start now</ngx-govuk-button>
 
 <!-- Button group for related actions -->
 <ngx-govuk-button-group>
@@ -62,14 +62,14 @@ export class ExampleComponent {}
 
 ### Inputs
 
-| Name         | Type                                      | Default     | Description                                                  |
-| ------------ | ----------------------------------------- | ----------- | ------------------------------------------------------------ |
-| `color`      | `GovUKButtonColorType`                    | `'primary'` | The color variant. See Available colors.                     |
-| `start`      | `boolean`                                 | `false`     | Makes a start button. See Start button.                      |
-| `disabled`   | `boolean`                                 | `false`     | Disables the button. Does not apply to a link.               |
-| `type`       | `'submit' \| 'button' \| 'reset'`         | `'submit'`  | The `type` of the button. Ignored when the button is a link. |
-| `href`       | `string`                                  | none        | Renders the button as a link to this URL. See Links.         |
-| `routerLink` | `string \| readonly unknown[] \| UrlTree` | none        | Renders the button as a link that uses the Angular router.   |
+| Name       | Type                                      | Default     | Description                                                           |
+| ---------- | ----------------------------------------- | ----------- | --------------------------------------------------------------------- |
+| `color`    | `GovUKButtonColorType`                    | `'primary'` | The color variant. See Available colors.                              |
+| `start`    | `boolean`                                 | `false`     | Makes a start button. See Start button.                               |
+| `disabled` | `boolean`                                 | `false`     | Disables the button. Does not apply to a link.                        |
+| `type`     | `'submit' \| 'button' \| 'reset'`         | `'submit'`  | The `type` of the button. Ignored when the button is a link.          |
+| `href`     | `string`                                  | none        | Renders the button as a link to this URL. See Links.                  |
+| `link`     | `string \| readonly unknown[] \| UrlTree` | none        | Renders the button as a link that uses the Angular router. See Links. |
 
 ### Button type
 
@@ -88,13 +88,14 @@ The button component supports the following color variants:
 
 `[start]="true"` makes a start button: it adds the `govuk-button--start` class and the forward arrow icon, as in the GOV.UK Design System.
 
-The Design System shows a start button as a link, because it takes the user to the first page of a service. Give it an `href` or a `routerLink` (see Links).
+The Design System shows a start button as a link, because it takes the user to the first page of a service. Give it an `href` or a `link` (see Links).
 
 ### Links
 
-Set `href` or `routerLink` and the component renders `<a href role="button" draggable="false" class="govuk-button" data-module="govuk-button">` instead of a `<button>`, with the same colors and start icon. When both are set, `routerLink` wins.
+Set `href` or `link` and the component renders `<a href role="button" draggable="false" class="govuk-button" data-module="govuk-button">` instead of a `<button>`, with the same colors and start icon. When both are set, `link` wins.
 
 - `href` renders a plain link, for a page outside the app.
-- `routerLink` navigates in the app through the Angular router, without a full page load. Your application must provide the router (`provideRouter`).
+- `link` navigates in the app through the Angular router, without a full page load. It takes a path, a commands array or a `UrlTree`. Your application must provide the router (`provideRouter`).
+- The input is `link`, not `routerLink`, so a template that imports Angular's `RouterLink` does not also apply it to the `ngx-govuk-button` element.
 - Space activates the link, as it does a button, so the keyboard behaves as in govuk-frontend.
 - `type` and `disabled` have no effect on a link. The Design System macro has no disabled link either.

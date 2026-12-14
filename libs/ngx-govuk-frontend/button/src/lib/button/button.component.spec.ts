@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Router, provideRouter } from '@angular/router';
+import { Router, RouterLink, provideRouter } from '@angular/router';
 import { expectNoAxeViolations } from '../../../../src/testing/axe';
 import { GovUKButtonComponent } from './button.component';
 
@@ -132,7 +132,7 @@ describe('ButtonComponent', () => {
     const link = (): HTMLAnchorElement =>
       fixture.nativeElement.querySelector('a');
 
-    it('renders a button, not a link, without href or routerLink', () => {
+    it('renders a button, not a link, without href or link', () => {
       expect(link()).toBeNull();
     });
 
@@ -175,20 +175,20 @@ describe('ButtonComponent', () => {
       expect(link().querySelector('svg')).toBeNull();
     });
 
-    it('renders the router href for a routerLink', () => {
-      fixture.componentRef.setInput('routerLink', '/apply');
+    it('renders the router href for a link', () => {
+      fixture.componentRef.setInput('link', '/apply');
       fixture.detectChanges();
 
       expect(link().getAttribute('href')).toBe('/apply');
       expect(link().getAttribute('role')).toBe('button');
     });
 
-    it('navigates in the app when a routerLink is clicked', async () => {
+    it('navigates in the app when a link is clicked', async () => {
       const router = TestBed.inject(Router);
       const navigate = jest
         .spyOn(router, 'navigateByUrl')
         .mockResolvedValue(true);
-      fixture.componentRef.setInput('routerLink', '/apply');
+      fixture.componentRef.setInput('link', '/apply');
       fixture.detectChanges();
 
       link().click();
@@ -238,7 +238,7 @@ describe('ButtonComponent', () => {
     <ngx-govuk-button [start]="true">Start now</ngx-govuk-button>
     <ngx-govuk-button [disabled]="true">Unavailable</ngx-govuk-button>
     <ngx-govuk-button href="/apply" [start]="true">Start now</ngx-govuk-button>
-    <ngx-govuk-button routerLink="/apply" color="secondary">
+    <ngx-govuk-button link="/apply" color="secondary">
       Back to tasks
     </ngx-govuk-button>
   `,
@@ -256,5 +256,35 @@ describe('GovUKButtonComponent accessibility', () => {
     fixture.detectChanges();
 
     await expectNoAxeViolations(fixture.nativeElement);
+  });
+});
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `<ngx-govuk-button link="/apply">Start now</ngx-govuk-button>`,
+  imports: [GovUKButtonComponent, RouterLink],
+})
+class RouterLinkHostComponent {}
+
+describe('GovUKButtonComponent in a template that imports RouterLink', () => {
+  it('does not make the host focusable and navigates once on a click', () => {
+    TestBed.configureTestingModule({
+      imports: [RouterLinkHostComponent],
+      providers: [provideRouter([])],
+    });
+    const navigate = jest
+      .spyOn(TestBed.inject(Router), 'navigateByUrl')
+      .mockResolvedValue(true);
+    const fixture = TestBed.createComponent(RouterLinkHostComponent);
+    fixture.detectChanges();
+    const host: HTMLElement =
+      fixture.nativeElement.querySelector('ngx-govuk-button');
+
+    host.querySelector<HTMLElement>('a')?.click();
+
+    expect({
+      tabindex: host.getAttribute('tabindex'),
+      navigations: navigate.mock.calls.length,
+    }).toEqual({ tabindex: null, navigations: 1 });
   });
 });

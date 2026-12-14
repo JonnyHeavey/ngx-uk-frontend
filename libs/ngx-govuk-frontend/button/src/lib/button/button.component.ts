@@ -6,7 +6,7 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { RouterLink, type UrlTree } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { ButtonDirective } from '@ngx-uk-frontend/core/button';
 
 /**
@@ -66,9 +66,11 @@ export class GovUKButtonComponent extends ButtonDirective {
 
   /**
    * Renders the button as a link that navigates inside the app with the
-   * Angular router. Takes the place of `href` and `type`.
+   * Angular router, given as a path, a commands array or a `UrlTree`. Takes
+   * the place of `href` and `type`. The input is not called `routerLink`, so
+   * Angular's `RouterLink` does not also match the host element.
    */
-  readonly routerLink = input<string | readonly unknown[] | UrlTree>();
+  readonly link = input<RouterLink['routerLink']>();
 
   protected readonly classes = computed(() => ({
     'govuk-button--secondary': this.color() === 'secondary',
