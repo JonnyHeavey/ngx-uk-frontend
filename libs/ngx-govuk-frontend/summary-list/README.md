@@ -84,7 +84,7 @@ The action's content (for example "Change" or "Remove") is the link text.
 | routerLink         | string | The route the link follows with the Angular router. It wins over `href` when both are set. |
 | visuallyHiddenText | string | Optional. Additional text only shown to screen readers for accessibility                   |
 
-The link renders the address it is given, so it is focusable and opens on Enter or a click. An action with neither `href` nor `routerLink` renders an anchor with no address, which is not a link.
+The link renders the address it is given, so it is focusable and opens on Enter or a click. An action with neither `href` nor `routerLink` renders its text, and its visually hidden text, without a link.
 
 ## Components and Directives
 
