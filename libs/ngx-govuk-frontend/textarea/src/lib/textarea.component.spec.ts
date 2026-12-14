@@ -334,6 +334,17 @@ describe('GovUKTextareaComponent', () => {
       expect(textareaElement.classList).toContain('govuk-textarea--error');
     });
 
+    it('should not style the textarea as an error over maxlength when no count shows', () => {
+      hostComponent.showCharacterCount = false;
+      hostComponent.maxlength = 10;
+      hostComponent.form.get('testTextarea')?.setValue('Eleven char');
+      fixture.detectChanges();
+
+      const textareaElement =
+        fixture.nativeElement.querySelector('.govuk-textarea');
+      expect(textareaElement.classList).not.toContain('govuk-textarea--error');
+    });
+
     it('should style the message as a hint while within the limit', () => {
       hostComponent.showCharacterCount = true;
       hostComponent.maxlength = 10;

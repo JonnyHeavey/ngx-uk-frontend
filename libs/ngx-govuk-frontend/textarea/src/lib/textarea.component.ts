@@ -64,9 +64,9 @@ export class GovUKTextareaComponent extends TextareaDirective {
       : maxlength - this.currentLength();
   });
 
-  /** Whether the text is longer than `maxlength`; the count never stops the user typing. */
+  /** Whether the count shows and the text is longer than `maxlength`; the count never stops the user typing. */
   protected readonly overLimit = computed(
-    () => (this.remainingCharacters() ?? 0) < 0,
+    () => this.showCharacterCount() && (this.remainingCharacters() ?? 0) < 0,
   );
 
   /** The character count message, or `null` when there is no `maxlength`. */
