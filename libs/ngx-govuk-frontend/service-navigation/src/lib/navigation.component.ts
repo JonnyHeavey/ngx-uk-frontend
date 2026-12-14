@@ -9,7 +9,12 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import {
+  NavigationEnd,
+  Router,
+  RouterLink,
+  RouterLinkActive,
+} from '@angular/router';
 import { injectUniqueId } from '@ngx-uk-frontend/core/form-utils';
 import { GovUKServiceNavigationItemDirective } from './item/navigation-item.directive';
 
@@ -56,8 +61,17 @@ export class GovUKServiceNavigationComponent {
 
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly router = inject(Router);
 
   constructor() {
+    // A single-page app does not reload when an item is followed, so the menu
+    // the user opened must close itself once the new page has loaded.
+    const subscription = this.router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        this.menuOpen.set(false);
+      }
+    });
+    this.destroyRef.onDestroy(() => subscription.unsubscribe());
     afterNextRender(() => this.watchScreenWidth());
   }
 

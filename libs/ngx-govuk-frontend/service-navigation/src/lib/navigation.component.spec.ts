@@ -5,7 +5,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { createZonelessFixture } from '../../../src/testing/zoneless';
 import { GovUKServiceNavigationItemDirective } from './item/navigation-item.directive';
@@ -62,6 +62,9 @@ class TestHostComponent {
   ],
 })
 class TwoNavigationsHostComponent {}
+
+@Component({ template: '' })
+class RouteStubComponent {}
 
 /**
  * A stand-in for `window.matchMedia` that jsdom lacks: every query matches
@@ -160,7 +163,15 @@ describe('GovUKServiceNavigationComponent', () => {
   }
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([
+          { path: 'item1', component: RouteStubComponent },
+          { path: 'item2', component: RouteStubComponent },
+          { path: 'item3', component: RouteStubComponent },
+        ]),
+      ],
+    });
   });
 
   afterEach(() => {
@@ -226,6 +237,29 @@ describe('GovUKServiceNavigationComponent', () => {
 
       expect(toggle(fixture)?.getAttribute('aria-expanded')).toBe('false');
       expect(list(fixture).hidden).toBe(true);
+    });
+
+    it('closes the open menu when a navigation finishes', async () => {
+      toggle(fixture)?.click();
+      fixture.detectChanges();
+      expect(toggle(fixture)?.getAttribute('aria-expanded')).toBe('true');
+
+      await TestBed.inject(Router).navigateByUrl('/item2');
+      fixture.detectChanges();
+
+      expect(toggle(fixture)?.getAttribute('aria-expanded')).toBe('false');
+      expect(list(fixture).hidden).toBe(true);
+    });
+
+    it('closes the open menu when an item link is followed', async () => {
+      toggle(fixture)?.click();
+      fixture.detectChanges();
+
+      links(fixture)[1].click();
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      expect(toggle(fixture)?.getAttribute('aria-expanded')).toBe('false');
     });
 
     it('asks for the GOV.UK tablet breakpoint', () => {

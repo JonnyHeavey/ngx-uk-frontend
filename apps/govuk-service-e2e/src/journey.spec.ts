@@ -89,9 +89,9 @@ async function expectHeading(page: Page, name: string): Promise<void> {
 
 /**
  * Follows a service navigation item. At phone width it first opens the menu
- * with the "Menu" button, unless the menu is still open, as it stays open
- * after a navigation item is followed. With `menuScreenshot`, it saves a
- * screenshot of the open menu at phone width.
+ * with the "Menu" button, as the menu closes again once a navigation item is
+ * followed, and checks that it has closed on the new page. With
+ * `menuScreenshot`, it saves a screenshot of the open menu at phone width.
  */
 async function openNavigationItem(
   journey: JourneyRecorder,
@@ -102,14 +102,18 @@ async function openNavigationItem(
   const navigation = page.getByRole('navigation', { name: 'Menu' });
   if (testInfo.project.name === PHONE_PROJECT) {
     const menu = navigation.getByRole('button', { name: 'Menu' });
-    if ((await menu.getAttribute('aria-expanded')) !== 'true') {
-      await menu.click();
-    }
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await menu.click();
     await expect(menu).toHaveAttribute('aria-expanded', 'true');
     await expect(navigation.getByRole('list')).toBeVisible();
     if (menuScreenshot) await journey.screenshot(menuScreenshot);
   }
   await navigation.getByRole('link', { name }).click();
+  if (testInfo.project.name === PHONE_PROJECT) {
+    await expect(
+      navigation.getByRole('button', { name: 'Menu' }),
+    ).toHaveAttribute('aria-expanded', 'false');
+  }
 }
 
 test('a visitor applies, finds the application in their list and uses every page of the service', async ({
