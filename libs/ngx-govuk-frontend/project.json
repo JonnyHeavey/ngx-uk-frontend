@@ -7,6 +7,25 @@
   "tags": ["ui"],
   "targets": {
     "build": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["production", "^production", "{workspaceRoot}/LICENSE"],
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "parallel": false,
+        "commands": [
+          "nx run ngx-govuk-frontend:package:{args.configuration}",
+          "cp LICENSE dist/libs/ngx-govuk-frontend/"
+        ],
+        "cwd": "{workspaceRoot}"
+      },
+      "configurations": {
+        "production": {},
+        "development": {}
+      }
+    },
+    "package": {
       "executor": "@nx/angular:package",
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
       "defaultConfiguration": "production",
