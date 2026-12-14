@@ -12,7 +12,7 @@ Secondary entry point of `@ngx-uk-frontend/core`: the helpers that form controls
 
 ## Read the control's state
 
-- `injectControlState(ngControl)`: Returns a `ControlState`: the bound control's `touched`, `invalid`, `errors`, `disabled` and `showError` as signals. A template that reads these signals updates in an application without Zone.js when the control changes, for example after `form.markAllAsTouched()`.
+- `injectControlState(ngControl)`: Returns a `ControlState`: the bound control's `touched`, `invalid`, `errors`, `disabled`, `value` and `showError` as signals. A template that reads these signals updates in an application without Zone.js when the control changes, for example after `form.markAllAsTouched()`.
 
 ## Tie a hint and an error message to a control
 
