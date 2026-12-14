@@ -21,7 +21,7 @@
           [hidden]="listHidden()"
         >
           @for (item of items(); track $index) {
-            @let state = stateOf(item);
+            @let state = states()[$index];
             <li
               class="govuk-service-navigation__item"
               [class.govuk-service-navigation__item--active]="state !== null"

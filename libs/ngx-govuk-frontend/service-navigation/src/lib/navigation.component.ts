@@ -7,9 +7,11 @@ import {
   contentChildren,
   DestroyRef,
   inject,
+  Signal,
   signal,
 } from '@angular/core';
 import {
+  isActive,
   IsActiveMatchOptions,
   NavigationEnd,
   Router,
@@ -69,6 +71,30 @@ export class GovUKServiceNavigationComponent {
   /** The `id` of the list, which the menu button controls. */
   protected readonly listId = injectUniqueId('ngx-govuk-service-navigation');
 
+  /**
+   * What each item is to the page the router is at, in the order of `items`.
+   * The router's `isActive` signals are made again only when the items or their
+   * `link` and `section` change, not on every change-detection pass.
+   */
+  protected readonly states = computed(() => {
+    const matchers = this.items().map((item) => {
+      const link = item.link();
+      const section = item.section();
+      return {
+        item,
+        page:
+          link === undefined ? undefined : this.activeSignal(link, PAGE_MATCH),
+        section: this.activeSignal(section, SECTION_MATCH),
+      };
+    });
+    return matchers.map(({ item, page, section }): ItemState => {
+      if (item.current() ?? page?.() ?? false) {
+        return 'page';
+      }
+      return (item.active() ?? section?.() ?? false) ? 'section' : null;
+    });
+  });
+
   /** Whether the list collapses on a narrow screen: only with more than one item. */
   protected readonly collapsible = computed(() => this.items().length > 1);
 
@@ -86,34 +112,17 @@ export class GovUKServiceNavigationComponent {
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
   private readonly router = inject(Router);
-  /** The address the router has finished navigating to; the items read it to update themselves. */
-  private readonly url = signal(this.router.url);
 
   constructor() {
     // A single-page app does not reload when an item is followed, so the menu
     // the user opened must close itself once the new page has loaded.
     const subscription = this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
-        this.url.set(this.router.url);
         this.menuOpen.set(false);
       }
     });
     this.destroyRef.onDestroy(() => subscription.unsubscribe());
     afterNextRender(() => this.watchScreenWidth());
-  }
-
-  /** What the item is to the page the router is at. */
-  protected stateOf(item: GovUKServiceNavigationItemDirective): ItemState {
-    this.url();
-    const link = item.link();
-    const section = item.section();
-    const page =
-      item.current() ?? (link !== undefined && this.matches(link, PAGE_MATCH));
-    if (page) {
-      return 'page';
-    }
-    const active = item.active() ?? this.matches(section, SECTION_MATCH);
-    return active ? 'section' : null;
   }
 
   /** Opens the menu when it is closed, and closes it when it is open. */
@@ -129,12 +138,13 @@ export class GovUKServiceNavigationComponent {
     this.menuOpen.set(false);
   }
 
-  private matches(
+  /** A signal of whether the router is at the link; `undefined` when there is no link to match. */
+  private activeSignal(
     link: RouterLink['routerLink'],
     options: IsActiveMatchOptions,
-  ): boolean {
+  ): Signal<boolean> | undefined {
     if (link === undefined || link === null) {
-      return false;
+      return undefined;
     }
     let tree: UrlTree;
     if (link instanceof UrlTree) {
@@ -144,7 +154,7 @@ export class GovUKServiceNavigationComponent {
     } else {
       tree = this.router.createUrlTree(link);
     }
-    return this.router.isActive(tree, options);
+    return isActive(tree, this.router, options);
   }
 
   private watchScreenWidth(): void {
