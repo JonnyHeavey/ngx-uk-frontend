@@ -132,7 +132,7 @@ describe('ButtonComponent', () => {
     const link = (): HTMLAnchorElement =>
       fixture.nativeElement.querySelector('a');
 
-    it('renders a button, not a link, without href or link', () => {
+    it('renders a button, not a link, without an href or link input', () => {
       expect(link()).toBeNull();
     });
 
@@ -215,7 +215,7 @@ describe('ButtonComponent', () => {
       expect(link().getAttribute('href')).toBe('/in-app');
     });
 
-    it('navigates in the app when a link is clicked', async () => {
+    it('navigates in the app when a router link is clicked', async () => {
       const router = TestBed.inject(Router);
       const navigate = jest
         .spyOn(router, 'navigateByUrl')

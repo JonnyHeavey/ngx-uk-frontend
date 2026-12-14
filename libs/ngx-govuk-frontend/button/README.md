@@ -96,6 +96,6 @@ Set `href` or `link` and the component renders `<a href role="button" draggable=
 
 - `href` renders a plain link, for a page outside the app.
 - `link` navigates in the app through the Angular router, without a full page load. It takes a path, a commands array or a `UrlTree`. Your application must provide the router (`provideRouter`).
-- The input is `link`, not `routerLink`, so a template that imports Angular's `RouterLink` does not also apply it to the `ngx-govuk-button` element.
+- Use `link`, not `routerLink`. In a template that imports Angular's `RouterLink`, `routerLink` on `ngx-govuk-button` puts that directive on the element itself, which then becomes a tab stop and navigates twice on a click.
 - Space activates the link, as it does a button, so the keyboard behaves as in govuk-frontend.
 - `type` and `disabled` have no effect on a link. The Design System macro has no disabled link either.
