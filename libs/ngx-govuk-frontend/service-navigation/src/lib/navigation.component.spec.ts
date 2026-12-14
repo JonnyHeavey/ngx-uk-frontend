@@ -72,6 +72,7 @@ class TwoNavigationsHostComponent {}
         label="Apply"
         link="/apply"
         section="/apply"
+        [active]="applyActive()"
       />
       <ngx-govuk-service-navigation-item
         label="Guidance"
@@ -89,6 +90,7 @@ class TwoNavigationsHostComponent {}
 class SectionHostComponent {
   readonly forceCurrent = signal<boolean | undefined>(undefined);
   readonly forceActive = signal<boolean | undefined>(undefined);
+  readonly applyActive = signal<boolean | undefined>(undefined);
 }
 
 @Component({ template: '' })
@@ -332,6 +334,16 @@ describe('GovUKServiceNavigationComponent', () => {
       section.detectChanges();
       expect(linkFor('Guidance').getAttribute('aria-current')).toBe('true');
       expect(itemFor('Guidance').classList).toContain(
+        'govuk-service-navigation__item--active',
+      );
+    });
+
+    it('lets active=false switch off the section match inside the section', async () => {
+      await visit('/apply/bees');
+      section.componentInstance.applyActive.set(false);
+      section.detectChanges();
+      expect(linkFor('Apply').hasAttribute('aria-current')).toBe(false);
+      expect(itemFor('Apply').classList).not.toContain(
         'govuk-service-navigation__item--active',
       );
     });
