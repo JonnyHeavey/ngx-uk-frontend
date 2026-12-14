@@ -62,10 +62,12 @@ descriptionError(): string | undefined {
 
 ## Error state and accessibility
 
-- The textarea shows the error class `govuk-textarea--error` and has `aria-invalid="true"` while the form group or fieldset around it shows an error message, or while its control is touched and invalid.
+- The textarea has the error class `govuk-textarea--error` while the form group or fieldset shows an error message, or while its control is touched and invalid. `aria-invalid="true"` follows the same conditions.
+- With `showCharacterCount`, the textarea also has the error class, without `aria-invalid`, while the text is over `maxlength`.
 - Inside a form group or fieldset, the textarea's `aria-describedby` names the hint of the nearest one, then its error message while one shows, then the character count message while one shows. Outside both it names only the character count message.
 - The character count message has the id `{inputId}-info`. Without an `inputId` it has a generated id ending in `-info`, and the textarea refers to it.
-- With `showCharacterCount` the textarea does not carry the native `maxlength`, so the user can type past the limit and sees "You have N characters too many", styled as an error. Add `Validators.maxLength` to the control to stop an over-limit answer being submitted. Without `showCharacterCount`, `maxlength` is the native attribute.
+- With `showCharacterCount` the textarea has no native `maxlength`, so the user can type past the limit and sees "You have N characters too many" as an error.
+- Add `Validators.maxLength` to the control to stop an over-limit answer being submitted. Without `showCharacterCount`, `maxlength` is the native attribute.
 - The textarea reads its control's state as signals, so its error state updates in an application without Zone.js, for example after `form.markAllAsTouched()`.
 
 ## API Reference
