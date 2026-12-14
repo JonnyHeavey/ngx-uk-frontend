@@ -37,6 +37,21 @@ describe('GovUKTagComponent', () => {
     expect(tagElement.classList.contains('extra-class-2')).toBeTruthy();
   });
 
+  it('should emit no undefined class when extraClasses is unset', () => {
+    fixture.detectChanges();
+
+    const tagElement = fixture.nativeElement.querySelector('.govuk-tag');
+    expect(tagElement.className).toBe('govuk-tag govuk-tag--blue');
+  });
+
+  it('should emit no undefined class when the colour has no modifier', () => {
+    fixture.componentRef.setInput('color', 'unknown');
+    fixture.detectChanges();
+
+    const tagElement = fixture.nativeElement.querySelector('.govuk-tag');
+    expect(tagElement.className).toBe('govuk-tag');
+  });
+
   it('should render tag content', () => {
     const content = 'Test Content';
     const element = fixture.nativeElement.querySelector('.govuk-tag');

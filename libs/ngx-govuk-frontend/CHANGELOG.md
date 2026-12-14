@@ -67,6 +67,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Form groups inside a fieldset, and checkboxes in a set, keep the Design System spacing between them.
 - A task list item that cannot start yet shows its status in grey with `govuk-task-list__status--cannot-start-yet`. Each task link's `aria-describedby` names its hint and status.
 - A summary list action or a task list item given only `href` renders that address. A `RouterLink` on the same anchor removed it.
+- `ngx-govuk-tag` does not add an `undefined` class when `extraClasses` is unset.
 
 ## [2.0.0] - 2025-06-15
 

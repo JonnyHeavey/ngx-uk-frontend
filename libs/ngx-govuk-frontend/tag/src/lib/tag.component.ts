@@ -37,8 +37,10 @@ export class GovUKTagComponent {
   readonly extraClasses = input<string>();
 
   /** Computed CSS classes based on the color and any extra classes provided. */
-  readonly classes = computed(
-    () => `${this.colorClasses[this.color()]} ${this.extraClasses()}`,
+  readonly classes = computed(() =>
+    [this.colorClasses[this.color()], this.extraClasses()]
+      .filter(Boolean)
+      .join(' '),
   );
 
   private readonly colorClasses: Record<GovUKTagColor, string> = {
