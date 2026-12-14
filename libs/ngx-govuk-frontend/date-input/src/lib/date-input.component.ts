@@ -100,8 +100,6 @@ export class GovUKDateInputComponent
    */
   readonly max = input(`${new Date().getFullYear() + 100}-12-31`);
 
-  protected readonly fields = FIELDS;
-
   /** Base of the field ids: `inputId`, or a generated id. */
   protected readonly baseId = injectUniqueId('ngx-govuk-date-input', () =>
     this.commonFormInput.inputId(),
@@ -118,6 +116,15 @@ export class GovUKDateInputComponent
     this.fieldAria.invalid()
       ? erroredDateInputParts(this.controlState.errors())
       : new Set<DateInputPart>(),
+  );
+
+  /** Each field with its input id and whether it is marked as wrong. */
+  protected readonly fieldViews = computed(() =>
+    FIELDS.map((field) => ({
+      ...field,
+      id: `${this.baseId()}-${field.part}`,
+      errored: this.erroredParts().has(field.part),
+    })),
   );
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -177,10 +184,6 @@ export class GovUKDateInputComponent
   /** Registers the callback that re-runs validation when `min` or `max` changes. */
   registerOnValidatorChange(fn: () => void): void {
     this.onValidatorChange = fn;
-  }
-
-  protected fieldId(part: DateInputPart): string {
-    return `${this.baseId()}-${part}`;
   }
 
   protected onFieldInput(part: DateInputPart, text: string): void {

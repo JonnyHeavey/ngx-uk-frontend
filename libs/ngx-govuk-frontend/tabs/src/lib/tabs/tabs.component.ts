@@ -2,6 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   contentChildren,
   ElementRef,
   viewChildren,
@@ -50,10 +51,10 @@ export class GovUKTabsComponent extends TabsDirective {
     return this.tabComponents();
   }
 
-  /** The `id` of a tab's link, which labels its panel: `tab_{panel id}`. */
-  protected tabId(tab: TabDirective): string {
-    return `tab_${tab.id()}`;
-  }
+  /** Each tab with the `id` of its link, which labels its panel: `tab_{panel id}`. */
+  protected readonly tabItems = computed(() =>
+    this.tabs().map((tab) => ({ tab, linkId: `tab_${tab.id()}` })),
+  );
 
   /**
    * Moves selection and focus to the previous or next tab on the left or right

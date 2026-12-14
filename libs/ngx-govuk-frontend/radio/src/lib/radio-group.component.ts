@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   contentChildren,
 } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -46,4 +47,12 @@ export class GovUKRadioGroupComponent extends RadioDirective {
    * This allows the component to iterate through the child radio options.
    */
   readonly options = contentChildren(GovUKRadioOptionDirective);
+
+  /** Each option with the ids of its input and its hint, for the template. */
+  protected readonly items = computed(() =>
+    this.options().map((option, index) => {
+      const id = this.optionId(index);
+      return { option, id, hintId: `${id}-item-hint` };
+    }),
+  );
 }

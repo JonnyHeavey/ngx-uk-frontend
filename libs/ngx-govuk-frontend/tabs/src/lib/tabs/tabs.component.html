@@ -1,7 +1,7 @@
 <div class="govuk-tabs">
   <h2 class="govuk-tabs__title">{{ title() }}</h2>
   <ul class="govuk-tabs__list" role="tablist">
-    @for (tab of tabs(); track tab.id(); let index = $index) {
+    @for (item of tabItems(); track item.tab.id(); let index = $index) {
       <li
         class="govuk-tabs__list-item"
         [class.govuk-tabs__list-item--selected]="index === activeTab()"
@@ -10,30 +10,30 @@
         <a
           #tabLink
           class="govuk-tabs__tab"
-          [id]="tabId(tab)"
-          [attr.href]="'#' + tab.id()"
+          [id]="item.linkId"
+          [attr.href]="'#' + item.tab.id()"
           role="tab"
-          [attr.aria-controls]="tab.id()"
+          [attr.aria-controls]="item.tab.id()"
           [attr.aria-selected]="index === activeTab()"
           [attr.tabindex]="index === activeTab() ? 0 : -1"
           (click)="selectTab(index, $event)"
           (keydown)="onTabKeydown(index, $event)"
         >
-          {{ tab.title() }}
+          {{ item.tab.title() }}
         </a>
       </li>
     }
   </ul>
 
-  @for (tab of tabs(); track tab.id(); let index = $index) {
+  @for (item of tabItems(); track item.tab.id(); let index = $index) {
     <div
       class="govuk-tabs__panel"
       [class.govuk-tabs__panel--hidden]="index !== activeTab()"
-      [id]="tab.id()"
+      [id]="item.tab.id()"
       role="tabpanel"
-      [attr.aria-labelledby]="tabId(tab)"
+      [attr.aria-labelledby]="item.linkId"
     >
-      <ng-container [ngTemplateOutlet]="tab.tabContent()" />
+      <ng-container [ngTemplateOutlet]="item.tab.tabContent()" />
     </div>
   }
 </div>

@@ -3,13 +3,10 @@
   [attr.id]="baseId()"
   (focusout)="onFocusOut($event)"
 >
-  @for (field of fields; track field.part) {
+  @for (field of fieldViews(); track field.part) {
     <div class="govuk-date-input__item">
       <div class="govuk-form-group">
-        <label
-          class="govuk-label govuk-date-input__label"
-          [for]="fieldId(field.part)"
-        >
+        <label class="govuk-label govuk-date-input__label" [for]="field.id">
           {{ field.label }}
         </label>
         <input
@@ -18,9 +15,9 @@
           [class.govuk-input--width-2]="field.part !== 'year'"
           [class.govuk-input--width-4]="field.part === 'year'"
           [class]="commonFormInput.extraClasses()"
-          [class.govuk-input--error]="erroredParts().has(field.part)"
-          [attr.aria-invalid]="erroredParts().has(field.part) ? 'true' : null"
-          [id]="fieldId(field.part)"
+          [class.govuk-input--error]="field.errored"
+          [attr.aria-invalid]="field.errored ? 'true' : null"
+          [id]="field.id"
           type="text"
           inputmode="numeric"
           [value]="parts()[field.part]"
