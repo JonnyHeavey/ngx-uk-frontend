@@ -427,12 +427,11 @@ describe('GovUKTextInputComponent widths', () => {
   @Component({
     imports: [GovUKTextInputComponent, ReactiveFormsModule],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    template: `<label for="email">Email</label
-      ><ngx-govuk-text-input
-        [formControl]="control"
-        [width]="width()"
-        [fixedWidth]="fixedWidth()"
-      />`,
+    template: `<ngx-govuk-text-input
+      [formControl]="control"
+      [width]="width()"
+      [fixedWidth]="fixedWidth()"
+    />`,
   })
   class WidthHostComponent {
     readonly control = new FormControl('');
