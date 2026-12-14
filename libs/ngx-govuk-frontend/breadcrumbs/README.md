@@ -57,8 +57,8 @@ breadcrumbs = [
 
 ### GovUKBreadcrumbDirective
 
-| Name      | Type                       | Default | Description                                                         |
-| --------- | -------------------------- | ------- | ------------------------------------------------------------------- |
-| `label`   | `string`                   |         | Required. The text of the breadcrumb.                               |
-| `link`    | `RouterLink['routerLink']` |         | The router link of the breadcrumb.                                  |
-| `current` | `boolean`                  | `false` | Marks the breadcrumb as the current page: text with `aria-current`. |
+| Name      | Type                       | Default | Description                                                               |
+| --------- | -------------------------- | ------- | ------------------------------------------------------------------------- |
+| `label`   | `string`                   |         | Required. The text of the breadcrumb.                                     |
+| `link`    | `RouterLink['routerLink']` |         | The router link of the breadcrumb. Without it, the label renders as text. |
+| `current` | `boolean`                  | `false` | Marks the breadcrumb as the current page: text with `aria-current`.       |
