@@ -19,11 +19,13 @@ When the error summary renders, keyboard focus moves to it, so a screen reader a
 
 ## Configuration
 
-The error summary component uses Angular Router's fragment navigation to scroll to the elements with errors. For this to work correctly, you must enable anchor scrolling in your application.
+A plain click on an error link scrolls the field's legend or label into view, focuses the field and adds the field's fragment to the address, as the `govuk-frontend` script does. The legend is used for a radio or checkbox in a fieldset, and for a text input only when the legend and the input fit in half the viewport. Otherwise the label is used. A click with a modifier key is left to the browser.
+
+Only when the field, or its legend or label, is missing does the link fall back to the Angular router's navigation to the fragment. That fallback scrolls only if anchor scrolling is enabled.
 
 ### Enable Anchor Scrolling
 
-You can enable anchor scrolling in one of two ways:
+To make the fallback scroll, enable anchor scrolling in one of two ways:
 
 1. With the Router Module:
 
@@ -50,7 +52,7 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-Without enabling this option, clicking on error links will navigate to the fragment but may not properly scroll to the element.
+Without anchor scrolling, that fallback navigation changes the address but does not scroll.
 
 ## API Documentation
 
@@ -66,7 +68,7 @@ Without enabling this option, clicking on error links will navigate to the fragm
 
 #### Inputs
 
-| Name       | Type     | Default | Description                                                                                                                                  |
-| ---------- | -------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `text`     | `string` | -       | Text for the error link item. Required.                                                                                                      |
-| `targetId` | `string` | -       | ID of the form field with the error. Required. The component will create a link to this fragment using Angular Router's fragment navigation. |
+| Name       | Type     | Default | Description                                                                                               |
+| ---------- | -------- | ------- | --------------------------------------------------------------------------------------------------------- |
+| `text`     | `string` | -       | Text for the error link item. Required.                                                                   |
+| `targetId` | `string` | -       | ID of the form field with the error. Required. The link's address is the current page with this fragment. |
