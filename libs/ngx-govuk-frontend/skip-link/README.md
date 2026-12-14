@@ -59,7 +59,7 @@ While the target has focus it has the `govuk-skip-link-focused-element` class an
 
 ## Accessibility considerations
 
-- The skip link should be the first focusable element on the page
+- The skip link should be the first focusable element on the page, after the cookie banner when the page shows one. The GOV.UK page template puts the cookie banner before the skip link.
 - The `href` must be a fragment (`#` followed by the target's id) of an element on the page
 
 ## API Reference

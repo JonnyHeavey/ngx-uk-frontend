@@ -78,6 +78,10 @@ export class MyComponent {
 
 The confirmation states the user's choice: "You've accepted additional cookies" when `choice` is `'accepted'`, and "You've rejected additional cookies" when it is `'rejected'`. As in the GOV.UK Design System, the message has `role="alert"`, so screen readers announce it when it replaces the banner.
 
+## Position
+
+Place the banner, or the confirmation that replaces it, after the opening `<body>` tag and before the skip link, as the GOV.UK page template does. While the banner shows, its buttons are the first focusable elements on the page.
+
 ## Keyboard and links
 
 "Accept analytics cookies", "Reject analytics cookies" and "Hide cookie message" are buttons. "View cookies" and "change your cookie settings" are links with an address, so they sit in the tab order and Enter follows them. The browser goes to the address after the output emits; set the address with `viewHref` or `settingsHref`, as in the GOV.UK Design System.

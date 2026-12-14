@@ -85,10 +85,10 @@ The component runs this behaviour itself. Its button has no `govuk-js-service-na
 
 ### GovUKServiceNavigationItemDirective Inputs
 
-| Name      | Type                | Required | Description                                                                                                           |
-| --------- | ------------------- | -------- | --------------------------------------------------------------------------------------------------------------------- |
-| `label`   | `string`            | Yes      | The text label for the navigation item                                                                                |
-| `link`    | `string` or `any[]` | No       | The route to navigate to when the item is clicked. Compatible with Angular RouterLink                                 |
-| `section` | `string` or `any[]` | No       | Where the item's section starts. The item is the current section at that address and below it (`aria-current="true"`) |
-| `current` | `boolean`           | No       | Forces the current-page state (`aria-current="page"`) on or off. Unset: on at the item's `link`                       |
-| `active`  | `boolean`           | No       | Forces the current-section state (`aria-current="true"`) on or off. Unset: on at or below `section`                   |
+| Name      | Type                           | Required | Description                                                                                                           |
+| --------- | ------------------------------ | -------- | --------------------------------------------------------------------------------------------------------------------- |
+| `label`   | `string`                       | Yes      | The text label for the navigation item                                                                                |
+| `link`    | `string`, `any[]` or `UrlTree` | No       | The route to navigate to when the item is clicked. Compatible with Angular RouterLink                                 |
+| `section` | `string`, `any[]` or `UrlTree` | No       | Where the item's section starts. The item is the current section at that address and below it (`aria-current="true"`) |
+| `current` | `boolean`                      | No       | Forces the current-page state (`aria-current="page"`) on or off. Unset: on at the item's `link`                       |
+| `active`  | `boolean`                      | No       | Forces the current-section state (`aria-current="true"`) on or off. Unset: on at or below `section`                   |
