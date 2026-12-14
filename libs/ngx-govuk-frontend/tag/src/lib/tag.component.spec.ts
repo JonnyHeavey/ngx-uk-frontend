@@ -44,7 +44,7 @@ describe('GovUKTagComponent', () => {
     expect(tagElement.className).toBe('govuk-tag govuk-tag--blue');
   });
 
-  it('should emit no undefined class when the colour has no modifier', () => {
+  it('should emit no undefined class for a colour outside GovUKTagColor', () => {
     fixture.componentRef.setInput('color', 'unknown');
     fixture.detectChanges();
 

@@ -321,6 +321,16 @@ describe('GovUKTabsComponent', () => {
 
     expect(ids.length).toBe(8);
     expect(new Set(ids).size).toBe(ids.length);
+
+    const root = twoSets.nativeElement as HTMLElement;
+    for (const id of [
+      'crime-day',
+      'crime-week',
+      'housing-day',
+      'housing-week',
+    ]) {
+      expect(root.querySelectorAll(`[id="${id}"]`).length).toBe(1);
+    }
   });
 
   describe('without Zone.js', () => {
@@ -333,22 +343,5 @@ describe('GovUKTabsComponent', () => {
       expect(links[1].getAttribute('aria-selected')).toBe('true');
       expect(links[0].getAttribute('tabindex')).toBe('-1');
     });
-  });
-});
-
-describe('GovUKTabsComponent ids', () => {
-  it('renders each tab id on one element only', () => {
-    const fixture = TestBed.createComponent(TwoTabSetsHostComponent);
-    fixture.detectChanges();
-    const root = fixture.nativeElement as HTMLElement;
-
-    for (const id of [
-      'crime-day',
-      'crime-week',
-      'housing-day',
-      'housing-week',
-    ]) {
-      expect(root.querySelectorAll(`[id="${id}"]`).length).toBe(1);
-    }
   });
 });
