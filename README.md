@@ -69,9 +69,7 @@ The service navigation at phone width, with the menu open:
 
 ### Prerequisites
 
-- Node.js 24
-- Angular 22
-- Nx CLI
+- Node.js 24 (`npm install` installs Angular and Nx; the commands below run Nx through `npx`)
 
 ### Getting Started
 
