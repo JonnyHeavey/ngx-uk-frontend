@@ -89,7 +89,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Internal
 
 - The workspace moves to Angular 21 and Nx 22.3.3, with TypeScript 5.9.3, Storybook 10.1.10 and Jest 30.
-- The components are built on the base directives of `@ngx-uk-frontend/core`.
+- Twenty entry points, among them the accordion, the table and the form inputs, build on the base directives of `@ngx-uk-frontend/core`.
 
 ## [2.0.0] - 2025-06-15
 
