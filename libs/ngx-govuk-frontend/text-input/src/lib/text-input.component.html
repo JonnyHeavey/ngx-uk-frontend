@@ -14,7 +14,7 @@
     [attr.inputmode]="inputmode() ? inputmode() : null"
     [attr.pattern]="pattern() ? pattern() : null"
     [attr.autocomplete]="autocomplete() ? autocomplete() : null"
-    [attr.spellcheck]="spellcheck() ? spellcheck() : null"
+    [attr.spellcheck]="spellcheck() !== undefined ? spellcheck() : null"
     [attr.autocapitalize]="autocapitalize() ? autocapitalize() : null"
     [attr.placeholder]="placeholder() ? placeholder() : null"
     [attr.maxlength]="maxlength() ? maxlength() : null"

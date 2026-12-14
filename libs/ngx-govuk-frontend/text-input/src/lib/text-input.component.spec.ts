@@ -427,11 +427,12 @@ describe('GovUKTextInputComponent widths', () => {
   @Component({
     imports: [GovUKTextInputComponent, ReactiveFormsModule],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    template: `<ngx-govuk-text-input
-      [formControl]="control"
-      [width]="width()"
-      [fixedWidth]="fixedWidth()"
-    />`,
+    template: `<label for="email">Email</label
+      ><ngx-govuk-text-input
+        [formControl]="control"
+        [width]="width()"
+        [fixedWidth]="fixedWidth()"
+      />`,
   })
   class WidthHostComponent {
     readonly control = new FormControl('');
@@ -476,5 +477,48 @@ describe('GovUKTextInputComponent widths', () => {
     fixture.componentInstance.width.set(width);
     fixture.detectChanges();
     expect(nativeInput(fixture).classList).toContain(`govuk-!-width-${width}`);
+  });
+});
+
+describe('GovUKTextInputComponent spellcheck', () => {
+  @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
+    template: `<label for="email">Email</label
+      ><ngx-govuk-text-input
+        [formControl]="control"
+        inputId="email"
+        [spellcheck]="spellcheck()"
+      />`,
+    imports: [GovUKTextInputComponent, ReactiveFormsModule],
+  })
+  class SpellcheckHostComponent {
+    control = new FormControl('');
+    spellcheck = signal<boolean | undefined>(undefined);
+  }
+
+  function render(spellcheck: boolean | undefined) {
+    TestBed.configureTestingModule({});
+    const fixture = TestBed.createComponent(SpellcheckHostComponent);
+    fixture.componentInstance.spellcheck.set(spellcheck);
+    fixture.detectChanges();
+    const input: HTMLInputElement =
+      fixture.nativeElement.querySelector('input');
+    return { fixture, input };
+  }
+
+  it('sets spellcheck="true" when true', () => {
+    expect(render(true).input.getAttribute('spellcheck')).toBe('true');
+  });
+
+  it('sets spellcheck="false" when false', () => {
+    expect(render(false).input.getAttribute('spellcheck')).toBe('false');
+  });
+
+  it('leaves the attribute off when not set', () => {
+    expect(render(undefined).input.hasAttribute('spellcheck')).toBe(false);
+  });
+
+  it('has no axe violations with spellcheck off', async () => {
+    await expectNoAxeViolations(render(false).fixture.nativeElement);
   });
 });
