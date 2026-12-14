@@ -123,6 +123,13 @@ describe('injectControlState', () => {
     expect(state.value()).toBe('Sam');
   });
 
+  it('reads the value the control already holds at the first render', () => {
+    const fixture = TestBed.createComponent(NamedHostComponent);
+    fixture.detectChanges();
+
+    expect(probe(fixture).state.value()).toBe('Sam');
+  });
+
   it('reads a control that formControlName binds after the component is created', () => {
     const fixture = TestBed.createComponent(NamedHostComponent);
     fixture.detectChanges();

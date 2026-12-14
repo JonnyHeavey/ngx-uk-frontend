@@ -1,4 +1,11 @@
-import { computed, effect, Signal, signal } from '@angular/core';
+import {
+  afterNextRender,
+  computed,
+  DestroyRef,
+  inject,
+  Signal,
+  signal,
+} from '@angular/core';
 import { AbstractControl, NgControl, ValidationErrors } from '@angular/forms';
 
 /**
@@ -29,31 +36,31 @@ export interface ControlState {
  * `injectNgControl()`:
  * `readonly controlState = injectControlState(this.ngControl);`
  *
- * It starts watching the control's `events` and `valueChanges` at the
- * component's first change detection, when Angular forms has bound the control for every binding kind,
- * and stops when the component is destroyed. If the binding later swaps in a
- * different control, the signals do not follow that control's events.
+ * Every signal is a `computed` that reads the control when it is evaluated,
+ * so each reads the control's state at the first render. After that render
+ * the helper subscribes to the control's `events` and `valueChanges`, once Angular forms has
+ * bound the control for every binding kind, and bumps a version signal on
+ * each event so the computeds read the control again. It stops watching when
+ * the component is destroyed. If the binding later swaps in a different
+ * control, the signals do not follow that control's events.
  */
 export function injectControlState(ngControl: NgControl): ControlState {
   const changes = signal(0);
-  const value = signal<unknown>(null);
+  const destroyRef = inject(DestroyRef);
 
-  effect((onCleanup) => {
+  afterNextRender(() => {
     const control = ngControl.control;
     if (!control) {
       return;
     }
-    const subscription = control.events.subscribe(() =>
-      changes.update((count) => count + 1),
-    );
-    const valueSubscription = control.valueChanges.subscribe((next) =>
-      value.set(next),
-    );
-    onCleanup(() => {
+    const bump = () => changes.update((count) => count + 1);
+    const subscription = control.events.subscribe(bump);
+    const valueSubscription = control.valueChanges.subscribe(bump);
+    destroyRef.onDestroy(() => {
       subscription.unsubscribe();
       valueSubscription.unsubscribe();
     });
-    value.set(control.value);
+    // The control may have changed between its first read and this subscription.
     changes.update((count) => count + 1);
   });
 
@@ -72,7 +79,7 @@ export function injectControlState(ngControl: NgControl): ControlState {
     invalid,
     errors: read((control) => control.errors, null),
     disabled: read((control) => control.disabled, false),
-    value: value.asReadonly(),
+    value: read<unknown>((control) => control.value, null),
     showError: computed(() => touched() && invalid()),
   };
 }
