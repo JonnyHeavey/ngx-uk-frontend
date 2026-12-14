@@ -29,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Form group and fieldset markup.** `ngx-govuk-form-group` and `ngx-govuk-fieldset` do not render an inner `div.govuk-form-group`. The host element is the form group and carries `govuk-form-group`, `govuk-form-group--error` and `govuk-!-display-block`. Styles or tests that select `ngx-govuk-form-group > .govuk-form-group` must select the host. The `hidden` attribute does not hide either element; use `@if`.
 - **Checkbox markup.** `ngx-govuk-checkbox` does not render a wrapping `div.govuk-checkboxes__item`. The host element carries `govuk-checkboxes__item`, so the `hidden` attribute does not hide it; use `@if`. Put the checkboxes of a set in one `div.govuk-checkboxes`.
 - **Task list items.** A task list item with neither `href` nor `routerLink` renders its title in a `div`, without `govuk-task-list__item--with-link`. It was an anchor with no address and had the modifier class. A `noLink` item renders its title in a `div`; it was a `span`.
+- **Breadcrumbs and summary list actions with no address.** A breadcrumb with no `link`, and a summary list action with neither `href` nor `routerLink`, render their text without an anchor. Each was an anchor with no address.
+- **Textarea with character count.** With `showCharacterCount` the textarea does not carry the native `maxlength`, so the user can type past the limit. The count shows "You have N characters too many" and the textarea shows the error style. Add `Validators.maxLength` to the control to stop an over-limit answer.
 - **Links given both `href` and `routerLink`.** A summary list action or a task list item with both follows `routerLink`.
 - **Inline styles.** The summary list action, the footer navigation section and the task list do not set `cursor: pointer` on their anchors.
 
@@ -41,7 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `ngx-govuk-pagination` has a `landmarkLabel` input, the accessible name of its `nav`. Default "Pagination".
 - `ngx-govuk-cookie-banner` has a `viewHref` input and `ngx-govuk-cookie-confirmation` has a `settingsHref` input. Both default to `/cookies`.
 - `ngx-govuk-notification-banner` has `type` (`'success'`, exported as `GovUKNotificationBannerType`), `disableAutoFocus` and `titleId` inputs. A success banner has `role="alert"`, is titled "Success" and takes focus when it appears. `title` is optional and defaults to "Important" for other banners.
-- `ngx-govuk-service-navigation` shows a "Menu" button that toggles the list on a screen narrower than the GOV.UK tablet breakpoint, when it has more than one item.
+- `ngx-govuk-service-navigation` shows a "Menu" button that toggles the list on a screen narrower than the GOV.UK tablet breakpoint, when it has more than one item. The open menu closes when a navigation ends or an item is followed.
 - `ngx-govuk-tabs` gives each tab and panel the `govuk-frontend` roles and ARIA attributes, and the left and right arrow keys move between tabs.
 - New type exports: `DateInputParts` (`date-input`), `PaginationMode` (`pagination`), `Phase` (`phase-banner`), `GovUKTagColor` (`task-list`), `GovUKCookieChoice` (`cookie-banner`) and `GovUKNotificationBannerType` (`notification-banner`).
 
@@ -50,6 +52,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A click on a checkbox or on its label changes the bound control once.
 - A click on a radio label selects its option, and each radio group has its own `name`.
 - The error summary moves keyboard focus to itself when it appears.
+- An error summary link scrolls the field's legend or label into view, then focuses the field, as the `govuk-frontend` script does.
+- The textarea's character count message always has an id, and the textarea's `aria-describedby` names it.
+- Breadcrumb elements are not rendered inside a breadcrumb's link.
+- `[spellcheck]="false"` on the text input renders `spellcheck="false"`.
 - The header logo links to `logoLink`. It linked to `#`.
 - `[start]="true"` on `ngx-govuk-button` adds `govuk-button--start`.
 - The cookie banner's "View cookies" and the confirmation's "change your cookie settings" links have an address, so they are in the tab order.
