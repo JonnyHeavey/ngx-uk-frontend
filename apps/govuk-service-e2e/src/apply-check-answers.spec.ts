@@ -234,9 +234,9 @@ test.describe('Application submitted', () => {
   }) => {
     await submitApplication(page);
 
-    await page
-      .getByRole('button', { name: 'Apply for another apiary' })
-      .click();
+    const link = page.getByRole('button', { name: 'Apply for another apiary' });
+    await expect(link).toHaveAttribute('href', '/apply');
+    await link.click();
 
     await expect(
       page.getByText('You have completed 0 of 4 sections.'),

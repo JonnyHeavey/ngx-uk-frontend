@@ -23,7 +23,7 @@
     </p>
 
     <ngx-govuk-button-group>
-      <ngx-govuk-button type="button" (click)="applyAgain()"
+      <ngx-govuk-button [link]="taskListPath"
         >Apply for another apiary</ngx-govuk-button
       >
       <a class="govuk-link" [routerLink]="startPath"

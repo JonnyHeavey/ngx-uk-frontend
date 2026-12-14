@@ -57,11 +57,19 @@ describe('ConfirmationPageComponent', () => {
     );
   });
 
-  it('opens the task list for another application from its button', async () => {
+  it('offers another application as a link to the task list', async () => {
+    const page = await open();
+
+    const link = page.querySelector('.govuk-button-group a[role="button"]');
+    expect(link?.textContent?.trim()).toBe('Apply for another apiary');
+    expect(link?.getAttribute('href')).toBe('/apply');
+  });
+
+  it('opens the task list when the link is followed', async () => {
     const page = await open();
 
     page
-      .querySelector<HTMLButtonElement>('.govuk-button-group button')
+      .querySelector<HTMLAnchorElement>('.govuk-button-group a[role="button"]')
       ?.click();
     await harness.fixture.whenStable();
 
