@@ -1,7 +1,8 @@
+import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { createZonelessFixture } from '../../../src/testing/zoneless';
 import { GovUKErrorSummaryItemDirective } from './error-summary-item.directive';
@@ -26,6 +27,117 @@ import { GovUKErrorSummaryComponent } from './error-summary.component';
 class TestHostComponent {
   title = 'There is a problem';
 }
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <ngx-govuk-error-summary>
+      <ngx-govuk-error-summary-item text="Enter a name" targetId="name" />
+      <ngx-govuk-error-summary-item text="Select a type" targetId="type-1" />
+      <ngx-govuk-error-summary-item text="Missing" targetId="not-there" />
+    </ngx-govuk-error-summary>
+    <label id="name-label" for="name">Name</label>
+    <input id="name" />
+    <fieldset>
+      <legend id="type-legend">What type is it?</legend>
+      <input id="type-1" type="radio" name="type" />
+    </fieldset>
+  `,
+  imports: [GovUKErrorSummaryComponent, GovUKErrorSummaryItemDirective],
+})
+class FieldsHostComponent {}
+
+describe('GovUKErrorSummaryComponent links', () => {
+  let fixture: ComponentFixture<FieldsHostComponent>;
+  let scrolled: Element[];
+
+  beforeEach(() => {
+    scrolled = [];
+    Element.prototype.scrollIntoView = function (this: Element) {
+      scrolled.push(this);
+    };
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter(
+          [],
+          withInMemoryScrolling({ anchorScrolling: 'enabled' }),
+        ),
+      ],
+    });
+    fixture = TestBed.createComponent(FieldsHostComponent);
+    fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    delete (Element.prototype as Partial<Element>).scrollIntoView;
+  });
+
+  function click(text: string, init: MouseEventInit = {}): MouseEvent {
+    const link = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('a'),
+    ).find((a) => a.textContent?.trim() === text) as HTMLAnchorElement;
+    const event = new MouseEvent('click', {
+      bubbles: true,
+      cancelable: true,
+      button: 0,
+      ...init,
+    });
+    link.dispatchEvent(event);
+    return event;
+  }
+
+  const byId = (id: string) =>
+    (fixture.nativeElement as HTMLElement).querySelector(`#${id}`);
+
+  it('scrolls the label into view and focuses a field with a label', async () => {
+    const event = click('Enter a name');
+    await fixture.whenStable();
+
+    expect(scrolled).toEqual([byId('name-label')]);
+    expect(document.activeElement).toBe(byId('name'));
+    expect(event.defaultPrevented).toBe(true);
+  });
+
+  it('scrolls the legend into view for a field in a fieldset', async () => {
+    click('Select a type');
+    await fixture.whenStable();
+
+    expect(scrolled).toEqual([byId('type-legend')]);
+    expect(document.activeElement).toBe(byId('type-1'));
+  });
+
+  it('does not let the router scroll to the field after the legend', async () => {
+    const focus = jest.spyOn(HTMLElement.prototype, 'focus');
+    click('Select a type');
+    await fixture.whenStable();
+
+    expect(scrolled).toEqual([byId('type-legend')]);
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+    focus.mockRestore();
+  });
+
+  it('puts the field in the address', async () => {
+    click('Select a type');
+    await fixture.whenStable();
+
+    expect(TestBed.inject(Location).path(true)).toContain('#type-1');
+  });
+
+  it('keeps the default navigation for a target that does not exist', async () => {
+    click('Missing');
+    await fixture.whenStable();
+
+    expect(scrolled).toEqual([]);
+    expect(TestBed.inject(Location).path(true)).toContain('#not-there');
+  });
+
+  it('leaves a click with a modifier key to the browser', () => {
+    const event = click('Enter a name', { ctrlKey: true });
+
+    expect(event.defaultPrevented).toBe(false);
+    expect(scrolled).toEqual([]);
+  });
+});
 
 describe('GovUKErrorSummaryComponent', () => {
   let component: TestHostComponent;

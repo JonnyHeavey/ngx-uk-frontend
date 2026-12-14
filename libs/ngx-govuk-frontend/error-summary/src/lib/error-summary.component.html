@@ -11,7 +11,10 @@
       <ul class="govuk-list govuk-error-summary__list">
         @for (item of errorItems(); track item) {
           <li>
-            <a routerLink="." [fragment]="item.targetId()">
+            <a
+              [href]="href(item.targetId())"
+              (click)="follow($event, item.targetId())"
+            >
               {{ item.text() }}
             </a>
           </li>
