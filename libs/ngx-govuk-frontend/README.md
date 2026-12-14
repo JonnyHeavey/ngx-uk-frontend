@@ -24,6 +24,8 @@ The following table shows which versions of NgxGovUKFrontend are compatible with
 | 3.x                      | 20, 21                  |
 | 4.x                      | 22                      |
 
+**Note:** 4.x needs `@ngx-uk-frontend/core` 2.x.
+
 **Note:** We recommend using the latest version of NgxGovUKFrontend that supports your Angular version for the best experience and latest features.
 
 ## Documentation

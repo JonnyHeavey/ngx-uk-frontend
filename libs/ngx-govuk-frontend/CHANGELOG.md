@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Breaking Changes
 
-- **Angular 22 only.** The library accepts Angular `^22.0.0` (`@angular/common`, `core`, `forms`, `router` and `cdk`). Version 3.x accepts Angular 20 and 21.
+- **Angular 22 only.** The library accepts Angular `^22.0.0` (`@angular/common`, `core`, `forms`, `router` and `cdk`). It needs `@ngx-uk-frontend/core` 2.x. Version 3.x accepts Angular 20 and 21.
 - **Service navigation item selector.** `ngx-govuk-service-navigaiton-item` is renamed `ngx-govuk-service-navigation-item`. The old selector matches nothing.
 - **Date input value.** The bound control held a `YYYY-MM-DD` string for a full date, a `{ day, month, year }` object with zero-padded day and month for a partial date, or `null`. It holds a `DateInputParts` object (`{ day: string; month: string; year: string }`, exported from `ngx-govuk-frontend/date-input`) with the fields as typed, or `null` when all three fields are empty. An ISO string written to the control is not read: the fields stay empty and the control has the `invalidDate` error.
 - **Date input validation.** The date input is one of its control's validators and does not call `setErrors` on the control. The error keys change:
