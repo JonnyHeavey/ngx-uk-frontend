@@ -43,7 +43,7 @@ The textarea also works with template-driven forms: use `name="moreDetail" [(ngM
 </ngx-govuk-form-group>
 ```
 
-The count starts from the value the control holds and follows every change to it. It stops following when the component is destroyed.
+The count starts from the value the control holds and follows every change to it.
 
 ### With an error message
 
