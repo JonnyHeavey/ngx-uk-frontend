@@ -54,6 +54,14 @@ export class ExampleComponent {}
 </ngx-govuk-button-group>
 ```
 
+### Inputs
+
+| Name       | Type                   | Default     | Description                              |
+| ---------- | ---------------------- | ----------- | ---------------------------------------- |
+| `color`    | `GovUKButtonColorType` | `'primary'` | The color variant. See Available colors. |
+| `start`    | `boolean`              | `false`     | Makes a start button. See Start button.  |
+| `disabled` | `boolean`              | `false`     | Disables the button.                     |
+
 ### Available colors
 
 The button component supports the following color variants:
