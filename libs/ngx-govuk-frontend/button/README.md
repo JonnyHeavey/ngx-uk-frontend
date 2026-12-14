@@ -73,7 +73,7 @@ export class ExampleComponent {}
 
 ### Button type
 
-A button without a `type` submits its form, so the component renders `type="submit"` unless you set another one, as the GOV.UK Design System macro does. Set `type="button"` on a button that handles `(click)` and must not submit a form.
+The component renders `type="submit"` unless you set another `type`, as the GOV.UK Design System macro does. A submit button submits the form around it. Set `type="button"` on a button that handles `(click)` and must not submit a form.
 
 ### Available colors
 

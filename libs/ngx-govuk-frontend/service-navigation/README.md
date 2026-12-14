@@ -52,7 +52,7 @@ When the router is at an item's `link`, the item is the current page. Its list i
 
 ### The current section
 
-On a page below an item, such as `/applications/ABC-123`, the item for `/applications` is the current section. Give the item a `section`:
+To mark the item for `/applications` as the current section on a page below it, such as `/applications/ABC-123`, give the item a `section`:
 
 ```html
 <ngx-govuk-service-navigation>
@@ -63,7 +63,7 @@ On a page below an item, such as `/applications/ABC-123`, the item for `/applica
 
 The item is then in the current section at `/applications` and every address below it. It gets the same `--active` class and `<strong>` as the current page, with `aria-current="true"` in place of `"page"`. At the item's own `link` the page wins: `aria-current="page"`.
 
-A relative `section` or `link` is read from the root of the router.
+For the current page and the current section, a relative `section` or `link` is read from the root of the router.
 
 ### Marking an item by hand
 
