@@ -40,6 +40,21 @@ export const Primary: Story = {
   args: {},
 };
 
+/** Storybook has no router outlet, so the states are set by hand. */
+export const CurrentPageAndSection: Story = {
+  render: (args) => ({
+    props: { ...args },
+    template: `
+      <ngx-govuk-service-navigation>
+        <ngx-govuk-service-navigation-item link="page-one" label="Current page" [current]="true" />
+        <ngx-govuk-service-navigation-item link="page-two" label="Current section" [active]="true" />
+        <ngx-govuk-service-navigation-item link="page-three" label="Other page" />
+      </ngx-govuk-service-navigation>
+    `,
+  }),
+  args: {},
+};
+
 export const NarrowScreen: Story = {
   render: Template,
   args: {},

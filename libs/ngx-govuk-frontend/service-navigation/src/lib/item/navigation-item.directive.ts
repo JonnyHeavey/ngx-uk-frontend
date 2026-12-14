@@ -15,4 +15,22 @@ export class GovUKServiceNavigationItemDirective {
   readonly label = input.required<string>();
   /** Where the item links to, as a router link. */
   readonly link = input<RouterLink['routerLink']>();
+  /**
+   * Where the item's section starts, as a router link. The item marks the
+   * section as current (`aria-current="true"`) on that address and on every
+   * address below it. Without it the item has no section.
+   */
+  readonly section = input<RouterLink['routerLink']>();
+  /**
+   * Marks the item as the current page (`aria-current="page"`) by hand. Left
+   * unset, the item is the current page when the router is at its `link`;
+   * `false` switches that off.
+   */
+  readonly current = input<boolean>();
+  /**
+   * Marks the item as the current section (`aria-current="true"`) by hand.
+   * Left unset, the item is in the current section when the router is at or
+   * below its `section`; `false` switches that off. The current page wins.
+   */
+  readonly active = input<boolean>();
 }

@@ -63,6 +63,34 @@ class TestHostComponent {
 })
 class TwoNavigationsHostComponent {}
 
+@Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <ngx-govuk-service-navigation>
+      <ngx-govuk-service-navigation-item label="Home" link="/" />
+      <ngx-govuk-service-navigation-item
+        label="Apply"
+        link="/apply"
+        section="/apply"
+      />
+      <ngx-govuk-service-navigation-item
+        label="Guidance"
+        link="/guidance"
+        [current]="forceCurrent()"
+        [active]="forceActive()"
+      />
+    </ngx-govuk-service-navigation>
+  `,
+  imports: [
+    GovUKServiceNavigationComponent,
+    GovUKServiceNavigationItemDirective,
+  ],
+})
+class SectionHostComponent {
+  readonly forceCurrent = signal<boolean | undefined>(undefined);
+  readonly forceActive = signal<boolean | undefined>(undefined);
+}
+
 @Component({ template: '' })
 class RouteStubComponent {}
 
@@ -169,6 +197,10 @@ describe('GovUKServiceNavigationComponent', () => {
           { path: 'item1', component: RouteStubComponent },
           { path: 'item2', component: RouteStubComponent },
           { path: 'item3', component: RouteStubComponent },
+          { path: '', pathMatch: 'full', component: RouteStubComponent },
+          { path: 'apply', component: RouteStubComponent },
+          { path: 'apply/:page', component: RouteStubComponent },
+          { path: 'guidance', component: RouteStubComponent },
         ]),
       ],
     });
@@ -203,6 +235,115 @@ describe('GovUKServiceNavigationComponent', () => {
         '/item2',
         '/item3',
       ]);
+    });
+  });
+
+  describe('the current page and the current section', () => {
+    let section: ComponentFixture<SectionHostComponent>;
+
+    async function visit(url: string): Promise<void> {
+      useScreen(true);
+      section = TestBed.createComponent(SectionHostComponent);
+      await TestBed.inject(Router).navigateByUrl(url);
+      renderTwice(section);
+    }
+
+    function itemFor(text: string): HTMLLIElement {
+      return links(section)
+        .find((link) => link.textContent?.trim() === text)
+        ?.closest('li') as HTMLLIElement;
+    }
+
+    function linkFor(text: string): HTMLAnchorElement {
+      return itemFor(text).querySelector('a') as HTMLAnchorElement;
+    }
+
+    it('marks the item for the exact page with aria-current="page"', async () => {
+      await visit('/guidance');
+      expect(linkFor('Guidance').getAttribute('aria-current')).toBe('page');
+      expect(itemFor('Guidance').classList).toContain(
+        'govuk-service-navigation__item--active',
+      );
+      expect(
+        linkFor('Guidance').querySelector(
+          'strong.govuk-service-navigation__active-fallback',
+        )?.textContent,
+      ).toBe('Guidance');
+    });
+
+    it('marks no other item', async () => {
+      await visit('/guidance');
+      for (const text of ['Home', 'Apply']) {
+        expect(linkFor(text).hasAttribute('aria-current')).toBe(false);
+        expect(itemFor(text).classList).not.toContain(
+          'govuk-service-navigation__item--active',
+        );
+        expect(linkFor(text).querySelector('strong')).toBeNull();
+      }
+    });
+
+    it('marks an item with aria-current="true" on a page within its section', async () => {
+      await visit('/apply/about-you');
+      expect(linkFor('Apply').getAttribute('aria-current')).toBe('true');
+      expect(itemFor('Apply').classList).toContain(
+        'govuk-service-navigation__item--active',
+      );
+      expect(
+        linkFor('Apply').querySelector(
+          'strong.govuk-service-navigation__active-fallback',
+        ),
+      ).not.toBeNull();
+      expect(linkFor('Home').hasAttribute('aria-current')).toBe(false);
+    });
+
+    it('prefers the exact page over the section for the same item', async () => {
+      await visit('/apply');
+      expect(linkFor('Apply').getAttribute('aria-current')).toBe('page');
+    });
+
+    it('does not treat a page outside the section as within it', async () => {
+      await visit('/guidance');
+      expect(linkFor('Apply').hasAttribute('aria-current')).toBe(false);
+    });
+
+    it('follows the router when the page changes', async () => {
+      await visit('/guidance');
+      await TestBed.inject(Router).navigateByUrl('/apply/bees');
+      section.detectChanges();
+      expect(linkFor('Guidance').hasAttribute('aria-current')).toBe(false);
+      expect(linkFor('Apply').getAttribute('aria-current')).toBe('true');
+    });
+
+    it('lets current=true mark an item as the page by hand', async () => {
+      await visit('/apply/bees');
+      section.componentInstance.forceCurrent.set(true);
+      section.detectChanges();
+      expect(linkFor('Guidance').getAttribute('aria-current')).toBe('page');
+    });
+
+    it('lets active=true mark an item as the section by hand', async () => {
+      await visit('/apply/bees');
+      section.componentInstance.forceActive.set(true);
+      section.detectChanges();
+      expect(linkFor('Guidance').getAttribute('aria-current')).toBe('true');
+      expect(itemFor('Guidance').classList).toContain(
+        'govuk-service-navigation__item--active',
+      );
+    });
+
+    it('lets current=false switch off the exact match', async () => {
+      await visit('/guidance');
+      section.componentInstance.forceCurrent.set(false);
+      section.detectChanges();
+      expect(linkFor('Guidance').hasAttribute('aria-current')).toBe(false);
+    });
+
+    it('has no accessibility violations on the page or in a section', async () => {
+      await visit('/apply/bees');
+      await expectNoAxeViolations(section.nativeElement);
+      await TestBed.inject(Router).navigateByUrl('/guidance');
+      section.detectChanges();
+      await expectNoAxeViolations(section.nativeElement);
     });
   });
 

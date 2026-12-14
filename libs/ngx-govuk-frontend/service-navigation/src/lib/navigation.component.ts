@@ -10,16 +10,35 @@ import {
   signal,
 } from '@angular/core';
 import {
+  IsActiveMatchOptions,
   NavigationEnd,
   Router,
   RouterLink,
-  RouterLinkActive,
 } from '@angular/router';
 import { injectUniqueId } from '@ngx-uk-frontend/core/form-utils';
 import { GovUKServiceNavigationItemDirective } from './item/navigation-item.directive';
 
 /** The GOV.UK Frontend tablet breakpoint, used when the stylesheet does not set it. */
 const DEFAULT_TABLET_BREAKPOINT = '40.0625rem';
+
+/** An item is the current page at its own address: the path and query match. */
+const PAGE_MATCH: IsActiveMatchOptions = {
+  paths: 'exact',
+  queryParams: 'exact',
+  fragment: 'ignored',
+  matrixParams: 'ignored',
+};
+
+/** An item is in the current section at or below the address of its section. */
+const SECTION_MATCH: IsActiveMatchOptions = {
+  paths: 'subset',
+  queryParams: 'subset',
+  fragment: 'ignored',
+  matrixParams: 'ignored',
+};
+
+/** What the item is to the page the router is at: the page itself, its section, or neither. */
+type ItemState = 'page' | 'section' | null;
 
 /**
  * This component implements the GOV.UK Design System service navigation component.
@@ -30,11 +49,15 @@ const DEFAULT_TABLET_BREAKPOINT = '40.0625rem';
  * does. Until the browser has rendered the component (and where it cannot match
  * media queries), the button stays hidden and the list shows.
  *
+ * An item marks itself as the current page when the router is at its `link`,
+ * and as the current section when the router is at or below its `section`;
+ * `current` and `active` set either by hand.
+ *
  * @see https://design-system.service.gov.uk/components/service-navigation/
  */
 @Component({
   selector: 'ngx-govuk-service-navigation',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink],
   templateUrl: './navigation.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -62,17 +85,36 @@ export class GovUKServiceNavigationComponent {
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
   private readonly router = inject(Router);
+  /** The address the router has finished navigating to; the items read it to update themselves. */
+  private readonly url = signal(this.router.url);
 
   constructor() {
     // A single-page app does not reload when an item is followed, so the menu
     // the user opened must close itself once the new page has loaded.
     const subscription = this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
+        this.url.set(this.router.url);
         this.menuOpen.set(false);
       }
     });
     this.destroyRef.onDestroy(() => subscription.unsubscribe());
     afterNextRender(() => this.watchScreenWidth());
+  }
+
+  /** What the item is to the page the router is at. */
+  protected stateOf(item: GovUKServiceNavigationItemDirective): ItemState {
+    this.url();
+    const link = item.link();
+    const section = item.section();
+    const page =
+      item.current() ?? (link !== undefined && this.matches(link, PAGE_MATCH));
+    if (page) {
+      return 'page';
+    }
+    const active =
+      item.active() ??
+      (section !== undefined && this.matches(section, SECTION_MATCH));
+    return active ? 'section' : null;
   }
 
   /** Opens the menu when it is closed, and closes it when it is open. */
@@ -86,6 +128,17 @@ export class GovUKServiceNavigationComponent {
    */
   protected closeMenu(): void {
     this.menuOpen.set(false);
+  }
+
+  private matches(
+    link: NonNullable<RouterLink['routerLink']>,
+    options: IsActiveMatchOptions,
+  ): boolean {
+    const tree =
+      typeof link === 'string'
+        ? this.router.parseUrl(link.startsWith('/') ? link : `/${link}`)
+        : this.router.createUrlTree(Array.isArray(link) ? link : [link]);
+    return this.router.isActive(tree, options);
   }
 
   private watchScreenWidth(): void {

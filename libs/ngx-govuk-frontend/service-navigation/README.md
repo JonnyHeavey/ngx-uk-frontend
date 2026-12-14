@@ -38,7 +38,7 @@ import { RouterModule } from '@angular/router';
 </ngx-govuk-service-navigation>
 ```
 
-### With RouterLink and active state
+### With RouterLink and the current page
 
 ```html
 <ngx-govuk-service-navigation>
@@ -48,7 +48,26 @@ import { RouterModule } from '@angular/router';
 </ngx-govuk-service-navigation>
 ```
 
-The component automatically applies the active state to the current route using Angular's RouterLinkActive functionality.
+When the router is at an item's `link`, the item is the current page. Its list item gets `govuk-service-navigation__item--active`, its link gets `aria-current="page"`, and its text sits in the `<strong class="govuk-service-navigation__active-fallback">` the GOV.UK markup uses for people who override colours. The query string must match too; the fragment is ignored.
+
+### The current section
+
+On a page below an item, such as `/applications/ABC-123`, the item for `/applications` is the current section. Give the item a `section`:
+
+```html
+<ngx-govuk-service-navigation>
+  <ngx-govuk-service-navigation-item label="Apply" link="/" section="/apply" />
+  <ngx-govuk-service-navigation-item label="Your applications" link="/applications" section="/applications" />
+</ngx-govuk-service-navigation>
+```
+
+The item is then in the current section at `/applications` and every address below it. It gets the same `--active` class and `<strong>` as the current page, with `aria-current="true"` in place of `"page"`. At the item's own `link` the page wins: `aria-current="page"`.
+
+A relative `section` or `link` is read from the root of the router.
+
+### Marking an item by hand
+
+`current` and `active` set the state yourself, for a case the router cannot tell: `[current]="true"` gives `aria-current="page"` and `[active]="true"` gives `aria-current="true"`. Either set to `false` switches the router's answer off for that state. Left unset, the router decides.
 
 ## Menu button on narrow screens
 
@@ -66,7 +85,10 @@ The component runs this behaviour itself. Its button has no `govuk-js-service-na
 
 ### GovUKServiceNavigationItemDirective Inputs
 
-| Name    | Type                | Required | Description                                                                           |
-| ------- | ------------------- | -------- | ------------------------------------------------------------------------------------- |
-| `label` | `string`            | Yes      | The text label for the navigation item                                                |
-| `link`  | `string` or `any[]` | No       | The route to navigate to when the item is clicked. Compatible with Angular RouterLink |
+| Name      | Type                | Required | Description                                                                                                           |
+| --------- | ------------------- | -------- | --------------------------------------------------------------------------------------------------------------------- |
+| `label`   | `string`            | Yes      | The text label for the navigation item                                                                                |
+| `link`    | `string` or `any[]` | No       | The route to navigate to when the item is clicked. Compatible with Angular RouterLink                                 |
+| `section` | `string` or `any[]` | No       | Where the item's section starts. The item is the current section at that address and below it (`aria-current="true"`) |
+| `current` | `boolean`           | No       | Forces the current-page state (`aria-current="page"`) on or off. Unset: on at the item's `link`                       |
+| `active`  | `boolean`           | No       | Forces the current-section state (`aria-current="true"`) on or off. Unset: on at or below `section`                   |

@@ -21,19 +21,24 @@
           [hidden]="listHidden()"
         >
           @for (item of items(); track $index) {
+            @let state = stateOf(item);
             <li
               class="govuk-service-navigation__item"
-              routerLinkActive="govuk-service-navigation__item--active"
-              [routerLinkActiveOptions]="{ exact: true }"
-              #rla="routerLinkActive"
+              [class.govuk-service-navigation__item--active]="state !== null"
             >
               <a
                 class="govuk-service-navigation__link"
-                [attr.aria-current]="rla.isActive ? true : null"
+                [attr.aria-current]="
+                  state === 'page'
+                    ? 'page'
+                    : state === 'section'
+                      ? 'true'
+                      : null
+                "
                 [routerLink]="item.link()"
                 (click)="closeMenu()"
               >
-                @if (rla.isActive) {
+                @if (state !== null) {
                   <strong class="govuk-service-navigation__active-fallback">{{
                     item.label()
                   }}</strong>
