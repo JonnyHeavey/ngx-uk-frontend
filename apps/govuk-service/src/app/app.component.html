@@ -23,10 +23,13 @@
 <ngx-govuk-header logoLink="/" [appName]="serviceName" appLink="/" />
 
 <ngx-govuk-service-navigation>
-  <ngx-govuk-service-navigation-item label="Apply" link="/" />
+  <!-- Apply owns the start page and every page of the application, the confirmation included. -->
+  <ngx-govuk-service-navigation-item label="Apply" link="/" section="/apply" />
+  <!-- Your applications owns the list, one application and its withdraw page. -->
   <ngx-govuk-service-navigation-item
     label="Your applications"
     link="/applications"
+    section="/applications"
   />
   <ngx-govuk-service-navigation-item label="Guidance" link="/guidance" />
 </ngx-govuk-service-navigation>
