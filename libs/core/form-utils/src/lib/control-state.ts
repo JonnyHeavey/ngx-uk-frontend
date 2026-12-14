@@ -29,8 +29,8 @@ export interface ControlState {
  * `injectNgControl()`:
  * `readonly controlState = injectControlState(this.ngControl);`
  *
- * It starts watching the control's `events` at the component's first change
- * detection, when Angular forms has bound the control for every binding kind,
+ * It starts watching the control's `events` and `valueChanges` at the
+ * component's first change detection, when Angular forms has bound the control for every binding kind,
  * and stops when the component is destroyed. If the binding later swaps in a
  * different control, the signals do not follow that control's events.
  */
