@@ -21,10 +21,10 @@ import { GovUKServiceNavigationItemDirective } from './item/navigation-item.dire
 /** The GOV.UK Frontend tablet breakpoint, used when the stylesheet does not set it. */
 const DEFAULT_TABLET_BREAKPOINT = '40.0625rem';
 
-/** An item is the current page at its own address: the path and query match. */
+/** An item is the current page at its own path, whatever the query string says (a page of results is still the page). */
 const PAGE_MATCH: IsActiveMatchOptions = {
   paths: 'exact',
-  queryParams: 'exact',
+  queryParams: 'ignored',
   fragment: 'ignored',
   matrixParams: 'ignored',
 };

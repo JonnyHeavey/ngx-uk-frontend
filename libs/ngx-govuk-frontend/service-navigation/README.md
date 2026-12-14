@@ -48,7 +48,7 @@ import { RouterModule } from '@angular/router';
 </ngx-govuk-service-navigation>
 ```
 
-When the router is at an item's `link`, the item is the current page. Its list item gets `govuk-service-navigation__item--active`, its link gets `aria-current="page"`, and its text sits in the `<strong class="govuk-service-navigation__active-fallback">` the GOV.UK markup uses for people who override colours. The query string must match too; the fragment is ignored.
+When the router is at an item's `link`, the item is the current page. Its list item gets `govuk-service-navigation__item--active`, its link gets `aria-current="page"`, and its text sits in the `<strong class="govuk-service-navigation__active-fallback">` the GOV.UK markup uses for people who override colours. The query string and fragment do not matter: `/applications?page=2` is still the `/applications` page.
 
 ### The current section
 

@@ -271,6 +271,11 @@ describe('GovUKServiceNavigationComponent', () => {
       ).toBe('Guidance');
     });
 
+    it('keeps the item as the current page when the address has a query string', async () => {
+      await visit('/guidance?page=2');
+      expect(linkFor('Guidance').getAttribute('aria-current')).toBe('page');
+    });
+
     it('marks no other item', async () => {
       await visit('/guidance');
       for (const text of ['Home', 'Apply']) {
