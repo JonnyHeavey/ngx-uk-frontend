@@ -262,6 +262,20 @@ describe('GovUKServiceNavigationComponent', () => {
       expect(toggle(fixture)?.getAttribute('aria-expanded')).toBe('false');
     });
 
+    it('closes the open menu when the item for the current address is followed', async () => {
+      await TestBed.inject(Router).navigateByUrl('/item2');
+      toggle(fixture)?.click();
+      fixture.detectChanges();
+      expect(toggle(fixture)?.getAttribute('aria-expanded')).toBe('true');
+
+      links(fixture)[1].click();
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      expect(toggle(fixture)?.getAttribute('aria-expanded')).toBe('false');
+      expect(list(fixture).hidden).toBe(true);
+    });
+
     it('asks for the GOV.UK tablet breakpoint', () => {
       expect(screen.queries).toEqual(['(min-width: 40.0625rem)']);
     });

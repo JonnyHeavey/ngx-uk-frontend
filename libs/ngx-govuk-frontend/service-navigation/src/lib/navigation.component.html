@@ -31,6 +31,7 @@
                 class="govuk-service-navigation__link"
                 [attr.aria-current]="rla.isActive ? true : null"
                 [routerLink]="item.link()"
+                (click)="closeMenu()"
               >
                 @if (rla.isActive) {
                   <strong class="govuk-service-navigation__active-fallback">{{

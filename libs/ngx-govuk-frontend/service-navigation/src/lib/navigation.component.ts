@@ -80,6 +80,14 @@ export class GovUKServiceNavigationComponent {
     this.menuOpen.update((open) => !open);
   }
 
+  /**
+   * Closes the menu. Following the item for the current address sends the
+   * router no `NavigationEnd`, so the item link closes it directly.
+   */
+  protected closeMenu(): void {
+    this.menuOpen.set(false);
+  }
+
   private watchScreenWidth(): void {
     const view = this.document.defaultView;
     if (typeof view?.matchMedia !== 'function') {
