@@ -1,13 +1,40 @@
-<button
-  class="govuk-button"
-  [class]="{
-    'govuk-button--secondary': color() === 'secondary',
-    'govuk-button--warning': color() === 'warning',
-    'govuk-button--inverse': color() === 'inverse',
-    'govuk-button--start': start(),
-  }"
-  [disabled]="disabled()"
->
+@if (routerLink() !== undefined) {
+  <a
+    role="button"
+    draggable="false"
+    data-module="govuk-button"
+    class="govuk-button"
+    [class]="classes()"
+    [routerLink]="routerLink()"
+    (keydown.space)="activateWithSpace($event)"
+  >
+    <ng-container [ngTemplateOutlet]="content" />
+  </a>
+} @else if (href() !== undefined) {
+  <a
+    role="button"
+    draggable="false"
+    data-module="govuk-button"
+    class="govuk-button"
+    [class]="classes()"
+    [attr.href]="href()"
+    (keydown.space)="activateWithSpace($event)"
+  >
+    <ng-container [ngTemplateOutlet]="content" />
+  </a>
+} @else {
+  <button
+    data-module="govuk-button"
+    class="govuk-button"
+    [class]="classes()"
+    [attr.type]="type()"
+    [disabled]="disabled()"
+  >
+    <ng-container [ngTemplateOutlet]="content" />
+  </button>
+}
+
+<ng-template #content>
   <ng-content></ng-content>
   @if (start()) {
     <svg
@@ -22,4 +49,4 @@
       <path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z" />
     </svg>
   }
-</button>
+</ng-template>

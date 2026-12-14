@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Router, provideRouter } from '@angular/router';
 import { expectNoAxeViolations } from '../../../../src/testing/axe';
 import { GovUKButtonComponent } from './button.component';
 
@@ -10,6 +11,7 @@ describe('ButtonComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [GovUKButtonComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(GovUKButtonComponent);
@@ -103,6 +105,128 @@ describe('ButtonComponent', () => {
     );
     expect(iconElement).toBeFalsy();
   });
+
+  describe('type', () => {
+    it('submits by default, as the reference macro does', () => {
+      const buttonElement: HTMLButtonElement =
+        fixture.nativeElement.querySelector('button');
+      expect(buttonElement.getAttribute('type')).toBe('submit');
+    });
+
+    it.each(['button', 'reset'] as const)('renders type="%s"', (type) => {
+      fixture.componentRef.setInput('type', type);
+      fixture.detectChanges();
+      const buttonElement: HTMLButtonElement =
+        fixture.nativeElement.querySelector('button');
+      expect(buttonElement.getAttribute('type')).toBe(type);
+    });
+
+    it('carries the govuk-button module marker', () => {
+      const buttonElement: HTMLButtonElement =
+        fixture.nativeElement.querySelector('button');
+      expect(buttonElement.getAttribute('data-module')).toBe('govuk-button');
+    });
+  });
+
+  describe('as a link', () => {
+    const link = (): HTMLAnchorElement =>
+      fixture.nativeElement.querySelector('a');
+
+    it('renders a button, not a link, without href or routerLink', () => {
+      expect(link()).toBeNull();
+    });
+
+    it('renders the reference link markup for an href', () => {
+      fixture.componentRef.setInput('href', '/apply');
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.querySelector('button')).toBeNull();
+      expect(link().getAttribute('href')).toBe('/apply');
+      expect(link().getAttribute('role')).toBe('button');
+      expect(link().getAttribute('draggable')).toBe('false');
+      expect(link().getAttribute('data-module')).toBe('govuk-button');
+      expect(link().classList).toContain('govuk-button');
+      expect(link().hasAttribute('type')).toBe(false);
+    });
+
+    it('applies colour modifiers to the link', () => {
+      fixture.componentRef.setInput('href', '/apply');
+      fixture.componentRef.setInput('color', 'secondary');
+      fixture.detectChanges();
+
+      expect(link().classList).toContain('govuk-button--secondary');
+    });
+
+    it('renders the start modifier and arrow icon on a start link', () => {
+      fixture.componentRef.setInput('href', '/apply');
+      fixture.componentRef.setInput('start', true);
+      fixture.detectChanges();
+
+      expect(link().classList).toContain('govuk-button--start');
+      const icon = link().querySelector('svg.govuk-button__start-icon');
+      expect(icon?.getAttribute('aria-hidden')).toBe('true');
+      expect(icon?.getAttribute('focusable')).toBe('false');
+    });
+
+    it('omits the arrow icon on a link that is not a start button', () => {
+      fixture.componentRef.setInput('href', '/apply');
+      fixture.detectChanges();
+
+      expect(link().querySelector('svg')).toBeNull();
+    });
+
+    it('renders the router href for a routerLink', () => {
+      fixture.componentRef.setInput('routerLink', '/apply');
+      fixture.detectChanges();
+
+      expect(link().getAttribute('href')).toBe('/apply');
+      expect(link().getAttribute('role')).toBe('button');
+    });
+
+    it('navigates in the app when a routerLink is clicked', async () => {
+      const router = TestBed.inject(Router);
+      const navigate = jest
+        .spyOn(router, 'navigateByUrl')
+        .mockResolvedValue(true);
+      fixture.componentRef.setInput('routerLink', '/apply');
+      fixture.detectChanges();
+
+      link().click();
+
+      expect(navigate).toHaveBeenCalledTimes(1);
+      expect(navigate.mock.calls[0][0].toString()).toBe('/apply');
+    });
+
+    it('activates on Space, as the reference button module does', () => {
+      fixture.componentRef.setInput('href', '#start');
+      fixture.detectChanges();
+      const clicked = jest.fn((event: Event) => event.preventDefault());
+      link().addEventListener('click', clicked);
+
+      const event = new KeyboardEvent('keydown', {
+        key: ' ',
+        bubbles: true,
+        cancelable: true,
+      });
+      link().dispatchEvent(event);
+
+      expect(clicked).toHaveBeenCalledTimes(1);
+      expect(event.defaultPrevented).toBe(true);
+    });
+
+    it('does not click on other keys', () => {
+      fixture.componentRef.setInput('href', '#start');
+      fixture.detectChanges();
+      const clicked = jest.fn((event: Event) => event.preventDefault());
+      link().addEventListener('click', clicked);
+
+      link().dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'a', bubbles: true }),
+      );
+
+      expect(clicked).not.toHaveBeenCalled();
+    });
+  });
 });
 
 @Component({
@@ -113,6 +237,10 @@ describe('ButtonComponent', () => {
     <ngx-govuk-button color="warning">Delete</ngx-govuk-button>
     <ngx-govuk-button [start]="true">Start now</ngx-govuk-button>
     <ngx-govuk-button [disabled]="true">Unavailable</ngx-govuk-button>
+    <ngx-govuk-button href="/apply" [start]="true">Start now</ngx-govuk-button>
+    <ngx-govuk-button routerLink="/apply" color="secondary">
+      Back to tasks
+    </ngx-govuk-button>
   `,
   imports: [GovUKButtonComponent],
 })
@@ -122,6 +250,7 @@ describe('GovUKButtonComponent accessibility', () => {
   it('has no axe violations', async () => {
     await TestBed.configureTestingModule({
       imports: [AccessibleHostComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
     const fixture = TestBed.createComponent(AccessibleHostComponent);
     fixture.detectChanges();

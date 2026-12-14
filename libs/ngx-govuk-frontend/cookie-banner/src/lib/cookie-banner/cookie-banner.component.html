@@ -22,10 +22,10 @@
     </div>
 
     <ngx-govuk-button-group>
-      <ngx-govuk-button (click)="accept.emit()"
+      <ngx-govuk-button type="button" (click)="accept.emit()"
         >Accept analytics cookies</ngx-govuk-button
       >
-      <ngx-govuk-button (click)="reject.emit()"
+      <ngx-govuk-button type="button" (click)="reject.emit()"
         >Reject analytics cookies</ngx-govuk-button
       >
       <a class="govuk-link" [href]="viewHref()" (click)="view.emit()"

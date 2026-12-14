@@ -80,6 +80,16 @@ describe('CookieBannerComponent', () => {
       }
     });
 
+    it('gives the buttons type="button" so they never submit an enclosing form', () => {
+      const buttons: HTMLButtonElement[] = Array.from(
+        fixture.nativeElement.querySelectorAll('button'),
+      );
+      expect(buttons).toHaveLength(2);
+      for (const button of buttons) {
+        expect(button.getAttribute('type')).toBe('button');
+      }
+    });
+
     it('keeps every action in the tab order', () => {
       for (const action of actions()) {
         expect(action.tabIndex).toBeGreaterThanOrEqual(0);

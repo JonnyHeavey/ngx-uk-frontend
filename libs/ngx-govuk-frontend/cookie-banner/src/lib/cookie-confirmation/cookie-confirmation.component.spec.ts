@@ -39,6 +39,12 @@ describe('CookieConfirmationComponent', () => {
     expect(bannerElement.getAttribute('role')).toBe('region');
   });
 
+  it('gives the hide button type="button" so it never submits an enclosing form', () => {
+    const button: HTMLButtonElement =
+      fixture.nativeElement.querySelector('button');
+    expect(button.getAttribute('type')).toBe('button');
+  });
+
   describe('region name', () => {
     const region = (): HTMLElement =>
       fixture.nativeElement.querySelector('[role="region"]');

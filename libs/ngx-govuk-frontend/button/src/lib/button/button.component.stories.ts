@@ -126,6 +126,23 @@ export const StartButton: Story = {
   },
 };
 
+export const StartLink: Story = {
+  render: Template,
+  args: {
+    color: 'primary' as GovUKButtonColorType,
+    start: true,
+    href: '#start',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A start button as a link, which is how the GOV.UK Design System shows it. Use href, or routerLink to navigate inside the app.',
+      },
+    },
+  },
+};
+
 export const DisabledStartButton: Story = {
   render: Template,
   args: {
