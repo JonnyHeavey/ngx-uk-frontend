@@ -62,14 +62,14 @@ export class ExampleComponent {}
 
 ### Inputs
 
-| Name       | Type                                      | Default     | Description                                                           |
-| ---------- | ----------------------------------------- | ----------- | --------------------------------------------------------------------- |
-| `color`    | `GovUKButtonColorType`                    | `'primary'` | The color variant. See Available colors.                              |
-| `start`    | `boolean`                                 | `false`     | Makes a start button. See Start button.                               |
-| `disabled` | `boolean`                                 | `false`     | Disables the button. Does not apply to a link.                        |
-| `type`     | `'submit' \| 'button' \| 'reset'`         | `'submit'`  | The `type` of the button. Ignored when the button is a link.          |
-| `href`     | `string`                                  | none        | Renders the button as a link to this URL. See Links.                  |
-| `link`     | `string \| readonly unknown[] \| UrlTree` | none        | Renders the button as a link that uses the Angular router. See Links. |
+| Name       | Type                                      | Default     | Description                                                                                       |
+| ---------- | ----------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------- |
+| `color`    | `GovUKButtonColorType`                    | `'primary'` | The color variant. See Available colors.                                                          |
+| `start`    | `boolean`                                 | `false`     | Makes a start button. See Start button.                                                           |
+| `disabled` | `boolean`                                 | `false`     | Disables the button. Does not apply to a link.                                                    |
+| `type`     | `'submit' \| 'button' \| 'reset'`         | `'submit'`  | The `type` of the button. Ignored when the button is a link.                                      |
+| `href`     | `string`                                  | none        | Renders the button as a link to this URL. See Links.                                              |
+| `link`     | `string \| readonly unknown[] \| UrlTree` | none        | Renders the button as a link that uses the Angular router; `null` or empty means none. See Links. |
 
 ### Button type
 

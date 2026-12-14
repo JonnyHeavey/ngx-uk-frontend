@@ -183,6 +183,38 @@ describe('ButtonComponent', () => {
       expect(link().getAttribute('role')).toBe('button');
     });
 
+    it('treats a null link as unset and renders the href link', () => {
+      fixture.componentRef.setInput('link', null);
+      fixture.componentRef.setInput('href', '/apply');
+      fixture.detectChanges();
+
+      expect(link().getAttribute('href')).toBe('/apply');
+    });
+
+    it('treats a null link as unset and renders a button without href', () => {
+      fixture.componentRef.setInput('link', null);
+      fixture.detectChanges();
+
+      expect(link()).toBeNull();
+      expect(fixture.nativeElement.querySelector('button')).not.toBeNull();
+    });
+
+    it('treats an empty link as unset, as the sibling components do', () => {
+      fixture.componentRef.setInput('link', '');
+      fixture.componentRef.setInput('href', '/apply');
+      fixture.detectChanges();
+
+      expect(link().getAttribute('href')).toBe('/apply');
+    });
+
+    it('lets link win over href when both are set', () => {
+      fixture.componentRef.setInput('link', '/in-app');
+      fixture.componentRef.setInput('href', '/apply');
+      fixture.detectChanges();
+
+      expect(link().getAttribute('href')).toBe('/in-app');
+    });
+
     it('navigates in the app when a link is clicked', async () => {
       const router = TestBed.inject(Router);
       const navigate = jest
