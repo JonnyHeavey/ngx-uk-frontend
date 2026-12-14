@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `day_pattern`, `month_pattern` and `year_pattern` become `invalidDay`, `invalidMonth` and `invalidYear`.
   - `{ dateTooEarly: true, minDate }` becomes `dateTooEarly: { min }`, and `{ dateTooLate: true, maxDate }` becomes `dateTooLate: { max }`.
   - New keys: `missingDay`, `missingMonth`, `missingYear` and `invalidDate`.
-- **Date input touched state.** Typing does not mark the control touched. Leaving the date input marks it touched. The fields carry no `aria-describedby`: put the date input in an `ngx-govuk-fieldset` with `role="group"`, whose `<fieldset>` names the hint and the error message.
+- **Date input touched state.** Typing does not mark the control touched. Leaving the date input marks it touched.
 - **File upload value.** The component did not write to its bound control. The control holds the chosen `File`, or `null` when no file is chosen, and a reset clears the native input.
 - **Removed inputs.**
   - `autocomplete` from `ngx-govuk-checkbox`, `ngx-govuk-radio-group`, `ngx-govuk-file-upload` and `ngx-govuk-date-input`. It set nothing. Remove the binding.
