@@ -6,6 +6,12 @@ test.describe('Skip link on a page other than the start page', () => {
     expectNoAxeViolations,
   }) => {
     await page.goto('/no-such-page');
+    // With the cookie banner showing it comes before the skip link, so answer
+    // it and reload: the stored choice leaves the skip link first.
+    await page
+      .getByRole('button', { name: 'Reject analytics cookies' })
+      .click();
+    await page.reload();
     const heading = page.getByRole('heading', {
       level: 1,
       name: 'Page not found',

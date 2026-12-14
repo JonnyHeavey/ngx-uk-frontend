@@ -17,7 +17,41 @@ test.describe('Start page', () => {
     await expect(page.locator('h1')).toHaveCount(1);
   });
 
-  test('puts the skip link first in the tab order', async ({ page }) => {
+  test('puts the cookie banner before the skip link in the tab order', async ({
+    page,
+  }) => {
+    await page.keyboard.press('Tab');
+    await expect(
+      page.getByRole('button', { name: 'Accept analytics cookies' }),
+    ).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(
+      page.getByRole('button', { name: 'Reject analytics cookies' }),
+    ).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(
+      page.getByRole('link', { name: 'View cookies' }),
+    ).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(
+      page.getByRole('link', { name: 'Skip to main content' }),
+    ).toBeFocused();
+  });
+
+  test('puts the skip link first in the tab order once a cookie choice is stored', async ({
+    page,
+  }) => {
+    await page
+      .getByRole('button', { name: 'Reject analytics cookies' })
+      .click();
+    await page.reload();
+    await expect(
+      page.getByRole('heading', {
+        level: 1,
+        name: 'Apply for a beekeeping licence',
+      }),
+    ).toBeVisible();
+
     await page.keyboard.press('Tab');
 
     await expect(

@@ -19,7 +19,25 @@ type ServiceFixtures = {
 export const test = base.extend<ServiceFixtures>({
   expectNoAxeViolations: async ({ page }, use) => {
     await use(async () => {
-      const { violations } = await new AxeBuilder({ page }).analyze();
+      const { violations: found } = await new AxeBuilder({ page }).analyze();
+      // The GOV.UK page template puts the cookie banner before the skip link,
+      // so while the banner shows axe no longer treats the skip link as the
+      // first focusable element and reports it as content outside a landmark.
+      // Only that one node is let through, and only with the banner showing.
+      const bannerShowing = await page.locator('.govuk-cookie-banner').count();
+      const violations = found
+        .map((violation) => ({
+          ...violation,
+          nodes: violation.nodes.filter(
+            (node) =>
+              !(
+                bannerShowing > 0 &&
+                violation.id === 'region' &&
+                node.target.join(' ') === 'ngx-govuk-skip-link'
+              ),
+          ),
+        }))
+        .filter((violation) => violation.nodes.length > 0);
       const summary = violations.map(
         (violation) =>
           `${violation.id}: ${violation.help} (${violation.nodes

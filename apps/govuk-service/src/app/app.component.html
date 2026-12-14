@@ -1,7 +1,4 @@
-<ngx-govuk-skip-link href="#main-content"
-  >Skip to main content</ngx-govuk-skip-link
->
-
+<!-- The cookie banner comes before the skip link, as the GOV.UK page template directs. -->
 @let choice = cookieChoice();
 @if (choice === null) {
   <ngx-govuk-cookie-banner
@@ -18,6 +15,10 @@
     (hide)="hideCookieConfirmation()"
   />
 }
+
+<ngx-govuk-skip-link href="#main-content"
+  >Skip to main content</ngx-govuk-skip-link
+>
 
 <ngx-govuk-header logoLink="/" [appName]="serviceName" appLink="/" />
 
