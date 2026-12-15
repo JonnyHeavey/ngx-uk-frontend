@@ -1,0 +1,90 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Library to release
+        type: choice
+        required: true
+        options:
+          - core
+          - ngx-govuk-frontend
+          - ngx-govscot-frontend
+      version:
+        description: Explicit version such as 4.0.0, or major, minor or patch
+        type: string
+        required: true
+      dry-run:
+        description: Show what the release would do and publish nothing
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      # A release never depends on the remote cache or on Nx Cloud agents.
+      NX_NO_CLOUD: true
+      PROJECT: ${{ inputs.project }}
+      VERSION: ${{ inputs.version }}
+      DRY_RUN_FLAG: ${{ inputs.dry-run && '--dry-run' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # npm trusted publishing needs the registry-url that setup-node writes,
+      # and no token: the OIDC exchange replaces NODE_AUTH_TOKEN.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      - name: Require an npm that supports trusted publishing
+        run: |
+          npm_version="$(npm --version)"
+          if [ "$(printf '%s\n%s\n' 11.5.1 "$npm_version" | sort -V | head -n1)" != "11.5.1" ]; then
+            echo "::error::npm $npm_version is too old for trusted publishing; it needs 11.5.1 or newer. Use a Node version that bundles it."
+            exit 1
+          fi
+
+      - run: npm ci
+
+      # Fails a wrong request in seconds, before the slow gates.
+      - name: Check the release request
+        id: preflight
+        run: node tools/release/preflight.mjs
+
+      - run: npm run format:check
+      - run: npx nx run-many -t lint test build
+
+      - name: Set the git author for the release commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Version, release commit, tag and GitHub release
+        if: steps.preflight.outputs.already_versioned != 'true'
+        env:
+          RELEASE_VERSION: ${{ steps.preflight.outputs.version }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx nx release "$RELEASE_VERSION" --projects="$PROJECT" --skip-publish $DRY_RUN_FLAG
+
+      # nx release publish does not run the build, and the cache is skipped so
+      # the published package is built fresh.
+      - name: Build the package (a dry run builds the old version)
+        run: npx nx run "$PROJECT:build" --skip-nx-cache
+
+      - name: Publish to npm (a dry run shows the old version)
+        run: npx nx release publish --projects="$PROJECT" $DRY_RUN_FLAG
