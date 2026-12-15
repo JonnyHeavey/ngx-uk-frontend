@@ -94,6 +94,8 @@ npx nx test ngx-govuk-frontend
 
 We welcome contributions to any of the libraries in this repository. Please see the individual library READMEs for specific contribution guidelines.
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to set up, run the checks, write commit messages and release.
+
 General contribution guidelines:
 
 1. Check existing issues or create a new one
