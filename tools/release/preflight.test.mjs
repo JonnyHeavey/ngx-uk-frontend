@@ -239,7 +239,7 @@ describe('resuming a failed release', () => {
     const root = tagged();
     writeJson(root, 'libs/core/package.json', {
       name: 'core',
-      version: '2.0.0',
+      version: '2.0.1',
     });
     writeFileSync(join(root, 'README.md'), 'unrelated change');
     git(root, 'add', '-A');
@@ -251,7 +251,12 @@ describe('resuming a failed release', () => {
   });
 
   it('skips the changelog check on a resume', () => {
-    const root = tagged();
+    const root = createRepo({
+      changelogs: {
+        'ngx-govuk-frontend': '## [3.0.0] - Unreleased\n',
+      },
+    });
+    git(root, 'tag', 'ngx-govuk-frontend@3.0.0');
     const result = preflight(root, 'ngx-govuk-frontend', '3.0.0');
     assert.equal(result.already_versioned, true);
   });

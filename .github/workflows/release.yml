@@ -83,7 +83,12 @@ jobs:
         env:
           RELEASE_VERSION: ${{ steps.preflight.outputs.version }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx nx release "$RELEASE_VERSION" --projects="$PROJECT" --skip-publish $DRY_RUN_FLAG
+        run: |
+          if [ -z "$RELEASE_VERSION" ]; then
+            echo "::error::The preflight resolved no version, so nothing is versioned."
+            exit 1
+          fi
+          npx nx release "$RELEASE_VERSION" --projects="$PROJECT" --skip-publish $DRY_RUN_FLAG
 
       # nx release publish does not run the build, and the cache is skipped so
       # the published package is built fresh.
