@@ -33,6 +33,7 @@
     },
     "package": {
       "executor": "@nx/angular:ng-packagr-lite",
+      "dependsOn": [],
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
       "defaultConfiguration": "production",
       "options": {

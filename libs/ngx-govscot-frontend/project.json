@@ -41,6 +41,7 @@
     },
     "package": {
       "executor": "@nx/angular:package",
+      "dependsOn": [],
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
       "defaultConfiguration": "production",
       "options": {
