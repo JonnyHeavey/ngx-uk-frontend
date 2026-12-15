@@ -14,15 +14,21 @@
       "defaultConfiguration": "production",
       "options": {
         "parallel": false,
-        "commands": [
-          "nx run ngx-govuk-frontend:package:{args.configuration}",
-          "cp LICENSE dist/libs/ngx-govuk-frontend/"
-        ],
         "cwd": "{workspaceRoot}"
       },
       "configurations": {
-        "production": {},
-        "development": {}
+        "production": {
+          "commands": [
+            "nx run ngx-govuk-frontend:package:production",
+            "cp LICENSE dist/libs/ngx-govuk-frontend/"
+          ]
+        },
+        "development": {
+          "commands": [
+            "nx run ngx-govuk-frontend:package:development",
+            "cp LICENSE dist/libs/ngx-govuk-frontend/"
+          ]
+        }
       }
     },
     "package": {

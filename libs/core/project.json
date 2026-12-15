@@ -14,15 +14,21 @@
       "defaultConfiguration": "production",
       "options": {
         "parallel": false,
-        "commands": [
-          "nx run core:package:{args.configuration}",
-          "cp LICENSE dist/libs/core/"
-        ],
         "cwd": "{workspaceRoot}"
       },
       "configurations": {
-        "production": {},
-        "development": {}
+        "production": {
+          "commands": [
+            "nx run core:package:production",
+            "cp LICENSE dist/libs/core/"
+          ]
+        },
+        "development": {
+          "commands": [
+            "nx run core:package:development",
+            "cp LICENSE dist/libs/core/"
+          ]
+        }
       }
     },
     "package": {

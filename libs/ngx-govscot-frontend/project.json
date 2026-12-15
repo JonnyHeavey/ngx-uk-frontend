@@ -22,15 +22,21 @@
       "defaultConfiguration": "production",
       "options": {
         "parallel": false,
-        "commands": [
-          "nx run ngx-govscot-frontend:package:{args.configuration}",
-          "cp LICENSE dist/libs/ngx-govscot-frontend/"
-        ],
         "cwd": "{workspaceRoot}"
       },
       "configurations": {
-        "production": {},
-        "development": {}
+        "production": {
+          "commands": [
+            "nx run ngx-govscot-frontend:package:production",
+            "cp LICENSE dist/libs/ngx-govscot-frontend/"
+          ]
+        },
+        "development": {
+          "commands": [
+            "nx run ngx-govscot-frontend:package:development",
+            "cp LICENSE dist/libs/ngx-govscot-frontend/"
+          ]
+        }
       }
     },
     "package": {
