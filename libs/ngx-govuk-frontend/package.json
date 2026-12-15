@@ -12,7 +12,8 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/JonnyHeavey/ngx-uk-frontend.git"
+    "url": "git+https://github.com/JonnyHeavey/ngx-uk-frontend.git",
+    "directory": "libs/ngx-govuk-frontend"
   },
   "peerDependencies": {
     "@ngx-uk-frontend/core": "^1.0.0",
@@ -23,5 +24,9 @@
     "@angular/cdk": "^22.0.0",
     "govuk-frontend": "^5.10.2"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "homepage": "https://jonnyheavey.github.io/ngx-uk-frontend",
+  "bugs": {
+    "url": "https://github.com/JonnyHeavey/ngx-uk-frontend/issues"
+  }
 }

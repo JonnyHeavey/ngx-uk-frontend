@@ -13,7 +13,8 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/JonnyHeavey/ngx-uk-frontend.git"
+    "url": "git+https://github.com/JonnyHeavey/ngx-uk-frontend.git",
+    "directory": "libs/ngx-govscot-frontend"
   },
   "peerDependencies": {
     "@ngx-uk-frontend/core": "^1.0.0",
@@ -24,5 +25,9 @@
     "@angular/cdk": "^22.0.0",
     "@scottish-government/design-system": "^3.0.1"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "homepage": "https://github.com/JonnyHeavey/ngx-uk-frontend/tree/main/libs/ngx-govscot-frontend#readme",
+  "bugs": {
+    "url": "https://github.com/JonnyHeavey/ngx-uk-frontend/issues"
+  }
 }

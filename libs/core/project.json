@@ -7,7 +7,33 @@
   "tags": ["core", "utilities", "internal"],
   "targets": {
     "build": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["production", "^production", "{workspaceRoot}/LICENSE"],
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "parallel": false,
+        "cwd": "{workspaceRoot}"
+      },
+      "configurations": {
+        "production": {
+          "commands": [
+            "nx run core:package:production",
+            "cp LICENSE dist/libs/core/"
+          ]
+        },
+        "development": {
+          "commands": [
+            "nx run core:package:development",
+            "cp LICENSE dist/libs/core/"
+          ]
+        }
+      }
+    },
+    "package": {
       "executor": "@nx/angular:ng-packagr-lite",
+      "dependsOn": [],
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
       "defaultConfiguration": "production",
       "options": {
