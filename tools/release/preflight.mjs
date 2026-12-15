@@ -71,8 +71,8 @@ function isAlreadyVersioned({
   );
 }
 
-// The resumed run builds and publishes HEAD, so HEAD must hold what the tag
-// holds. The root LICENSE is packaged with every library, so it counts too.
+// The resumed run builds and publishes HEAD, so the library's files at HEAD must
+// match the tag. The root LICENSE is packaged with every library, so it counts too.
 export function assertLibraryUnchangedSinceTag({ root, project, tag }) {
   try {
     execFileSync(

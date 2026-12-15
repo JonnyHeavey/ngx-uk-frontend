@@ -45,7 +45,8 @@ jobs:
 
       # npm trusted publishing needs the registry-url that setup-node writes,
       # and no token: the OIDC exchange replaces NODE_AUTH_TOKEN. No cache
-      # input: npm advises against caching in release builds, and setup-node@v4
+      # input: npm's trusted publishing guide says never to cache release
+      # builds (https://docs.npmjs.com/trusted-publishers), and setup-node@v4
       # caches only when `cache` is set.
       - uses: actions/setup-node@v4
         with:

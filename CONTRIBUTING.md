@@ -58,7 +58,7 @@ Only the maintainer releases. The release is a manual GitHub Actions workflow, `
 ### One-time setup
 
 - On npmjs.com, for each of the three packages, register a trusted publisher. Use GitHub Actions, user `JonnyHeavey`, repository `ngx-uk-frontend`, workflow filename `release.yml` (the filename only) and no environment. Allow the `npm publish` action. The repo holds no npm token or secret. See [trusted publishing](https://docs.npmjs.com/trusted-publishers).
-- npm does not validate the entry when you save it, and a new entry expires unless its first successful publish happens within two days. Register each package's entry shortly before that package's first release from the workflow. An entry for a package that you do not release within two days expires, and you must register it again.
+- npm does not validate the entry when you save it. Register each package's entry shortly before that package's first release from the workflow. An entry expires if its package has no successful publish within two days, and you must then register it again.
 - The workflow pushes the release commit and tag to `main` with the workflow token. `main` must accept direct pushes from GitHub Actions; a ruleset that requires pull requests on `main` would block the release.
 
 ### Release a library
@@ -84,7 +84,7 @@ Before the format, lint, test and build steps (the gates), `tools/release/prefli
 - The library's `CHANGELOG.md` has a dated heading for the version. A library with no `CHANGELOG.md` skips this check with a notice.
 - For a dependant, the peer range accepts the version in `libs/core/package.json`, and that core version is on npm.
 
-A run that resumes a failed release skips the greater-than, tag and changelog checks; see If a run fails after the tag.
+A run that resumes a failed release skips the greater-than, tag and changelog checks, and checks instead that the library is unchanged since the tag; see If a run fails after the tag.
 
 ### What a real run does
 
