@@ -44,22 +44,26 @@ jobs:
           fetch-depth: 0
 
       # npm trusted publishing needs the registry-url that setup-node writes,
-      # and no token: the OIDC exchange replaces NODE_AUTH_TOKEN.
+      # and no token: the OIDC exchange replaces NODE_AUTH_TOKEN. No cache
+      # input: npm advises against caching in release builds, and setup-node@v4
+      # caches only when `cache` is set.
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
           registry-url: https://registry.npmjs.org
 
       - name: Require an npm that supports trusted publishing
         run: |
           npm_version="$(npm --version)"
           if [ "$(printf '%s\n%s\n' 11.5.1 "$npm_version" | sort -V | head -n1)" != "11.5.1" ]; then
-            echo "::error::npm $npm_version is too old for trusted publishing; it needs 11.5.1 or newer. Use a Node version that bundles it."
+            echo "::error::npm $npm_version is too old for trusted publishing; it needs 11.5.1 or newer. Raise node-version in .github/workflows/release.yml to a Node release that bundles it."
             exit 1
           fi
 
       - run: npm ci
+
+      - name: Test the release preflight
+        run: node --test tools/release/*.test.mjs
 
       # Fails a wrong request in seconds, before the slow gates.
       - name: Check the release request
