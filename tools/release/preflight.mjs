@@ -53,8 +53,9 @@ function tagExists(tag) {
   return matches.trim() === tag;
 }
 
-// A run that versioned, tagged and pushed but failed before publishing leaves
-// the manifest at the explicit version and its tag in place.
+// A run that versioned, tagged and pushed but failed before publishing
+// leaves the manifest at the released version and its tag in place. The rerun
+// must name that version explicitly, because a keyword resolves past it.
 function isAlreadyVersioned({ project, requested, resolved, currentVersion }) {
   const isExplicit = !KEYWORDS.includes(requested);
   return (
@@ -64,13 +65,33 @@ function isAlreadyVersioned({ project, requested, resolved, currentVersion }) {
   );
 }
 
+// The resumed run builds and publishes HEAD, so HEAD must hold what the tag
+// holds. The root LICENSE is packaged with every library, so it counts too.
+function assertLibraryUnchangedSinceTag({ project, tag }) {
+  try {
+    execFileSync(
+      'git',
+      ['diff', '--quiet', tag, 'HEAD', '--', `libs/${project}`, 'LICENSE'],
+      { cwd: repoRoot, stdio: 'pipe' },
+    );
+  } catch (error) {
+    if (error.status !== 1) throw error;
+    throw new PreflightError(
+      `libs/${project} or LICENSE has changed since tag ${tag}, so a rerun would publish different code under the tagged version. Release a greater version instead.`,
+    );
+  }
+}
+
 function assertVersionCanBeReleased({
   project,
   resolved,
   currentVersion,
   alreadyVersioned,
 }) {
-  if (alreadyVersioned) return;
+  if (alreadyVersioned) {
+    assertLibraryUnchangedSinceTag({ project, tag: `${project}@${resolved}` });
+    return;
+  }
   if (!semver.gt(resolved, currentVersion)) {
     throw new PreflightError(
       `version ${resolved} is not greater than the current ${project} version ${currentVersion}.`,
