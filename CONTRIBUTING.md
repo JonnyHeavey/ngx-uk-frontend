@@ -90,7 +90,7 @@ A run that resumes a failed release skips the greater-than, tag and changelog ch
 
 1. Runs the tests of the release scripts, then the preflight checks.
 2. Runs the format check, then lint, test and build of every project.
-3. Dates the version's `Unreleased` changelog heading with the UTC date of the run. Then runs `nx release <version> --projects=<project> --skip-publish`. This writes the version to the library's `package.json`, commits it with the dated changelog, tags `<project>@<version>`, pushes to `main` and creates the GitHub Release.
+3. If the version's changelog heading reads `Unreleased`, dates it with the UTC date of the run. Then runs `nx release <version> --projects=<project> --skip-publish`. This writes the version to the library's `package.json`, commits that file and the dated changelog, tags `<project>@<version>`, pushes to `main` and creates the GitHub Release.
 4. Builds the library fresh.
 5. Runs `nx release publish`, which publishes `dist/libs/<project>` to npm with provenance, through trusted publishing.
 
@@ -112,7 +112,7 @@ The rerun does not create the GitHub Release. If the failed run did not create i
 
 ### What the workflow does not do
 
-- Write the changelog.
+- Write the changelog entries. It only dates the version's heading.
 - Update a dependant's `@ngx-uk-frontend/core` peer range.
 - Release, tag or publish a dependant when core is released.
 - Choose the version from the commits.
@@ -120,7 +120,15 @@ The rerun does not create the GitHub Release. If the failed run did not create i
 
 ### Local fallback
 
-The root scripts `release:core` and `release:govuk` run `nx release` and `nx release publish` from a machine after `npm login`. Nx asks for the version. They do not date the changelog, so date the heading by hand before you run one. They skip the preflight checks, the format, lint and test gates and the fresh build, and they publish without provenance. `ngx-govscot-frontend` has no local script.
+The root scripts `release:core` and `release:govuk` run `nx release` and `nx release publish` from a machine after `npm login`. Nx asks for the version. They do not date the changelog. Before you run one, run this command with the version that you will give Nx:
+
+```sh
+PROJECT=<project> RELEASE_VERSION=<version> node tools/release/stamp-changelog.mjs
+```
+
+The command dates an `Unreleased` heading and stages the changelog, so the release commit includes it.
+
+The root scripts skip the preflight checks, the format, lint and test gates and the fresh build, and they publish without provenance. `ngx-govscot-frontend` has no local script.
 
 ## Licence
 
