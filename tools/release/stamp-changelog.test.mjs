@@ -75,6 +75,12 @@ describe('stamping the changelog', () => {
     assert.equal(read(root), '## [2.1.0] - 2026-03-04\r\n\r\ntext\r\n');
   });
 
+  it('dates a heading that has trailing spaces after Unreleased', () => {
+    const root = createRepo('## [2.1.0] - Unreleased  \n');
+    stamp(root);
+    assert.equal(read(root), '## [2.1.0] - 2026-03-04  \n');
+  });
+
   it('changes only the heading of the released version', () => {
     const root = createRepo(
       '## [3.0.0] - Unreleased\n\n## [2.1.0] - Unreleased\n\n## [2x1.0] - Unreleased\n',
@@ -96,6 +102,14 @@ describe('stamping the changelog', () => {
   it('refuses a changelog with no entry for the version', () => {
     const root = createRepo('## [2.0.0] - Unreleased\n');
     assert.throws(() => stamp(root), /no "Unreleased" or dated heading/);
+    assert.equal(status(root), '');
+  });
+
+  it('refuses a heading with text after the status', () => {
+    const changelog = '## [2.1.0] - Unreleased (beta)\n';
+    const root = createRepo(changelog);
+    assert.throws(() => stamp(root), /no "Unreleased" or dated heading/);
+    assert.equal(read(root), changelog);
     assert.equal(status(root), '');
   });
 
