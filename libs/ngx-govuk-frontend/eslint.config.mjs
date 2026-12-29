@@ -41,11 +41,13 @@ export default [
     rules: {
       // Spec helpers under src/testing are not shipped, so their test-only packages are not peers.
       // govuk-frontend is a peer for its styles and assets, which no source file imports.
+      // The core peer range can name a core version that libs/core reaches only at the
+      // next core release, which this rule flags. The release preflight checks that range.
       '@nx/dependency-checks': [
         'warn',
         {
           ignoredFiles: ['{projectRoot}/src/testing/**'],
-          ignoredDependencies: ['govuk-frontend'],
+          ignoredDependencies: ['govuk-frontend', '@ngx-uk-frontend/core'],
         },
       ],
     },

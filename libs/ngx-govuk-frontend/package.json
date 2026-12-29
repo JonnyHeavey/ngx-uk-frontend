@@ -15,7 +15,7 @@
     "url": "https://github.com/JonnyHeavey/ngx-uk-frontend.git"
   },
   "peerDependencies": {
-    "@ngx-uk-frontend/core": "^1.0.0",
+    "@ngx-uk-frontend/core": "^2.0.0",
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
     "@angular/forms": "^22.0.0",
