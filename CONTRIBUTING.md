@@ -63,8 +63,8 @@ Only the maintainer releases. The release is a manual GitHub Actions workflow, `
 
 ### Release a library
 
-1. In a pull request, date the version's changelog heading, in the form `## [4.0.0] - 2026-12-20`, if the library has a changelog. If a dependant needs a newer core, edit its `@ngx-uk-frontend/core` peer range in `libs/<library>/package.json` in the same pull request.
-2. Merge the pull request.
+1. If the library has a changelog, check that it has the `Unreleased` heading for the version. If a dependant needs a newer core, edit its `@ngx-uk-frontend/core` peer range in `libs/<library>/package.json`.
+2. If step 1 needs a change, merge it to `main` through a pull request.
 3. In the Actions tab, run the Release workflow on `main`. On any other branch the job is skipped and does nothing. Set these inputs:
    - `project`: `core`, `ngx-govuk-frontend` or `ngx-govscot-frontend`.
    - `version`: an explicit `X.Y.Z` (optionally with a prerelease such as `4.0.0-rc.1`), or `major`, `minor` or `patch`. A keyword resolves from the version in the library's `package.json`.
@@ -81,20 +81,20 @@ Before the format, lint, test and build steps (the gates), `tools/release/prefli
 - `project` and `version` are valid.
 - The version is greater than the current one.
 - No tag `<project>@<version>` exists.
-- The library's `CHANGELOG.md` has a dated heading for the version. A library with no `CHANGELOG.md` skips this check with a notice.
+- The library's `CHANGELOG.md` has an `Unreleased` or dated heading for the version. A library with no `CHANGELOG.md` skips this check with a notice.
 - For a dependant, the peer range accepts the version in `libs/core/package.json`, and that core version is on npm.
 
 A run that resumes a failed release skips the greater-than, tag and changelog checks, and checks instead that the library is unchanged since the tag; see If a run fails after the tag.
 
 ### What a real run does
 
-1. Runs the preflight's own tests, then the preflight checks.
+1. Runs the tests of the release scripts, then the preflight checks.
 2. Runs the format check, then lint, test and build of every project.
-3. Runs `nx release <version> --projects=<project> --skip-publish`. This writes the version to the library's `package.json`, commits, tags `<project>@<version>`, pushes to `main` and creates the GitHub Release.
+3. Dates the version's `Unreleased` changelog heading with the UTC date of the run. Then runs `nx release <version> --projects=<project> --skip-publish`. This writes the version to the library's `package.json`, commits it with the dated changelog, tags `<project>@<version>`, pushes to `main` and creates the GitHub Release.
 4. Builds the library fresh.
 5. Runs `nx release publish`, which publishes `dist/libs/<project>` to npm with provenance, through trusted publishing.
 
-A dry run shows the version, commit, tag and GitHub Release notes that Nx would create. It writes nothing, so its build and publish steps report the old version.
+A dry run shows the version, commit, tag and GitHub Release notes that Nx would create, and logs the changelog heading that the run would write. It writes nothing, so its build and publish steps report the old version.
 
 Nx generates the GitHub Release notes from the Conventional Commits since the library's last `<project>@<version>` tag.
 
@@ -112,7 +112,7 @@ The rerun does not create the GitHub Release. If the failed run did not create i
 
 ### What the workflow does not do
 
-- Date or write the changelog.
+- Write the changelog.
 - Update a dependant's `@ngx-uk-frontend/core` peer range.
 - Release, tag or publish a dependant when core is released.
 - Choose the version from the commits.
@@ -120,7 +120,7 @@ The rerun does not create the GitHub Release. If the failed run did not create i
 
 ### Local fallback
 
-The root scripts `release:core` and `release:govuk` run `nx release` and `nx release publish` from a machine after `npm login`. Nx asks for the version. They skip the preflight checks, the format, lint and test gates and the fresh build, and they publish without provenance. `ngx-govscot-frontend` has no local script.
+The root scripts `release:core` and `release:govuk` run `nx release` and `nx release publish` from a machine after `npm login`. Nx asks for the version. They do not date the changelog, so date the heading by hand before you run one. They skip the preflight checks, the format, lint and test gates and the fresh build, and they publish without provenance. `ngx-govscot-frontend` has no local script.
 
 ## Licence
 
