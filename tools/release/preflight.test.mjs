@@ -154,17 +154,21 @@ describe('changelog check', () => {
     assert.deepEqual(result, { version: '2.1.0', already_versioned: false });
   });
 
-  it('rejects an Unreleased entry', () => {
+  it('accepts an Unreleased entry, which the release dates', () => {
+    assert.equal(release('## [2.1.0] - Unreleased\n').version, '2.1.0');
+  });
+
+  it('rejects a heading that is neither Unreleased nor dated', () => {
     assertRejects(
-      () => release('## [2.1.0] - Unreleased\n'),
-      /still says Unreleased/,
+      () => release('## [2.1.0] - soon\n'),
+      /no "Unreleased" or dated heading/,
     );
   });
 
   it('rejects a changelog without the version', () => {
     assertRejects(
       () => release('## [2.0.0] - 2025-01-02\n'),
-      /has no entry for this version/,
+      /no "Unreleased" or dated heading/,
     );
   });
 
@@ -177,7 +181,7 @@ describe('changelog check', () => {
     assert.equal(result.version, '2.1.0-rc.1');
     assertRejects(
       () => release('## [2.1.0-rcX1] - 2026-01-02\n', '2.1.0-rc.1'),
-      /has no entry/,
+      /no "Unreleased" or dated heading/,
     );
   });
 });

@@ -2,10 +2,11 @@
 // Input comes from env: PROJECT, VERSION; optional SKIP_REGISTRY_CHECK=true.
 // Output: version and already_versioned, to $GITHUB_OUTPUT when set, else stdout.
 import { execFileSync } from 'node:child_process';
-import { appendFileSync, existsSync, readFileSync } from 'node:fs';
+import { appendFileSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import semver from 'semver';
+import { readChangelogEntry } from './stamp-changelog.mjs';
 
 const defaultRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CORE_PACKAGE = '@ngx-uk-frontend/core';
@@ -115,32 +116,19 @@ export function assertVersionCanBeReleased({
   }
 }
 
-export function assertChangelogIsDated({ root, project, resolved }) {
-  const changelogPath = join(root, 'libs', project, 'CHANGELOG.md');
-  if (!existsSync(changelogPath)) {
+// An Unreleased heading is enough: the release dates it (stamp-changelog.mjs).
+export function assertChangelogHasEntry({ root, project, resolved }) {
+  const { status } = readChangelogEntry({ root, project, version: resolved });
+  if (status === 'no-changelog') {
     console.log(
       `::notice::libs/${project} has no CHANGELOG.md, so the changelog check is skipped.`,
     );
-    return;
   }
-  const changelog = readFileSync(changelogPath, 'utf8');
-  const escaped = resolved.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  if (
-    new RegExp(`^## \\[${escaped}\\] - \\d{4}-\\d{2}-\\d{2}\\s*$`, 'm').test(
-      changelog,
-    )
-  )
-    return;
-  const hasUnreleasedHeading = new RegExp(
-    `^## \\[${escaped}\\] - Unreleased`,
-    'm',
-  ).test(changelog);
-  const problem = hasUnreleasedHeading
-    ? 'still says Unreleased'
-    : 'has no entry for this version';
-  throw new PreflightError(
-    `libs/${project}/CHANGELOG.md ${problem}. Add or fix the heading "## [${resolved}] - YYYY-MM-DD" in a PR, merge it, then release.`,
-  );
+  if (status === 'no-entry') {
+    throw new PreflightError(
+      `libs/${project}/CHANGELOG.md has no "Unreleased" or dated heading for this version. Add the heading "## [${resolved}] - Unreleased" in a PR, merge it, then release.`,
+    );
+  }
 }
 
 export function assertPeerRangeAcceptsCore(root, project) {
@@ -219,7 +207,7 @@ export function runPreflight({
     alreadyVersioned,
   });
   // A resumed run passed the changelog check when it versioned the release.
-  if (!alreadyVersioned) assertChangelogIsDated({ root, project, resolved });
+  if (!alreadyVersioned) assertChangelogHasEntry({ root, project, resolved });
   if (DEPENDANT_PROJECTS.includes(project)) {
     assertPeerRangeAcceptsCore(root, project);
     if (!skipRegistryCheck) assertCoreIsPublished(root, lookUpCore);
