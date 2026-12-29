@@ -90,7 +90,7 @@ A run that resumes a failed release skips the greater-than, tag and changelog ch
 
 1. Runs the tests of the release scripts, then the preflight checks.
 2. Runs the format check, then lint, test and build of every project.
-3. If the version's changelog heading reads `Unreleased`, dates it with the UTC date of the run. Then runs `nx release <version> --projects=<project> --skip-publish`. This writes the version to the library's `package.json`, commits that file and the dated changelog, tags `<project>@<version>`, pushes to `main` and creates the GitHub Release.
+3. If the version's changelog heading reads `Unreleased`, dates it with the UTC date of the run. Then runs `nx release <version> --projects=<project> --skip-publish`. This writes the version to the library's `package.json`, commits that file, with the changelog if this step dated it, tags `<project>@<version>`, pushes to `main` and creates the GitHub Release.
 4. Builds the library fresh.
 5. Runs `nx release publish`, which publishes `dist/libs/<project>` to npm with provenance, through trusted publishing.
 
