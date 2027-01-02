@@ -4,14 +4,13 @@
     "emitDecoratorMetadata": true,
     "resolveJsonModule": true
   },
-  "exclude": [
-    "../**/*.spec.ts"
-  ],
+  "exclude": ["../**/*.spec.ts"],
   "include": [
     "../**/*.stories.ts",
     "../**/*.component.ts",
     "../**/*.stories.js",
     "*.js",
-    "*.ts"
-, "../radio/src/lib/radio-option.directive.ts"  ]
+    "*.ts",
+    "../radio/src/lib/radio-option.directive.ts"
+  ]
 }

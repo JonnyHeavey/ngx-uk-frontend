@@ -45,21 +45,26 @@ import {
 
 ```html
 <ngx-govuk-footer>
+  <ngx-govuk-footer-links>
+    <ngx-govuk-footer-link href="/accessibility">Accessibility statement</ngx-govuk-footer-link>
+    <ngx-govuk-footer-link href="/cookies">Cookies</ngx-govuk-footer-link>
+    <ngx-govuk-footer-link href="/privacy">Privacy policy</ngx-govuk-footer-link>
+    <ngx-govuk-footer-link href="https://www.gov.wales"><span lang="cy">Cymraeg</span></ngx-govuk-footer-link>
+  </ngx-govuk-footer-links>
   <ngx-govuk-footer-meta>
-    <h2 class="govuk-visually-hidden">Support links</h2>
-    <ngx-govuk-footer-links>
-      <ngx-govuk-footer-link href="/accessibility">Accessibility statement</ngx-govuk-footer-link>
-      <ngx-govuk-footer-link href="/cookies">Cookies</ngx-govuk-footer-link>
-      <ngx-govuk-footer-link href="/privacy">Privacy policy</ngx-govuk-footer-link>
-      <ngx-govuk-footer-link href="/terms-conditions">Terms and conditions</ngx-govuk-footer-link>
-    </ngx-govuk-footer-links>
-    <span class="govuk-footer__licence-description">
-      All content is available under the
-      <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated
-    </span>
+    Built by the
+    <a class="govuk-footer__link" href="https://www.gov.uk/government/organisations/government-digital-service">Government Digital Service</a>
   </ngx-govuk-footer-meta>
 </ngx-govuk-footer>
 ```
+
+The footer renders the Open Government Licence statement and the Crown copyright link itself.
+
+### Footer links
+
+`ngx-govuk-footer-links` renders each `ngx-govuk-footer-link` it holds as a `<li class="govuk-footer__inline-list-item">` in a `<ul class="govuk-footer__inline-list">`, with the link's text in a `govuk-footer__link` anchor, as the GOV.UK Design System does. `href` sets the anchor's address; without it the anchor has none.
+
+The `ngx-govuk-footer-link` element itself is not rendered, so attributes and directives you put on it, such as `lang` or `routerLink`, do not reach the page. Put markup such as `<span lang="cy">` inside it instead. `ngx-govuk-footer-navigation-item` works the same way.
 
 ### With navigation sections
 
@@ -85,3 +90,19 @@ import {
   </ngx-govuk-footer-meta>
 </ngx-govuk-footer>
 ```
+
+## API Reference
+
+### GovUKFooterLinkComponent and GovUKFooterNavigationItemComponent
+
+| Name   | Type     | Description             |
+| ------ | -------- | ----------------------- |
+| `href` | `string` | The address of the link |
+
+### GovUKFooterNavigationSectionComponent
+
+| Name      | Type     | Default  | Description                                                                                                |
+| --------- | -------- | -------- | ---------------------------------------------------------------------------------------------------------- |
+| `title`   | `string` | -        | Required. The heading of the section                                                                       |
+| `columns` | `number` | `1`      | The number of columns the links sit in. A value above 1 adds `govuk-footer__list--columns-{columns}`       |
+| `width`   | `string` | `'full'` | The width of the section in the grid, such as `one-half` or `two-thirds`: adds `govuk-grid-column-{width}` |

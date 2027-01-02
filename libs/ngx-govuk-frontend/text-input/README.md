@@ -27,56 +27,77 @@ import { ReactiveFormsModule } from '@angular/forms';
 
 ```html
 <form [formGroup]="form">
-  <div class="govuk-form-group">
-    <label class="govuk-label" for="first-name">First name</label>
-    <ngx-govuk-text-input formControlName="firstName" inputId="first-name"> </ngx-govuk-text-input>
-  </div>
+  <ngx-govuk-form-group label="First name" labelFor="first-name">
+    <ngx-govuk-text-input formControlName="firstName" inputId="first-name" />
+  </ngx-govuk-form-group>
 </form>
+```
+
+The text input also works with template-driven forms:
+
+```html
+<ngx-govuk-form-group label="First name" labelFor="first-name">
+  <ngx-govuk-text-input name="firstName" [(ngModel)]="firstName" inputId="first-name" />
+</ngx-govuk-form-group>
 ```
 
 ### With prefix and suffix
 
 ```html
-<div class="govuk-form-group">
-  <label class="govuk-label" for="cost">Cost per item</label>
-  <ngx-govuk-text-input formControlName="cost" inputId="cost" prefix="£" suffix="per item"> </ngx-govuk-text-input>
-</div>
+<ngx-govuk-form-group label="Cost per item" labelFor="cost">
+  <ngx-govuk-text-input formControlName="cost" inputId="cost" prefix="£" suffix="per item" />
+</ngx-govuk-form-group>
 ```
 
 ### With autocomplete
 
 ```html
-<div class="govuk-form-group">
-  <label class="govuk-label" for="email">Email address</label>
-  <ngx-govuk-text-input formControlName="email" inputId="email" autocomplete="email"> </ngx-govuk-text-input>
-</div>
+<ngx-govuk-form-group label="Email address" labelFor="email">
+  <ngx-govuk-text-input formControlName="email" inputId="email" autocomplete="email" />
+</ngx-govuk-form-group>
 ```
 
-### With error handling
+### With a hint and an error message
 
 ```html
-<div class="govuk-form-group" [class.govuk-form-group--error]="hasError()">
-  <label class="govuk-label" for="postcode">Postcode</label>
-  <div *ngIf="hasError()" class="govuk-error-message"><span class="govuk-visually-hidden">Error:</span> Enter a valid postcode</div>
-  <ngx-govuk-text-input formControlName="postcode" inputId="postcode" autocomplete="postal-code"> </ngx-govuk-text-input>
-</div>
+<ngx-govuk-form-group label="Postcode" labelFor="postcode" hint="For example, SW1A 2AA" [errorMessage]="postcodeError()">
+  <ngx-govuk-text-input formControlName="postcode" inputId="postcode" autocomplete="postal-code" />
+</ngx-govuk-form-group>
 ```
 
 ```typescript
-hasError(): boolean {
-  const control = this.form.get('postcode');
-  return control?.invalid && control?.touched;
+postcodeError(): string | undefined {
+  const control = this.form.controls.postcode;
+  return control.touched && control.invalid ? 'Enter a real postcode' : undefined;
 }
 ```
+
+## Error state and accessibility
+
+- The input shows the error class `govuk-input--error` and has `aria-invalid="true"` while the form group or fieldset around it shows an error message, or while its control is touched and invalid.
+- Inside a form group or fieldset, the input's `aria-describedby` names the hint of the nearest one and, while one shows, its error message. Outside both, the input has no `aria-describedby`.
+- The input reads its control's state as signals, so its error state updates in an application without Zone.js, for example after `form.markAllAsTouched()`.
 
 ## API Reference
 
 ### Inputs
 
-| Name           | Type     | Description                                                      |
-| -------------- | -------- | ---------------------------------------------------------------- |
-| `inputId`      | `string` | ID attribute for the input element                               |
-| `autocomplete` | `string` | HTML autocomplete attribute value                                |
-| `extraClasses` | `string` | Additional CSS classes to apply to the input element             |
-| `prefix`       | `string` | Text or symbol displayed before the input field (e.g., '£')      |
-| `suffix`       | `string` | Text or symbol displayed after the input field (e.g., 'per day') |
+| Name             | Type                                                                                       | Description                                                                                              |
+| ---------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| `inputId`        | `string`                                                                                   | ID attribute for the input element                                                                       |
+| `autocomplete`   | `string`                                                                                   | HTML autocomplete attribute value                                                                        |
+| `extraClasses`   | `string`                                                                                   | Additional CSS classes to apply to the input element                                                     |
+| `prefix`         | `string`                                                                                   | Text or symbol displayed before the input field (e.g., '£')                                              |
+| `suffix`         | `string`                                                                                   | Text or symbol displayed after the input field (e.g., 'per day')                                         |
+| `fixedWidth`     | `2 \| 3 \| 4 \| 5 \| 10 \| 20`                                                             | Fixed width in characters: adds `govuk-input--width-{fixedWidth}`                                        |
+| `width`          | `'full' \| 'three-quarters' \| 'two-thirds' \| 'one-half' \| 'one-third' \| 'one-quarter'` | Fluid width: adds `govuk-!-width-{width}`                                                                |
+| `type`           | `string`                                                                                   | The input's `type`. Default `'text'`                                                                     |
+| `inputmode`      | `string`                                                                                   | The input's `inputmode`                                                                                  |
+| `pattern`        | `string`                                                                                   | The input's `pattern`                                                                                    |
+| `spellcheck`     | `boolean`                                                                                  | `true` sets `spellcheck="true"`, `false` sets `spellcheck="false"`. Unset leaves the attribute off       |
+| `autocapitalize` | `string`                                                                                   | The input's `autocapitalize`                                                                             |
+| `placeholder`    | `string`                                                                                   | The input's `placeholder`                                                                                |
+| `maxlength`      | `number`                                                                                   | The input's `maxlength`                                                                                  |
+| `minlength`      | `number`                                                                                   | The input's `minlength`                                                                                  |
+| `readonly`       | `boolean`                                                                                  | Makes the input read-only                                                                                |
+| `disabled`       | `boolean`                                                                                  | Sets the input's `disabled` attribute. To disable the field in a form, disable the bound control instead |

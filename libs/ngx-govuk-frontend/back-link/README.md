@@ -16,7 +16,6 @@ import { GovUKBackLinkComponent } from 'ngx-govuk-frontend/back-link';
 
 @Component({
   selector: 'app-example',
-  standalone: true,
   imports: [GovUKBackLinkComponent],
   template: ` <ngx-govuk-back-link [link]="'/previous-page'">Back</ngx-govuk-back-link> `,
 })
@@ -34,3 +33,10 @@ export class ExampleComponent {}
   <ngx-govuk-back-link [link]="'/previous-page'" [inverse]="true">Back</ngx-govuk-back-link>
 </div>
 ```
+
+### Inputs
+
+| Name      | Type                       | Default | Description                                           |
+| --------- | -------------------------- | ------- | ----------------------------------------------------- |
+| `link`    | `RouterLink['routerLink']` | —       | Required. The router link the back link navigates to. |
+| `inverse` | `boolean`                  | `false` | Uses the inverse color scheme for dark backgrounds.   |

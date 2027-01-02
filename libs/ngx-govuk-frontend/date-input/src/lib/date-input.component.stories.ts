@@ -1,50 +1,76 @@
-import {
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
-import { provideAnimations } from '@angular/platform-browser/animations';
-import { Meta, StoryObj, applicationConfig } from '@storybook/angular';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Meta, StoryObj } from '@storybook/angular';
+import { GovUKFieldsetComponent } from 'ngx-govuk-frontend/fieldset';
+import { DateInputParts } from './date-input-validation';
 import { GovUKDateInputComponent } from './date-input.component';
 
 const meta: Meta<GovUKDateInputComponent> = {
   title: 'Forms/GovUKDateInputComponent',
   component: GovUKDateInputComponent,
-  decorators: [
-    applicationConfig({
-      providers: [provideAnimations()],
-    }),
-  ],
   tags: ['autodocs'],
 };
 
 export default meta;
 type Story = StoryObj<GovUKDateInputComponent>;
 
-// Create a form group for the stories
-const setupForm = () => {
-  return new FormGroup({
-    dateField: new FormControl<string>('', Validators.required),
-  });
+const moduleMetadata = {
+  imports: [
+    ReactiveFormsModule,
+    GovUKFieldsetComponent,
+    GovUKDateInputComponent,
+  ],
 };
 
-// Basic date input
+/** A date input in a fieldset with `role="group"`, whose legend names the group. */
 export const Primary: Story = {
   render: () => ({
     props: {
-      form: setupForm(),
+      control: new FormControl<DateInputParts | null>(
+        null,
+        Validators.required,
+      ),
     },
     template: `
-        <form [formGroup]="form">
-          <ngx-govuk-date-input
-            formControlName="dateField"
-            inputId="passport-issued"
-          ></ngx-govuk-date-input>
-        </form>
+      <ngx-govuk-fieldset
+        legend="When was your passport issued?"
+        hint="For example, 27 3 2007"
+        role="group"
+      >
+        <ngx-govuk-date-input
+          [formControl]="control"
+          inputId="passport-issued"
+        />
+      </ngx-govuk-fieldset>
     `,
-    moduleMetadata: {
-      imports: [ReactiveFormsModule, GovUKDateInputComponent],
-    },
+    moduleMetadata,
   }),
+};
+
+/** A day and month with no year: the year field shows the error. */
+export const MissingYear: Story = {
+  render: () => {
+    const control = new FormControl<DateInputParts | null>({
+      day: '27',
+      month: '3',
+      year: '',
+    });
+    control.markAsTouched();
+    return {
+      props: { control },
+      template: `
+        <ngx-govuk-fieldset
+          legend="When was your passport issued?"
+          hint="For example, 27 3 2007"
+          errorMessage="The date your passport was issued must include a year"
+          role="group"
+        >
+          <ngx-govuk-date-input
+            [formControl]="control"
+            inputId="passport-issued"
+          />
+        </ngx-govuk-fieldset>
+      `,
+      moduleMetadata,
+    };
+  },
 };

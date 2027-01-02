@@ -1,1 +1,1 @@
-export * from './lib/textarea.directive';
+export { TextareaDirective } from './lib/textarea.directive';

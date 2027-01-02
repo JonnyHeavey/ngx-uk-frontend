@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
+import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { GovUKTableColumn, GovUKTableComponent } from './table.component';
 
 describe('GovUKTableComponent', () => {
@@ -135,5 +136,26 @@ describe('GovUKTableComponent', () => {
 
       expect(component.columnKeys()).toEqual(['name', 'age', 'role']);
     });
+  });
+});
+
+describe('GovUKTableComponent accessibility', () => {
+  it('has no axe violations with a caption, row headers and numeric columns', async () => {
+    await TestBed.configureTestingModule({
+      imports: [GovUKTableComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(GovUKTableComponent);
+    fixture.componentRef.setInput('columns', [
+      { header: 'Name', key: 'name', isRowHeader: true },
+      { header: 'Age', key: 'age', isNumeric: true },
+    ]);
+    fixture.componentRef.setInput('dataSource', [
+      { name: 'John', age: 30 },
+      { name: 'Jane', age: 25 },
+    ]);
+    fixture.componentRef.setInput('caption', 'People');
+    fixture.detectChanges();
+
+    await expectNoAxeViolations(fixture.nativeElement);
   });
 });

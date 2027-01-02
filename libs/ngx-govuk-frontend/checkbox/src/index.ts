@@ -1,1 +1,1 @@
-export * from './lib/checkbox.component';
+export { GovUKCheckboxComponent } from './lib/checkbox.component';

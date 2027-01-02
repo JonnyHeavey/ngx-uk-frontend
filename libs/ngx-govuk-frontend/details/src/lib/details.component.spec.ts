@@ -1,4 +1,6 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { GovUKDetailsComponent } from './details.component';
 
 describe('GovUKDetailsComponent', () => {
@@ -26,7 +28,8 @@ describe('GovUKDetailsComponent', () => {
 
   it('should render details with default class', () => {
     fixture.detectChanges();
-    const detailsElement = fixture.nativeElement.querySelector('.govuk-details');
+    const detailsElement =
+      fixture.nativeElement.querySelector('.govuk-details');
     expect(detailsElement).toBeTruthy();
   });
 
@@ -35,7 +38,9 @@ describe('GovUKDetailsComponent', () => {
     fixture.componentRef.setInput('summary', summary);
     fixture.detectChanges();
 
-    const element = fixture.nativeElement.querySelector('.govuk-details__summary-text');
+    const element = fixture.nativeElement.querySelector(
+      '.govuk-details__summary-text',
+    );
     expect(element.textContent).toBe(summary);
   });
 
@@ -50,17 +55,43 @@ describe('GovUKDetailsComponent', () => {
 
   it('should toggle open state when clicked', () => {
     fixture.detectChanges();
-    const detailsElement = fixture.nativeElement.querySelector('.govuk-details');
-    const summaryElement = fixture.nativeElement.querySelector('.govuk-details__summary');
-    
+    const detailsElement =
+      fixture.nativeElement.querySelector('.govuk-details');
+    const summaryElement = fixture.nativeElement.querySelector(
+      '.govuk-details__summary',
+    );
+
     expect(detailsElement.hasAttribute('open')).toBeFalsy();
-    
+
     summaryElement.click();
     fixture.detectChanges();
     expect(detailsElement.hasAttribute('open')).toBeTruthy();
-    
+
     summaryElement.click();
     fixture.detectChanges();
     expect(detailsElement.hasAttribute('open')).toBeFalsy();
+  });
+});
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <ngx-govuk-details summary="Help with nationality">
+      <p>We need to know your nationality.</p>
+    </ngx-govuk-details>
+  `,
+  imports: [GovUKDetailsComponent],
+})
+class AccessibleHostComponent {}
+
+describe('GovUKDetailsComponent accessibility', () => {
+  it('has no axe violations', async () => {
+    await TestBed.configureTestingModule({
+      imports: [AccessibleHostComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(AccessibleHostComponent);
+    fixture.detectChanges();
+
+    await expectNoAxeViolations(fixture.nativeElement);
   });
 });

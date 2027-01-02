@@ -1,31 +1,39 @@
 <div class="govuk-tabs">
-  <h2 class="govuk-tabs__title">Contents</h2>
+  <h2 class="govuk-tabs__title">{{ title() }}</h2>
   <ul class="govuk-tabs__list" role="tablist">
-    @for (tab of tabs(); track tab.id()) {
+    @for (item of tabItems(); track item.tab.id(); let index = $index) {
       <li
         class="govuk-tabs__list-item"
-        [class.govuk-tabs__list-item--selected]="$index === activeTab()"
+        [class.govuk-tabs__list-item--selected]="index === activeTab()"
         role="presentation"
       >
         <a
+          #tabLink
           class="govuk-tabs__tab"
-          (click)="selectTab($index, $event)"
-          href="#"
+          [id]="item.linkId"
+          [attr.href]="'#' + item.tab.id()"
           role="tab"
+          [attr.aria-controls]="item.tab.id()"
+          [attr.aria-selected]="index === activeTab()"
+          [attr.tabindex]="index === activeTab() ? 0 : -1"
+          (click)="selectTab(index, $event)"
+          (keydown)="onTabKeydown(index, $event)"
         >
-          {{ tab.title() }}
+          {{ item.tab.title() }}
         </a>
       </li>
     }
   </ul>
 
-  @for (tab of tabs(); track tab.id()) {
+  @for (item of tabItems(); track item.tab.id(); let index = $index) {
     <div
       class="govuk-tabs__panel"
-      [class.govuk-tabs__panel--hidden]="$index !== activeTab()"
+      [class.govuk-tabs__panel--hidden]="index !== activeTab()"
+      [id]="item.tab.id()"
       role="tabpanel"
+      [attr.aria-labelledby]="item.linkId"
     >
-      <ng-container [ngTemplateOutlet]="tab.tabContent()" />
+      <ng-container [ngTemplateOutlet]="item.tab.tabContent()" />
     </div>
   }
 </div>

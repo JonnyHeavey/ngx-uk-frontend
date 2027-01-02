@@ -35,13 +35,34 @@ jobs:
       # Cache node_modules
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: 'npm'
 
       - run: npm ci
       - uses: nrwl/nx-set-shas@v4
 
+      - run: npm run format:check
+
       # Prepend any command with "nx-cloud record --" to record its logs to Nx Cloud
       # - run: npx nx-cloud record -- echo Hello World
       # Nx Affected runs only tasks affected by the changes in this PR/commit. Learn more: https://nx.dev/ci/features/affected
       - run: npx nx affected -t lint test build
+
+      # The browser tests run on this runner, which has the browser installed,
+      # so Nx Cloud does not hand them to its agents.
+      - run: npx playwright install --with-deps chromium
+      - run: npx nx affected -t e2e
+        env:
+          NX_NO_CLOUD: true
+      # The report holds each test's video and trace; the journey screenshots
+      # sit beside it. Uploaded when the tests fail too, to show what broke.
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: govuk-service-playwright-report
+          path: |
+            dist/.playwright/apps/govuk-service-e2e/playwright-report
+            dist/.playwright/apps/govuk-service-e2e/journey-screenshots
+          if-no-files-found: ignore
+          retention-days: 30
+      - run: npx nx build-storybook ngx-govuk-frontend

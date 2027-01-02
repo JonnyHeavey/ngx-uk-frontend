@@ -1,2 +1,2 @@
-export * from './lib/radio-option.directive';
-export * from './lib/radio.directive';
+export { RadioOptionDirective } from './lib/radio-option.directive';
+export { RadioDirective } from './lib/radio.directive';

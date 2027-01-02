@@ -1,14 +1,11 @@
-/* eslint-disable @typescript-eslint/no-empty-function */
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import { Directive } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 /**
- * A standalone directive that implements ControlValueAccessor.
- * This directive is used to create custom form controls that work seamlessly with Angular's forms.
- *
- * It provides itself as a NG_VALUE_ACCESSOR, allowing it to be used in form controls.
- * The multi: true option allows multiple value accessors to be registered for a single form control.
+ * A no-op `ControlValueAccessor` for a component whose inner native element
+ * binds `[formControl]="ngControl.control"`. It registers as `NG_VALUE_ACCESSOR`
+ * so the component's `NgControl` resolves; the inner element's own accessor
+ * carries the value, changes and touches.
  */
 @Directive({
   providers: [
@@ -20,7 +17,18 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
   ],
 })
 export class ValueAccessorDirective implements ControlValueAccessor {
-  writeValue(value: unknown): void {}
-  registerOnChange(fn: (value: unknown) => void): void {}
-  registerOnTouched(fn: () => void): void {}
+  /** Does nothing: the inner element's accessor writes the value. */
+  writeValue(_value: unknown): void {
+    // No-op; see the class comment.
+  }
+
+  /** Does nothing: the inner element's accessor reports changes. */
+  registerOnChange(_fn: (value: unknown) => void): void {
+    // No-op; see the class comment.
+  }
+
+  /** Does nothing: the inner element's accessor reports touches. */
+  registerOnTouched(_fn: () => void): void {
+    // No-op; see the class comment.
+  }
 }

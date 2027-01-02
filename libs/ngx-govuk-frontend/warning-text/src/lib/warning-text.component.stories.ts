@@ -9,7 +9,7 @@ export default meta;
 type Story = StoryObj<GovUKWarningTextComponent>;
 
 const Template: StoryFn<GovUKWarningTextComponent> = (
-  args: GovUKWarningTextComponent
+  args: GovUKWarningTextComponent,
 ) => ({
   props: { ...args },
   template: `<ngx-govuk-warning-text>

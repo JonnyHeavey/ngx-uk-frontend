@@ -1,3 +1,4 @@
+import { ActivatedRoute } from '@angular/router';
 import {
   argsToTemplate,
   moduleMetadata,
@@ -13,6 +14,7 @@ const meta: Meta<GovUKPaginationComponent> = {
   decorators: [
     moduleMetadata({
       imports: [GovUKPaginationComponent],
+      providers: [{ provide: ActivatedRoute, useValue: {} }],
     }),
   ],
   argTypes: {
@@ -45,6 +47,10 @@ const meta: Meta<GovUKPaginationComponent> = {
     nextTitle: {
       control: 'text',
       description: 'Text for the next button',
+    },
+    landmarkLabel: {
+      control: 'text',
+      description: 'Accessible name of the pagination landmark',
     },
     nextLabel: {
       control: 'text',

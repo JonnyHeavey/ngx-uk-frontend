@@ -47,6 +47,6 @@ import { GovUKHeaderComponent } from 'ngx-govuk-frontend/header';
 
 | Name       | Type     | Description                                                                           |
 | ---------- | -------- | ------------------------------------------------------------------------------------- |
-| `logoLink` | `string` | Required. The URL that the GOV.UK logo links to.                                      |
+| `logoLink` | `string` | Required. The URL that the GOV.UK logo links to, set as the `href` of the logo link.  |
 | `appName`  | `string` | Optional. The name of the service or application, displayed next to the GOV.UK logo.  |
 | `appLink`  | `string` | Optional. The URL that the service name links to. Only used if `appName` is provided. |

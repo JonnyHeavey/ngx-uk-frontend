@@ -7,13 +7,13 @@
   "tags": [],
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:browser",
+      "executor": "@angular/build:application",
       "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/govuk-service",
         "index": "apps/govuk-service/src/index.html",
-        "main": "apps/govuk-service/src/main.ts",
-        "polyfills": ["zone.js"],
+        "browser": "apps/govuk-service/src/main.ts",
         "tsConfig": "apps/govuk-service/tsconfig.app.json",
         "assets": [
           "apps/govuk-service/src/favicon.ico",
@@ -35,7 +35,6 @@
           }
         ],
         "styles": [
-          "apps/govuk-service/src/styles.scss",
           "node_modules/govuk-frontend/dist/govuk/govuk-frontend.min.css"
         ],
         "scripts": []
@@ -57,18 +56,16 @@
           "outputHashing": "all"
         },
         "development": {
-          "buildOptimizer": false,
           "optimization": false,
-          "vendorChunk": true,
           "extractLicenses": false,
-          "sourceMap": true,
-          "namedChunks": true
+          "sourceMap": true
         }
-      },
-      "defaultConfiguration": "production"
+      }
     },
     "serve": {
-      "executor": "@angular-devkit/build-angular:dev-server",
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "continuous": true,
       "configurations": {
         "production": {
           "buildTarget": "govuk-service:build:production"
@@ -77,25 +74,30 @@
           "buildTarget": "govuk-service:build:development"
         }
       },
-      "defaultConfiguration": "development",
-      "continuous": true
+      "readyWhen": {
+        "signal": true
+      }
     },
     "extract-i18n": {
-      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "executor": "@angular/build:extract-i18n",
       "options": {
         "buildTarget": "govuk-service:build"
       }
     },
     "lint": {
-      "executor": "@nx/eslint:lint"
-    },
-    "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
       "options": {
-        "jestConfig": "apps/govuk-service/jest.config.ts",
-        "tsConfig": "apps/govuk-service/tsconfig.spec.json"
-      }
+        "max-warnings": 0
+      },
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/eslint.config.mjs",
+        "{workspaceRoot}/eslint.config.js",
+        "{workspaceRoot}/tools/eslint-rules/**/*",
+        {
+          "externalDependencies": ["eslint"]
+        }
+      ]
     }
   }
 }

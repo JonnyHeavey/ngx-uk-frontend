@@ -1,3 +1,7 @@
-<a class="govuk-skip-link" [attr.href]="href()" data-module="govuk-skip-link"
+<a
+  class="govuk-skip-link"
+  [attr.href]="href()"
+  data-module="govuk-skip-link"
+  (click)="skipToTarget($event)"
   ><ng-content>Skip to main content</ng-content></a
 >

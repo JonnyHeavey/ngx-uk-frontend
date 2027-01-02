@@ -23,7 +23,10 @@ export default meta;
 type Story = StoryObj<CommonFormInputDirective & GovUKFileUploadComponent>;
 
 const Template: StoryFn<GovUKFileUploadComponent> = (args) => ({
-  props: { ...args, form: new FormGroup({ input: new FormControl('') }) },
+  props: {
+    ...args,
+    form: new FormGroup({ input: new FormControl<File | null>(null) }),
+  },
   template: `<form [formGroup]="form">
       <ngx-govuk-file-upload
         formControlName="input"

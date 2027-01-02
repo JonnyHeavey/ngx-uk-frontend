@@ -1,1 +1,1 @@
-export * from './lib/text-input.directive';
+export { TextInputDirective } from './lib/text-input.directive';

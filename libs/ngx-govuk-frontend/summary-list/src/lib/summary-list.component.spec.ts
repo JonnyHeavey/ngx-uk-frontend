@@ -1,15 +1,25 @@
-import { Component } from '@angular/core';
+import {
+  ApplicationRef,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  viewChild,
+} from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { RouterModule } from '@angular/router';
+import { Router, RouterLink, RouterModule } from '@angular/router';
+import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { GovUKSummaryListActionComponent } from './summary-list-action.component';
 import { GovUKSummaryListActionsComponent } from './summary-list-actions.component';
+import { GovUKSummaryListCardActionsComponent } from './summary-list-card-actions.component';
+import { GovUKSummaryListCardComponent } from './summary-list-card.component';
 import { GovUKSummaryListItemComponent } from './summary-list-item.component';
 import { GovUKSummaryListValueDirective } from './summary-list-value.directive';
 import { GovUKSummaryListComponent } from './summary-list.component';
 
 // Test host component
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     GovUKSummaryListComponent,
     GovUKSummaryListItemComponent,
@@ -145,5 +155,237 @@ describe('GovUKSummaryListComponent', () => {
     expect(rows[0].nativeElement.classList).not.toContain(
       'govuk-summary-list__row--no-actions',
     );
+  });
+});
+
+describe('GovUKSummaryListComponent accessibility', () => {
+  it('has no axe violations', async () => {
+    await TestBed.configureTestingModule({
+      imports: [TestHostComponent, RouterModule.forRoot([])],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(TestHostComponent);
+    fixture.detectChanges();
+
+    await expectNoAxeViolations(fixture.nativeElement);
+  });
+});
+
+describe('GovUKSummaryListCardComponent accessibility', () => {
+  @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [
+      GovUKSummaryListCardComponent,
+      GovUKSummaryListCardActionsComponent,
+      GovUKSummaryListActionComponent,
+      GovUKSummaryListComponent,
+      GovUKSummaryListItemComponent,
+    ],
+    template: `
+      <ngx-govuk-summary-list-card title="University of Gloucestershire">
+        <ngx-govuk-summary-list-card-actions>
+          <ngx-govuk-summary-list-action
+            href="#"
+            visuallyHiddenText="of University of Gloucestershire"
+            >Delete choice</ngx-govuk-summary-list-action
+          >
+          <ngx-govuk-summary-list-action
+            href="#"
+            visuallyHiddenText="from University of Gloucestershire"
+            >Withdraw</ngx-govuk-summary-list-action
+          >
+        </ngx-govuk-summary-list-card-actions>
+        <ngx-govuk-summary-list>
+          <ngx-govuk-summary-list-item key="Course" value="English (3DMD)" />
+          <ngx-govuk-summary-list-item key="Location" value="London" />
+        </ngx-govuk-summary-list>
+      </ngx-govuk-summary-list-card>
+    `,
+  })
+  class CardHostComponent {}
+
+  it('has no axe violations with a title and card actions', async () => {
+    await TestBed.configureTestingModule({
+      imports: [CardHostComponent, RouterModule.forRoot([])],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(CardHostComponent);
+    fixture.detectChanges();
+
+    expect(
+      fixture.nativeElement.querySelectorAll('.govuk-summary-card__action')
+        .length,
+    ).toBe(2);
+    await expectNoAxeViolations(fixture.nativeElement);
+  });
+});
+
+describe('GovUKSummaryListActionComponent links', () => {
+  @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: '',
+  })
+  class TargetPageComponent {}
+
+  @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+      GovUKSummaryListComponent,
+      GovUKSummaryListItemComponent,
+      GovUKSummaryListActionsComponent,
+      GovUKSummaryListActionComponent,
+    ],
+    template: `
+      <ngx-govuk-summary-list>
+        <ngx-govuk-summary-list-item key="Name" value="Sarah Philips">
+          <ngx-govuk-summary-list-actions>
+            <ngx-govuk-summary-list-action
+              href="/elsewhere/name"
+              visuallyHiddenText="name"
+            >
+              Change
+            </ngx-govuk-summary-list-action>
+          </ngx-govuk-summary-list-actions>
+        </ngx-govuk-summary-list-item>
+        <ngx-govuk-summary-list-item key="Address" value="72 Guild Street">
+          <ngx-govuk-summary-list-actions>
+            <ngx-govuk-summary-list-action
+              link="/target"
+              visuallyHiddenText="address"
+            >
+              Change
+            </ngx-govuk-summary-list-action>
+          </ngx-govuk-summary-list-actions>
+        </ngx-govuk-summary-list-item>
+      </ngx-govuk-summary-list>
+    `,
+  })
+  class LinksHostComponent {}
+
+  async function renderLinks(): Promise<HTMLAnchorElement[]> {
+    TestBed.configureTestingModule({
+      imports: [
+        RouterModule.forRoot([
+          { path: 'target', component: TargetPageComponent },
+        ]),
+      ],
+    });
+    const fixture = TestBed.createComponent(LinksHostComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    return Array.from(
+      fixture.nativeElement.querySelectorAll('.govuk-summary-list__actions a'),
+    );
+  }
+
+  it('gives an action set by href that address', async () => {
+    const [hrefLink] = await renderLinks();
+
+    expect(hrefLink.getAttribute('href')).toBe('/elsewhere/name');
+  });
+
+  it('gives an action set by link its address and follows it with the router', async () => {
+    const [, routed] = await renderLinks();
+    const router = TestBed.inject(Router);
+
+    expect(routed.getAttribute('href')).toBe('/target');
+    routed.click();
+    await TestBed.inject(ApplicationRef).whenStable();
+    expect(router.url).toBe('/target');
+  });
+});
+
+describe('GovUKSummaryListActionComponent without an address', () => {
+  @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+      GovUKSummaryListComponent,
+      GovUKSummaryListItemComponent,
+      GovUKSummaryListActionsComponent,
+      GovUKSummaryListActionComponent,
+    ],
+    template: `
+      <ngx-govuk-summary-list>
+        <ngx-govuk-summary-list-item key="Name" value="Sarah Philips">
+          <ngx-govuk-summary-list-actions>
+            <ngx-govuk-summary-list-action visuallyHiddenText="name">
+              Change
+            </ngx-govuk-summary-list-action>
+          </ngx-govuk-summary-list-actions>
+        </ngx-govuk-summary-list-item>
+      </ngx-govuk-summary-list>
+    `,
+  })
+  class NoAddressHostComponent {}
+
+  function render(): ComponentFixture<NoAddressHostComponent> {
+    TestBed.configureTestingModule({ imports: [RouterModule.forRoot([])] });
+    const fixture = TestBed.createComponent(NoAddressHostComponent);
+    fixture.detectChanges();
+    return fixture;
+  }
+
+  it('renders the action as text, not an anchor without an href', () => {
+    const fixture = render();
+    const actions = fixture.nativeElement.querySelector(
+      '.govuk-summary-list__actions',
+    );
+    expect(actions.querySelector('a')).toBeNull();
+    expect(actions.textContent).toContain('Change');
+    expect(
+      actions.querySelector('.govuk-visually-hidden')?.textContent?.trim(),
+    ).toBe('name');
+  });
+
+  it('has no axe violations', async () => {
+    await expectNoAxeViolations(render().nativeElement);
+  });
+});
+
+describe('GovUKSummaryListActionComponent in a template that imports RouterLink', () => {
+  @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [
+      GovUKSummaryListComponent,
+      GovUKSummaryListItemComponent,
+      GovUKSummaryListActionsComponent,
+      GovUKSummaryListActionComponent,
+      RouterLink,
+    ],
+    template: `
+      <ngx-govuk-summary-list>
+        <ngx-govuk-summary-list-item key="Name" value="Sarah Philips">
+          <ngx-govuk-summary-list-actions>
+            <ngx-govuk-summary-list-action link="/target">
+              Change
+            </ngx-govuk-summary-list-action>
+          </ngx-govuk-summary-list-actions>
+        </ngx-govuk-summary-list-item>
+      </ngx-govuk-summary-list>
+    `,
+  })
+  class RouterLinkHostComponent {
+    readonly action = viewChild.required(GovUKSummaryListActionComponent, {
+      read: ElementRef,
+    });
+  }
+
+  it('does not make the host focusable and navigates once on a click', () => {
+    TestBed.configureTestingModule({
+      imports: [RouterModule.forRoot([])],
+    });
+    const navigate = jest
+      .spyOn(TestBed.inject(Router), 'navigateByUrl')
+      .mockResolvedValue(true);
+    const fixture = TestBed.createComponent(RouterLinkHostComponent);
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.componentInstance.action().nativeElement;
+
+    fixture.nativeElement
+      .querySelector('.govuk-summary-list__actions a')
+      .click();
+
+    expect({
+      tabindex: host.getAttribute('tabindex'),
+      navigations: navigate.mock.calls.length,
+    }).toEqual({ tabindex: null, navigations: 1 });
   });
 });

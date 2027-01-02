@@ -1,1 +1,1 @@
-export * from './lib/checkbox.directive';
+export { CheckboxDirective } from './lib/checkbox.directive';

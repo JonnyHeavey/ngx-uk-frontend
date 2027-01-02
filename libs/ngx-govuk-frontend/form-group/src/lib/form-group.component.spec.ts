@@ -1,8 +1,11 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FIELD_CONTEXT } from '@ngx-uk-frontend/core/form-utils';
+import { expectNoAxeViolations } from '../../../src/testing/axe';
 import { GovUKFormGroupComponent } from './form-group.component';
-import { Component } from '@angular/core';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ngx-govuk-form-group
       [label]="label"
@@ -11,7 +14,7 @@ import { Component } from '@angular/core';
       [isPageTitle]="isPageTitle"
       [errorMessage]="errorMessage"
     >
-      <input type="text" id="test-input">
+      <input type="text" id="test-input" />
     </ngx-govuk-form-group>
   `,
   imports: [GovUKFormGroupComponent],
@@ -35,7 +38,7 @@ describe('GovUKFormGroupComponent', () => {
     fixture = TestBed.createComponent(TestHostComponent);
     hostComponent = fixture.componentInstance;
     component = fixture.debugElement.query(
-      sel => sel.componentInstance instanceof GovUKFormGroupComponent
+      (sel) => sel.componentInstance instanceof GovUKFormGroupComponent,
     ).componentInstance;
     fixture.detectChanges();
   });
@@ -92,7 +95,9 @@ describe('GovUKFormGroupComponent', () => {
     hostComponent.label = 'Page Title';
     fixture.detectChanges();
 
-    const h1Element = fixture.nativeElement.querySelector('h1.govuk-label-wrapper');
+    const h1Element = fixture.nativeElement.querySelector(
+      'h1.govuk-label-wrapper',
+    );
     expect(h1Element).toBeTruthy();
     expect(h1Element.textContent.trim()).toBe('Page Title');
   });
@@ -102,7 +107,9 @@ describe('GovUKFormGroupComponent', () => {
     hostComponent.label = 'Regular Label';
     fixture.detectChanges();
 
-    const h1Element = fixture.nativeElement.querySelector('h1.govuk-label-wrapper');
+    const h1Element = fixture.nativeElement.querySelector(
+      'h1.govuk-label-wrapper',
+    );
     expect(h1Element).toBeFalsy();
 
     const labelElement = fixture.nativeElement.querySelector('.govuk-label');
@@ -115,11 +122,16 @@ describe('GovUKFormGroupComponent', () => {
     hostComponent.errorMessage = 'Test error message';
     fixture.detectChanges();
 
-    const errorElement = fixture.nativeElement.querySelector('.govuk-error-message');
-    const formGroupElement = fixture.nativeElement.querySelector('.govuk-form-group');
-    
+    const errorElement = fixture.nativeElement.querySelector(
+      '.govuk-error-message',
+    );
+    const formGroupElement =
+      fixture.nativeElement.querySelector('.govuk-form-group');
+
     expect(errorElement.textContent.trim()).toContain('Test error message');
-    expect(formGroupElement.classList.contains('govuk-form-group--error')).toBe(true);
+    expect(formGroupElement.classList.contains('govuk-form-group--error')).toBe(
+      true,
+    );
   });
 
   it('should not render error message when errorMessage is not set', () => {
@@ -127,10 +139,171 @@ describe('GovUKFormGroupComponent', () => {
     hostComponent.errorMessage = '';
     fixture.detectChanges();
 
-    const errorElement = fixture.nativeElement.querySelector('.govuk-error-message');
-    const formGroupElement = fixture.nativeElement.querySelector('.govuk-form-group');
-    
+    const errorElement = fixture.nativeElement.querySelector(
+      '.govuk-error-message',
+    );
+    const formGroupElement =
+      fixture.nativeElement.querySelector('.govuk-form-group');
+
     expect(errorElement).toBeFalsy();
-    expect(formGroupElement.classList.contains('govuk-form-group--error')).toBe(false);
+    expect(formGroupElement.classList.contains('govuk-form-group--error')).toBe(
+      false,
+    );
+  });
+});
+
+describe('GovUKFormGroupComponent without a label', () => {
+  it('renders the hint and the error message', () => {
+    const fixture = TestBed.createComponent(TestHostComponent);
+    fixture.componentInstance.hint = 'As on your passport';
+    fixture.componentInstance.errorMessage = 'Enter your full name';
+    fixture.detectChanges();
+
+    const root: HTMLElement = fixture.nativeElement;
+    expect(root.querySelector('.govuk-label')).toBeNull();
+    expect(root.querySelector('.govuk-hint')?.textContent?.trim()).toBe(
+      'As on your passport',
+    );
+    expect(root.querySelector('.govuk-error-message')?.textContent).toContain(
+      'Enter your full name',
+    );
+  });
+});
+
+describe('GovUKFormGroupComponent ids', () => {
+  function render(labelFor: string) {
+    const fixture = TestBed.createComponent(TestHostComponent);
+    Object.assign(fixture.componentInstance, {
+      label: 'Full name',
+      labelFor,
+      hint: 'As on your passport',
+      errorMessage: 'Enter your full name',
+    });
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    return {
+      fixture,
+      hint: root.querySelector('.govuk-hint') as HTMLElement,
+      error: root.querySelector('.govuk-error-message') as HTMLElement,
+    };
+  }
+
+  it('names the hint and the error after the field the label is for', () => {
+    const { hint, error } = render('full-name');
+    expect(hint.id).toBe('full-name-hint');
+    expect(error.id).toBe('full-name-error');
+  });
+
+  it('generates the ids when the label names no field', () => {
+    const { hint, error } = render('');
+    const base = hint.id.replace(/-hint$/, '');
+    expect(hint.id).toMatch(/.+-hint$/);
+    expect(error.id).toBe(`${base}-error`);
+  });
+
+  it('gives the projected control a field context with those ids', () => {
+    const { fixture } = render('full-name');
+    const input = fixture.debugElement.query(
+      (d) => d.nativeElement.id === 'test-input',
+    );
+    const context = input.injector.get(FIELD_CONTEXT);
+    expect(context.hintId()).toBe('full-name-hint');
+    expect(context.errorId()).toBe('full-name-error');
+    expect(context.hasError()).toBe(true);
+  });
+
+  it('reports no error and no ids for a hint and an error it does not show', () => {
+    const fixture = TestBed.createComponent(TestHostComponent);
+    fixture.detectChanges();
+    const context = fixture.debugElement
+      .query((d) => d.nativeElement.id === 'test-input')
+      .injector.get(FIELD_CONTEXT);
+    expect(context.hintId()).toBeNull();
+    expect(context.errorId()).toBeNull();
+    expect(context.hasError()).toBe(false);
+  });
+});
+
+describe('GovUKFormGroupComponent accessibility', () => {
+  it('has no axe violations with a label, a hint and an error message', async () => {
+    const fixture = TestBed.createComponent(TestHostComponent);
+    Object.assign(fixture.componentInstance, {
+      label: 'Full name',
+      labelFor: 'test-input',
+      hint: 'As on your passport',
+      errorMessage: 'Enter your full name',
+    });
+    fixture.detectChanges();
+    await expectNoAxeViolations(fixture.nativeElement);
+  });
+});
+
+/**
+ * govuk-frontend's rule that takes the bottom margin off the last form group
+ * nested in another; a form group it matches sits flush with the next field.
+ */
+const LAST_NESTED_FORM_GROUP =
+  '.govuk-form-group .govuk-form-group:last-of-type';
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <ngx-govuk-form-group label="Outer" labelFor="outer">
+      <input class="govuk-input" id="outer" />
+      <ngx-govuk-form-group label="First" labelFor="first">
+        <input class="govuk-input" id="first" />
+      </ngx-govuk-form-group>
+      <ngx-govuk-form-group label="Second" labelFor="second">
+        <input class="govuk-input" id="second" />
+      </ngx-govuk-form-group>
+    </ngx-govuk-form-group>
+  `,
+  imports: [GovUKFormGroupComponent],
+})
+class NestedHostComponent {}
+
+describe('GovUKFormGroupComponent spacing', () => {
+  function render() {
+    const fixture = TestBed.createComponent(NestedHostComponent);
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    return { root };
+  }
+
+  it('is itself the form group, shown as a block so that its bottom margin applies', () => {
+    const fixture = TestBed.createComponent(TestHostComponent);
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement.querySelector(
+      'ngx-govuk-form-group',
+    );
+
+    expect(host.classList).toContain('govuk-form-group');
+    expect(host.classList).toContain('govuk-!-display-block');
+    expect(host.querySelector('.govuk-form-group')).toBeNull();
+  });
+
+  it('lets only the last form group nested in another lose its bottom margin', () => {
+    const { root } = render();
+    const nested = Array.from(
+      root.querySelectorAll<HTMLElement>('.govuk-form-group .govuk-form-group'),
+    );
+
+    expect(nested).toHaveLength(2);
+    expect(nested.map((g) => g.matches(LAST_NESTED_FORM_GROUP))).toEqual([
+      false,
+      true,
+    ]);
+  });
+
+  it('keeps the error state on the form group when an error shows', () => {
+    const fixture = TestBed.createComponent(TestHostComponent);
+    fixture.componentInstance.errorMessage = 'Enter your full name';
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement.querySelector(
+      'ngx-govuk-form-group',
+    );
+
+    expect(host.classList).toContain('govuk-form-group');
+    expect(host.classList).toContain('govuk-form-group--error');
   });
 });

@@ -1,5 +1,5 @@
 import { NgClass } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import {
   CommonFormInputDirective,
@@ -32,4 +32,6 @@ export type GovScotSelectOption = SelectOption;
     },
   ],
 })
-export class GovScotSelectComponent extends SelectDirective {}
+export class GovScotSelectComponent extends SelectDirective {
+  readonly disabled = input<boolean>(false);
+}

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { GovScotTabComponent } from '../tab/tab.component';
@@ -70,6 +70,7 @@ describe('GovScotTabsComponent', () => {
 
   it('should render tab items with navigation and content', () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       selector: 'ngx-govscot-test-wrapper',
       template: `
         <ngx-govscot-tabs title="Corporation Tax Information">
@@ -145,6 +146,7 @@ describe('GovScotTabsComponent', () => {
 
   it('should handle tab selection correctly', () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       selector: 'ngx-govscot-test-selection',
       template: `
         <ngx-govscot-tabs title="Tax Services">
@@ -194,6 +196,7 @@ describe('GovScotTabsComponent', () => {
 
   it('should provide accessibility attributes correctly', () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       selector: 'ngx-govscot-test-accessibility',
       template: `
         <ngx-govscot-tabs title="Accessible Tabs">
@@ -232,6 +235,7 @@ describe('GovScotTabsComponent', () => {
 
   it('should have correct ARIA attributes for accessibility', () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       selector: 'ngx-govscot-test-aria',
       template: `
         <ngx-govscot-tabs title="Contents">
@@ -298,6 +302,7 @@ describe('GovScotTabsComponent', () => {
 
   it('should update ARIA attributes when switching tabs', () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       selector: 'ngx-govscot-test-switch',
       template: `
         <ngx-govscot-tabs title="Business Information">
@@ -334,6 +339,7 @@ describe('GovScotTabsComponent', () => {
 
   it('should work with complex content including components', () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       selector: 'ngx-govscot-test-complex',
       template: `
         <ngx-govscot-tabs title="Corporation Tax Guide">
@@ -386,6 +392,7 @@ describe('GovScotTabsComponent', () => {
 
   it('should prevent default behavior on tab link clicks', () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       selector: 'ngx-govscot-test-prevent',
       template: `
         <ngx-govscot-tabs title="Test">

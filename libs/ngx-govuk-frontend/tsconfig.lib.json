@@ -10,10 +10,19 @@
   "exclude": [
     "**/*.spec.ts",
     "test-setup.ts",
+    "src/testing/**",
     "jest.config.ts",
     "**/*.test.ts",
     "**/*.stories.ts",
     "**/*.stories.js"
   ],
-  "include": ["**/*.ts"]
+  "include": ["**/*.ts"],
+  "angularCompilerOptions": {
+    "extendedDiagnostics": {
+      "checks": {
+        "nullishCoalescingNotNullable": "suppress",
+        "optionalChainNotNullable": "suppress"
+      }
+    }
+  }
 }

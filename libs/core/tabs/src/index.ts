@@ -1,2 +1,2 @@
-export * from './lib/tab.directive';
-export * from './lib/tabs.directive';
+export { TabDirective } from './lib/tab.directive';
+export { TabsDirective } from './lib/tabs.directive';

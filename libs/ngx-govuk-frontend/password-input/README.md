@@ -27,25 +27,21 @@ import { ReactiveFormsModule } from '@angular/forms';
 
 ```html
 <form [formGroup]="form">
-  <div class="govuk-form-group">
-    <label class="govuk-label" for="password">Password</label>
-    <ngx-govuk-password-input inputId="password" formControlName="password"> </ngx-govuk-password-input>
-  </div>
+  <ngx-govuk-form-group label="Password" labelFor="password">
+    <ngx-govuk-password-input inputId="password" formControlName="password" />
+  </ngx-govuk-form-group>
 </form>
 ```
 
-### With autocomplete attribute and error message
+The password input also works with template-driven forms: use `name="password" [(ngModel)]="password"` in place of `formControlName`.
+
+### With autocomplete attribute, hint and error message
 
 ```html
 <form [formGroup]="form">
-  <div class="govuk-form-group" [class.govuk-form-group--error]="isPasswordInvalid()">
-    <label class="govuk-label" for="password">Create password</label>
-    <div class="govuk-hint">Your password must contain at least 8 characters.</div>
-
-    <p *ngIf="isPasswordInvalid()" class="govuk-error-message"><span class="govuk-visually-hidden">Error:</span> Enter a password that is at least 8 characters long</p>
-
-    <ngx-govuk-password-input inputId="password" autocomplete="new-password" formControlName="password"> </ngx-govuk-password-input>
-  </div>
+  <ngx-govuk-form-group label="Create password" labelFor="password" hint="Your password must contain at least 8 characters." [errorMessage]="passwordError()">
+    <ngx-govuk-password-input inputId="password" autocomplete="new-password" formControlName="password" />
+  </ngx-govuk-form-group>
 </form>
 ```
 
@@ -67,19 +63,25 @@ export class PasswordFormComponent implements OnInit {
     });
   }
 
-  isPasswordInvalid() {
-    const control = this.form.get('password');
-    return control?.invalid && control?.touched;
+  passwordError(): string | undefined {
+    const control = this.form.controls['password'];
+    return control.touched && control.invalid ? 'Enter a password that is at least 8 characters long' : undefined;
   }
 }
 ```
+
+## Error state and accessibility
+
+- The input shows the error class `govuk-input--error` and has `aria-invalid="true"` while the form group or fieldset around it shows an error message, or while its control is touched and invalid.
+- Inside a form group or fieldset, the input's `aria-describedby` names the hint of the nearest one and, while one shows, its error message. Outside both, the input has no `aria-describedby`.
+- The input reads its control's state as signals, so its error state updates in an application without Zone.js, for example after `form.markAllAsTouched()`.
 
 ## API Reference
 
 ### Inputs
 
-| Name           | Type     | Description                                                                                                                                         |
-| -------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `inputId`      | `string` | The ID attribute for the input element.                                                                                                             |
-| `autocomplete` | `string` | Optional. The HTML autocomplete attribute value. Common values for password fields include 'current-password' or 'new-password'. Defaults to 'off'. |
-| `extraClasses` | `string` | Optional. Additional CSS classes to apply to the input element.                                                                                     |
+| Name           | Type     | Description                                                                                                                                          |
+| -------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `inputId`      | `string` | The ID attribute for the input element.                                                                                                              |
+| `autocomplete` | `string` | Optional. The HTML autocomplete attribute value, such as `current-password` or `new-password`. Without it the input has no `autocomplete` attribute. |
+| `extraClasses` | `string` | Optional. Additional CSS classes to apply to the input element.                                                                                      |

@@ -1,4 +1,4 @@
-import { computed, Directive, effect, input, model } from '@angular/core';
+import { computed, Directive, input, model, OnInit } from '@angular/core';
 import { AccordionItemDirective } from '../accordion-item/accordion-item.directive';
 
 /**
@@ -6,7 +6,7 @@ import { AccordionItemDirective } from '../accordion-item/accordion-item.directi
  * Provides common functionality for managing accordion state and items.
  */
 @Directive()
-export abstract class AccordionDirective {
+export abstract class AccordionDirective implements OnInit {
   /** The unique identifier for the accordion. This input is required. */
   readonly id = input.required<string>();
 
@@ -21,12 +21,6 @@ export abstract class AccordionDirective {
    * Contains an array of item IDs that are expanded.
    */
   readonly expandedItems = model<string[]>([]);
-
-  /**
-   * Flag to track if the initial expansion has been applied to prevent
-   * re-expanding items when users collapse all items.
-   */
-  private initialExpansionApplied = false;
 
   /**
    * Abstract method that concrete components must implement to provide their items.
@@ -47,21 +41,15 @@ export abstract class AccordionDirective {
     );
   });
 
-  constructor() {
-    effect(() => {
-      const initialExpandedItems = this.expandedItems();
-      const initialExpanded = this.initialExpanded();
-
-      // Only apply initial expansion once, when the component first initializes
-      if (
-        !this.initialExpansionApplied &&
-        initialExpandedItems.length === 0 &&
-        initialExpanded.length > 0
-      ) {
-        this.expandedItems.set([...initialExpanded]);
-        this.initialExpansionApplied = true;
-      }
-    });
+  /**
+   * Opens the `initialExpanded` items when `expandedItems` starts empty.
+   * Runs once, so collapsing every item later does not reopen them.
+   */
+  ngOnInit(): void {
+    const initialExpanded = this.initialExpanded();
+    if (this.expandedItems().length === 0 && initialExpanded.length > 0) {
+      this.expandedItems.set([...initialExpanded]);
+    }
   }
 
   /**

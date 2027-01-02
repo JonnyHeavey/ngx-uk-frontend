@@ -1,1 +1,1 @@
-export * from './lib/password-input.component';
+export { GovUKPasswordInputComponent } from './lib/password-input.component';

@@ -1,5 +1,5 @@
-/* eslint-disable @angular-eslint/directive-selector */
 import { booleanAttribute, Directive, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { GovUKTagColor } from 'ngx-govuk-frontend/tag';
 
 /**
@@ -31,16 +31,19 @@ export class GovUKTaskListItemDirective {
   readonly hint = input<string>();
 
   /**
-   * Optional URL for the task link
-   * If provided and noLink is false, the task title will be rendered as a link to this URL
+   * Optional URL for the task link, which the browser loads
+   * If provided and noLink is false, the task title will be rendered as a link to this URL.
+   * With neither href nor link, the title is plain text, as the reference renders it
    */
   readonly href = input<string>();
 
   /**
-   * Optional Angular router link for the task
-   * If provided and noLink is false, the task title will be rendered as a link to this URL
+   * Optional Angular router link for the task, which the router follows
+   * If provided and noLink is false, the task title will be rendered as a link to this URL.
+   * It wins over href when both are set. The input is not called `routerLink`,
+   * so Angular's `RouterLink` does not also match the host element.
    */
-  readonly routerLink = input<string>();
+  readonly link = input<RouterLink['routerLink']>();
 
   /**
    * Color of the tag to use for the status
@@ -50,8 +53,9 @@ export class GovUKTaskListItemDirective {
   readonly tagColor = input<GovUKTagColor>();
 
   /**
-   * When true, the task item will not be rendered as a link
-   * This is useful for tasks that are not yet available or accessible
+   * When true, the task item will not be rendered as a link, and its status
+   * is shown in grey with `govuk-task-list__status--cannot-start-yet`, as the
+   * reference shows a task that cannot start yet
    * @default false
    */
   readonly noLink = input(false, { transform: booleanAttribute });

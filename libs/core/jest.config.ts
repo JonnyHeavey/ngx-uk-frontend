@@ -2,6 +2,14 @@ export default {
   displayName: 'core',
   preset: '../../jest.preset.js',
   setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
+  collectCoverageFrom: [
+    'src/**/*.ts',
+    '*/src/**/*.ts',
+    '!**/*.spec.ts',
+    '!**/*.stories.ts',
+    '!**/test-setup.ts',
+    '!**/*.d.ts',
+  ],
   coverageDirectory: '../../coverage/libs/core',
   transform: {
     '^.+\\.(ts|mjs|js|html)$': [

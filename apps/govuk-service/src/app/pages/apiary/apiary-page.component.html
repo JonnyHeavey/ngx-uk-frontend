@@ -1,0 +1,101 @@
+<ngx-govuk-back-link [link]="returnPath" />
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <ngx-govuk-frontend-question-error-summary [report]="errors.report()" />
+
+    <h1 class="govuk-heading-l">Your apiary</h1>
+
+    <p class="govuk-body">
+      An apiary is the place where you keep your hives. If you keep hives in
+      more than one place, tell us about the one with the most hives.
+    </p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <ngx-govuk-fieldset legend="Apiary address">
+        <ngx-govuk-form-group
+          label="Building and street"
+          labelFor="apiary-street"
+          [errorMessage]="errors.message('street')"
+        >
+          <ngx-govuk-text-input
+            formControlName="street"
+            inputId="apiary-street"
+          />
+        </ngx-govuk-form-group>
+
+        <ngx-govuk-form-group
+          label="Town or city"
+          labelFor="apiary-town"
+          [errorMessage]="errors.message('town')"
+        >
+          <ngx-govuk-text-input
+            formControlName="town"
+            inputId="apiary-town"
+            width="two-thirds"
+          />
+        </ngx-govuk-form-group>
+
+        <ngx-govuk-form-group
+          label="Postcode"
+          labelFor="apiary-postcode"
+          [errorMessage]="errors.message('postcode')"
+        >
+          <ngx-govuk-text-input
+            formControlName="postcode"
+            inputId="apiary-postcode"
+            [fixedWidth]="10"
+          />
+        </ngx-govuk-form-group>
+      </ngx-govuk-fieldset>
+
+      <ngx-govuk-form-group
+        label="Region"
+        labelFor="apiary-region"
+        hint="The bee inspector for this region will visit your apiary"
+        [errorMessage]="errors.message('region')"
+      >
+        <ngx-govuk-select
+          formControlName="region"
+          inputId="apiary-region"
+          [options]="regionOptions"
+        />
+      </ngx-govuk-form-group>
+
+      <ngx-govuk-fieldset
+        legend="What type of apiary is it?"
+        [errorMessage]="errors.message('apiaryType')"
+      >
+        <ngx-govuk-radio-group
+          formControlName="apiaryType"
+          inputId="apiary-type"
+        >
+          @for (type of apiaryTypes; track type.value) {
+            <ngx-govuk-radio-option
+              [value]="type.value"
+              [label]="type.label"
+              [hint]="type.hint"
+            />
+          }
+        </ngx-govuk-radio-group>
+      </ngx-govuk-fieldset>
+
+      <ngx-govuk-form-group
+        label="How many hives are at the apiary?"
+        labelFor="hive-count"
+        hint="Count only hives with bees in them"
+        [errorMessage]="errors.message('hiveCount')"
+      >
+        <ngx-govuk-text-input
+          formControlName="hiveCount"
+          inputId="hive-count"
+          inputmode="numeric"
+          suffix="hives"
+          [fixedWidth]="3"
+        />
+      </ngx-govuk-form-group>
+
+      <ngx-govuk-button>Save and continue</ngx-govuk-button>
+    </form>
+  </div>
+</div>

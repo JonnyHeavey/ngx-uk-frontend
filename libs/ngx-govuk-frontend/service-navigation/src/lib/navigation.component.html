@@ -2,20 +2,43 @@
   <div class="govuk-width-container">
     <div class="govuk-service-navigation__container">
       <nav aria-label="Menu" class="govuk-service-navigation__wrapper">
-        <ul class="govuk-service-navigation__list">
+        @if (collapsible()) {
+          <button
+            type="button"
+            class="govuk-service-navigation__toggle"
+            [attr.aria-controls]="listId()"
+            [attr.aria-expanded]="narrowScreen() ? menuOpen() : null"
+            [hidden]="!narrowScreen()"
+            [attr.aria-hidden]="narrowScreen() ? null : 'true'"
+            (click)="toggleMenu()"
+          >
+            Menu
+          </button>
+        }
+        <ul
+          class="govuk-service-navigation__list"
+          [id]="listId()"
+          [hidden]="listHidden()"
+        >
           @for (item of items(); track $index) {
+            @let state = states()[$index];
             <li
               class="govuk-service-navigation__item"
-              routerLinkActive="govuk-service-navigation__item--active"
-              [routerLinkActiveOptions]="{ exact: true }"
-              #rla="routerLinkActive"
+              [class.govuk-service-navigation__item--active]="state !== null"
             >
               <a
                 class="govuk-service-navigation__link"
-                [attr.aria-current]="rla.isActive ? true : null"
+                [attr.aria-current]="
+                  state === 'page'
+                    ? 'page'
+                    : state === 'section'
+                      ? 'true'
+                      : null
+                "
                 [routerLink]="item.link()"
+                (click)="closeMenu()"
               >
-                @if (rla.isActive) {
+                @if (state !== null) {
                   <strong class="govuk-service-navigation__active-fallback">{{
                     item.label()
                   }}</strong>

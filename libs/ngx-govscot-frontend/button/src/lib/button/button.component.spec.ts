@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { GovScotButtonComponent } from './button.component';
 
@@ -118,6 +118,7 @@ describe('GovScotButtonComponent', () => {
   it('should project content correctly', () => {
     // Create a test wrapper component that uses the button with content
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       selector: 'ngx-govscot-test-wrapper',
       template: '<ngx-govscot-button>Test Button</ngx-govscot-button>',
       imports: [GovScotButtonComponent],

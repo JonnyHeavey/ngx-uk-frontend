@@ -10,7 +10,7 @@ export default meta;
 type Story = StoryObj<GovUKInsetTextComponent>;
 
 const Template: StoryFn<GovUKInsetTextComponent> = (
-  args: GovUKInsetTextComponent
+  args: GovUKInsetTextComponent,
 ) => ({
   props: { ...args },
   template: `<ngx-govuk-inset-text>

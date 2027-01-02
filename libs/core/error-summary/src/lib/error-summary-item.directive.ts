@@ -1,4 +1,3 @@
-/* eslint-disable @angular-eslint/directive-selector */
 import { Directive, input } from '@angular/core';
 
 /**
@@ -11,10 +10,7 @@ import { Directive, input } from '@angular/core';
  * The directive doesn't render anything itself - it just provides
  * properties that the parent error summary component can use.
  */
-@Directive({
-  selector: 'error-summary-item',
-  standalone: true,
-})
+@Directive()
 export class ErrorSummaryItemDirective {
   /**
    * The text of the error message to display

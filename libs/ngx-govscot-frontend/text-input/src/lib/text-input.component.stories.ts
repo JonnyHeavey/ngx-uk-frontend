@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import type { Meta, StoryObj } from '@storybook/angular';
 
@@ -47,6 +47,7 @@ import { GovScotTextInputComponent } from './text-input.component';
       />
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [GovScotTextInputComponent, ReactiveFormsModule],
 })
 class StoryWrapperComponent {

@@ -1,5 +1,5 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, ChangeDetectionStrategy } from '@angular/core';
 
 export type GovScotFileDownloadMetadataItem = {
   key: string;
@@ -11,6 +11,7 @@ export type GovScotFileDownloadMetadataItem = {
   selector: 'ngx-govscot-file-download',
   imports: [NgOptimizedImage],
   templateUrl: './file-download.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
 })
 export class GovScotFileDownloadComponent {

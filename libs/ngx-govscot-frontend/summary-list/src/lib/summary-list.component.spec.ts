@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { GovScotSummaryListActionComponent } from './summary-list-action.component';
@@ -7,6 +7,7 @@ import { GovScotSummaryListItemComponent } from './summary-list-item.component';
 import { GovScotSummaryListComponent } from './summary-list.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [
     GovScotSummaryListComponent,

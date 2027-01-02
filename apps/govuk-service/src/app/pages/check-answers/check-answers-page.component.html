@@ -1,0 +1,62 @@
+<ngx-govuk-back-link [link]="taskListPath" />
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <ngx-govuk-frontend-question-error-summary [report]="errors.report()" />
+
+    <h1 class="govuk-heading-l">
+      Check your answers before sending your application
+    </h1>
+
+    @for (section of sections(); track section.task.id) {
+      <ngx-govuk-summary-list-card [title]="section.task.title">
+        <ngx-govuk-summary-list>
+          @for (row of section.rows; track row.key) {
+            <ngx-govuk-summary-list-item [key]="row.key">
+              <ng-template ngxGovUkSummaryListValue>
+                @for (line of row.lines; track $index) {
+                  {{ line }}
+                  @if (!$last) {
+                    <br />
+                  }
+                }
+              </ng-template>
+              <ngx-govuk-summary-list-actions>
+                <ngx-govuk-summary-list-action
+                  [link]="changePath(section.task)"
+                  [visuallyHiddenText]="row.key.toLowerCase()"
+                  >Change</ngx-govuk-summary-list-action
+                >
+              </ngx-govuk-summary-list-actions>
+            </ngx-govuk-summary-list-item>
+          }
+        </ngx-govuk-summary-list>
+      </ngx-govuk-summary-list-card>
+    }
+
+    <h2 class="govuk-heading-m">Now send your application</h2>
+
+    <p class="govuk-body">
+      By sending this application you are confirming that, to the best of your
+      knowledge, the details you are providing are correct.
+    </p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <ngx-govuk-fieldset
+        legend="Declaration"
+        [errorMessage]="errors.message('declaration')"
+      >
+        <!-- The library has no checkbox group, so the page gives the box its container. -->
+        <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+          <ngx-govuk-checkbox
+            formControlName="declaration"
+            inputId="declaration"
+            label="I confirm that the information I have given is correct"
+          />
+        </div>
+      </ngx-govuk-fieldset>
+
+      <ngx-govuk-button>Accept and send</ngx-govuk-button>
+    </form>
+  </div>
+</div>

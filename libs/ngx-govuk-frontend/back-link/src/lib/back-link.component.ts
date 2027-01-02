@@ -19,7 +19,9 @@ import { RouterLink } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GovUKBackLinkComponent {
+  /** Where the link goes, as a router link. */
   readonly link = input.required<RouterLink['routerLink']>();
 
+  /** Shows the inverse style for a dark background. Defaults to false. */
   readonly inverse = input(false, { transform: booleanAttribute });
 }

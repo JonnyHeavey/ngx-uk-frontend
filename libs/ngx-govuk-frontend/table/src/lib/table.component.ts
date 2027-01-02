@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { TableDirective } from '@ngx-uk-frontend/core/table';
 
+/** A column of the GOV.UK table: its header, and the row key whose value fills its cells. */
 export type GovUKTableColumn = {
   header: string;
   key: string;

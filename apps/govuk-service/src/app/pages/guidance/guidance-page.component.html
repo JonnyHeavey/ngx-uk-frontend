@@ -1,0 +1,91 @@
+<ngx-govuk-breadcrumbs>
+  <ngx-govuk-breadcrumb [link]="startPath" label="Home" />
+</ngx-govuk-breadcrumbs>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Keeping bees: guidance</h1>
+
+    <p class="govuk-body-l">
+      What you need to do to keep bees safely and to keep your beekeeping
+      licence.
+    </p>
+
+    <p class="govuk-body">
+      This guidance is part of a demonstration service. It is not official
+      advice.
+    </p>
+
+    <ngx-govuk-accordion id="keeping-bees">
+      <ngx-govuk-accordion-item
+        itemId="choosing-a-site"
+        heading="Choosing a site for your hives"
+        summary="Where hives can stand and how far they must be from neighbours"
+      >
+        <p class="govuk-body">Choose a site that:</p>
+        <ul class="govuk-list govuk-list--bullet">
+          <li>is sheltered from strong winds</li>
+          <li>gets morning sun</li>
+          <li>has clean water within 500 metres</li>
+          <li>
+            is at least 10 metres from a public path or a neighbour's garden
+          </li>
+        </ul>
+        <p class="govuk-body">
+          Your site plan must show where each hive stands when you
+          <a class="govuk-link" [routerLink]="startPath">apply for a licence</a
+          >.
+        </p>
+      </ngx-govuk-accordion-item>
+
+      <ngx-govuk-accordion-item
+        itemId="checking-for-disease"
+        heading="Checking your bees for disease"
+        summary="What to look for and what to do if you find it"
+      >
+        <p class="govuk-body">
+          Check the brood in each hive at least once a month from April to
+          September.
+        </p>
+        <ngx-govuk-warning-text>
+          You must tell a bee inspector straight away if you think your bees
+          have foulbrood. Do not move any hives, bees or equipment from the
+          apiary.
+        </ngx-govuk-warning-text>
+        <ngx-govuk-details summary="Signs of foulbrood">
+          <ul class="govuk-list govuk-list--bullet">
+            <li>sunken or holed cappings over the brood</li>
+            <li>larvae that are discoloured or have melted into the cell</li>
+            <li>an unpleasant smell from the hive</li>
+          </ul>
+        </ngx-govuk-details>
+      </ngx-govuk-accordion-item>
+
+      <ngx-govuk-accordion-item
+        itemId="moving-hives"
+        heading="Moving hives to a new site"
+        summary="When you need to tell us before you move"
+      >
+        <p class="govuk-body">
+          Tell us at least 14 days before you move hives to a site that your
+          licence does not cover. You need a separate licence for each apiary.
+        </p>
+      </ngx-govuk-accordion-item>
+
+      <ngx-govuk-accordion-item
+        itemId="selling-honey"
+        heading="Selling honey and bees"
+        summary="Labelling honey and selling colonies"
+      >
+        <p class="govuk-body">
+          Label each jar of honey with its weight, the country it comes from and
+          your name and address.
+        </p>
+        <p class="govuk-body">
+          You can sell colonies only from hives that a bee inspector has found
+          free of notifiable disease in the last 12 months.
+        </p>
+      </ngx-govuk-accordion-item>
+    </ngx-govuk-accordion>
+  </div>
+</div>

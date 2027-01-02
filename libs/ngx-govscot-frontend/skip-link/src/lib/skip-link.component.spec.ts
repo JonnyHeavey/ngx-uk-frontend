@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { GovScotSkipLinkComponent } from './skip-link.component';
 
@@ -67,6 +67,7 @@ describe('GovScotSkipLinkComponent', () => {
 
   it('should project custom content correctly', () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       selector: 'ngx-govscot-test-wrapper',
       template:
         '<ngx-govscot-skip-link>Skip to content area</ngx-govscot-skip-link>',

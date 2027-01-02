@@ -1,0 +1,102 @@
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <ngx-govuk-notification-banner title="Important">
+      <p class="govuk-notification-banner__heading">
+        Applications are kept only until you close your browser.
+      </p>
+      <p class="govuk-body">
+        This demonstration starts with fictional sample applications. Any
+        application you send is added to them.
+      </p>
+    </ngx-govuk-notification-banner>
+
+    <h1 class="govuk-heading-l">Your applications</h1>
+
+    <ngx-govuk-tabs title="Contents">
+      <ngx-govuk-tab id="applications" title="Applications">
+        <h2 class="govuk-heading-m">Applications</h2>
+
+        @if (applications().length === 0) {
+          <p class="govuk-body">You have not sent any applications.</p>
+          <p class="govuk-body">
+            <a class="govuk-link" [routerLink]="startPath"
+              >Apply for a beekeeping licence</a
+            >
+          </p>
+        } @else {
+          <!-- ngx-govuk-table renders each cell as text, so it cannot hold the link and the tag a row needs. -->
+          <table class="govuk-table">
+            <caption class="govuk-table__caption govuk-visually-hidden">
+              Your applications, newest first, page
+              {{
+                currentPage()
+              }}
+              of
+              {{
+                pageCount()
+              }}
+            </caption>
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Reference</th>
+                <th scope="col" class="govuk-table__header">Apiary</th>
+                <th scope="col" class="govuk-table__header">Sent</th>
+                <th scope="col" class="govuk-table__header">Status</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              @for (
+                application of pageOfApplications();
+                track application.reference
+              ) {
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">
+                    <a
+                      class="govuk-link"
+                      [routerLink]="detailPath(application.reference)"
+                      >{{ application.reference }}</a
+                    >
+                  </th>
+                  <td class="govuk-table__cell">
+                    {{ application.answers.apiary.street }},
+                    {{ application.answers.apiary.town }}
+                  </td>
+                  <td class="govuk-table__cell">
+                    {{ dateOf(application.submittedAt) }}
+                  </td>
+                  <td class="govuk-table__cell">
+                    @let status = statusOf(application);
+                    <ngx-govuk-tag [color]="status.tagColor">{{
+                      status.label
+                    }}</ngx-govuk-tag>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+
+          @if (pageCount() > 1) {
+            <ngx-govuk-pagination
+              landmarkLabel="Pages of applications"
+              [itemCount]="applications().length"
+              [itemsPerPage]="perPage"
+              [currentPage]="currentPage()"
+            />
+          }
+        }
+      </ngx-govuk-tab>
+
+      <ngx-govuk-tab id="statuses" title="What each status means">
+        <h2 class="govuk-heading-m">What each status means</h2>
+        <ngx-govuk-summary-list>
+          @for (status of statuses; track status.label) {
+            <ngx-govuk-summary-list-item
+              [key]="status.label"
+              [value]="status.description"
+            />
+          }
+        </ngx-govuk-summary-list>
+      </ngx-govuk-tab>
+    </ngx-govuk-tabs>
+  </div>
+</div>

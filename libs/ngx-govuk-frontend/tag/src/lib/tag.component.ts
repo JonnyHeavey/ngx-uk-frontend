@@ -1,4 +1,3 @@
-import { NgClass } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -6,6 +5,7 @@ import {
   input,
 } from '@angular/core';
 
+/** A GOV.UK tag colour; each maps to a `govuk-tag--{colour}` modifier class. */
 export type GovUKTagColor =
   | 'grey'
   | 'green'
@@ -26,7 +26,6 @@ export type GovUKTagColor =
  */
 @Component({
   selector: 'ngx-govuk-tag',
-  imports: [NgClass],
   templateUrl: './tag.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -38,8 +37,10 @@ export class GovUKTagComponent {
   readonly extraClasses = input<string>();
 
   /** Computed CSS classes based on the color and any extra classes provided. */
-  readonly classes = computed(
-    () => `${this.colorClasses[this.color()]} ${this.extraClasses()}`,
+  readonly classes = computed(() =>
+    [this.colorClasses[this.color()], this.extraClasses()]
+      .filter(Boolean)
+      .join(' '),
   );
 
   private readonly colorClasses: Record<GovUKTagColor, string> = {

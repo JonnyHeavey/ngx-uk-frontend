@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { GovScotWarningTextComponent } from './warning-text.component';
 
@@ -46,6 +46,7 @@ describe('GovScotWarningTextComponent', () => {
 
   it('should project content correctly', () => {
     @Component({
+      changeDetection: ChangeDetectionStrategy.Eager,
       selector: 'ngx-govscot-test-wrapper',
       template:
         '<ngx-govscot-warning-text>Call 999 if you or someone else is in immediate danger.</ngx-govscot-warning-text>',

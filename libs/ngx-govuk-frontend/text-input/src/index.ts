@@ -1,1 +1,1 @@
-export * from './lib/text-input.component';
+export { GovUKTextInputComponent } from './lib/text-input.component';

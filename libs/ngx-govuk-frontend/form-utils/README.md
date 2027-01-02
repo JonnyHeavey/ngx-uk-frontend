@@ -2,85 +2,40 @@
 
 ## Overview
 
-The form-utils package provides utility directives and functions for working with forms in Angular. These utilities are used internally by other form-related components in the library but can also be used directly in your applications.
+This entry point re-exports three form helpers from `@ngx-uk-frontend/core/form-utils`. The form controls of this library use them, and you can use them to build a form control of your own. The [core form-utils README](../../core/form-utils/README.md) describes them and the other helpers that `@ngx-uk-frontend/core/form-utils` exports.
 
-## Utilities
+## Exports
 
-- `ValueAccessorDirective` - A directive that implements the ControlValueAccessor interface to bind Angular form controls to custom form components
-- `CommonInputDirective` - A directive that provides common input functionality
-- `injectNgControl` - A function to inject and access the NgControl of a component
+- `injectNgControl` - Injects the form directive on the component's own element: `formControl`, `formControlName` or `ngModel`
+- `ValueAccessorDirective` - A no-op value accessor, applied as a host directive, for a component whose inner native element carries the value
+- `inputCommonInputs` - The inputs a component takes from `CommonFormInputDirective` (`@ngx-uk-frontend/core/form-utils`): `autocomplete`, `extraClasses` and `inputId`
 
 ## Usage
 
-```typescript
-import { ValueAccessorDirective, CommonInputDirective, injectNgControl } from 'ngx-govuk-frontend/form-utils';
-```
-
-### Creating a custom form control component with ValueAccessorDirective
+A custom text field that the GOV.UK form group labels and describes:
 
 ```typescript
-import { Component, input } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
-import { ValueAccessorDirective, injectNgControl } from 'ngx-govuk-frontend/form-utils';
+import { CommonFormInputDirective, injectControlState, injectFieldAria } from '@ngx-uk-frontend/core/form-utils';
+import { ValueAccessorDirective, injectNgControl, inputCommonInputs } from 'ngx-govuk-frontend/form-utils';
 
 @Component({
-  selector: 'my-custom-input',
-  template: `
-    <div class="govuk-form-group" [class.govuk-form-group--error]="ngControl.invalid && ngControl.touched">
-      <label class="govuk-label" [for]="inputId()">{{ label() }}</label>
-
-      <span *ngIf="hint()" class="govuk-hint">{{ hint() }}</span>
-
-      <span *ngIf="showError()" class="govuk-error-message"> <span class="govuk-visually-hidden">Error:</span> {{ errorMessage() }} </span>
-
-      <input class="govuk-input" [id]="inputId()" [class.govuk-input--error]="ngControl.invalid && ngControl.touched" [value]="ngControl.value" (input)="onChange($event)" (blur)="onTouched()" />
-    </div>
-  `,
+  selector: 'app-reference-number',
   imports: [ReactiveFormsModule],
-  hostDirectives: [ValueAccessorDirective],
+  hostDirectives: [ValueAccessorDirective, { directive: CommonFormInputDirective, inputs: inputCommonInputs }],
+  template: ` <input class="govuk-input govuk-input--width-10" type="text" [formControl]="ngControl.control" [attr.id]="commonFormInput.inputId() ?? null" [class.govuk-input--error]="fieldAria.invalid()" [attr.aria-invalid]="fieldAria.invalid() ? 'true' : null" [attr.aria-describedby]="fieldAria.describedBy()" /> `,
 })
-export class MyCustomInputComponent {
+export class ReferenceNumberComponent {
   readonly ngControl = injectNgControl();
-
-  readonly inputId = input.required<string>();
-  readonly label = input.required<string>();
-  readonly hint = input<string>();
-  readonly errorMessage = input<string>();
-
-  showError(): boolean {
-    return this.ngControl.invalid && this.ngControl.touched && !!this.errorMessage();
-  }
-
-  onChange(event: Event) {
-    const value = (event.target as HTMLInputElement).value;
-    this.ngControl.control?.setValue(value);
-  }
-
-  onTouched() {
-    this.ngControl.control?.markAsTouched();
-  }
+  readonly commonFormInput = inject(CommonFormInputDirective);
+  readonly controlState = injectControlState(this.ngControl);
+  readonly fieldAria = injectFieldAria(this.controlState);
 }
 ```
 
-### Using CommonInputDirective
-
-```typescript
-import { Component, input } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
-import { CommonInputDirective } from 'ngx-govuk-frontend/form-utils';
-
-@Component({
-  selector: 'my-text-input',
-  template: `
-    <div class="govuk-form-group">
-      <label class="govuk-label" [for]="inputId">{{ label }}</label>
-      <input class="govuk-input" [id]="inputId" appCommonInput />
-    </div>
-  `,
-  imports: [ReactiveFormsModule, CommonInputDirective],
-})
-export class MyTextInputComponent {
-  @Input() inputId!: string;
-  @Input() label!: string;
-}
+```html
+<ngx-govuk-form-group label="Reference number" labelFor="reference" [errorMessage]="referenceError()">
+  <app-reference-number formControlName="reference" inputId="reference" />
+</ngx-govuk-form-group>
 ```

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { GovScotAccordionItemComponent } from './accordion-item.component';
 import { GovScotAccordionComponent } from './accordion.component';
@@ -65,6 +65,7 @@ describe('GovScotAccordionItemComponent', () => {
 
 // Test host component for content projection testing
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ngx-govscot-accordion [id]="accordionId" [(expandedItems)]="expandedItems">
       <ngx-govscot-accordion-item

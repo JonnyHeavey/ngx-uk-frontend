@@ -49,3 +49,9 @@ storybook-static
 .cursor/mcp.json
 .cursor/rules/*
 .github/instructions/nx.instructions.md
+
+.claude/worktrees
+.claude/settings.local.json
+
+# Compodoc output that the Storybook build generates
+libs/ngx-govuk-frontend/documentation.json

@@ -1,2 +1,2 @@
-export * from './lib/tab/tab.component';
-export * from './lib/tabs/tabs.component';
+export { GovUKTabComponent } from './lib/tab/tab.component';
+export { GovUKTabsComponent } from './lib/tabs/tabs.component';

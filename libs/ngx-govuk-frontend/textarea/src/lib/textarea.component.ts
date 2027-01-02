@@ -1,19 +1,16 @@
-import { NgClass } from '@angular/common';
 import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
-  DestroyRef,
-  inject,
   input,
-  OnInit,
-  signal,
-  WritableSignal,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
-import { CommonFormInputDirective } from '@ngx-uk-frontend/core/form-utils';
+import {
+  CommonFormInputDirective,
+  injectFieldAria,
+  injectUniqueId,
+} from '@ngx-uk-frontend/core/form-utils';
 import { TextareaDirective } from '@ngx-uk-frontend/core/textarea';
 import {
   inputCommonInputs,
@@ -28,7 +25,7 @@ import {
  */
 @Component({
   selector: 'ngx-govuk-textarea',
-  imports: [NgClass, ReactiveFormsModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './textarea.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [
@@ -36,15 +33,30 @@ import {
     { directive: CommonFormInputDirective, inputs: inputCommonInputs },
   ],
 })
-export class GovUKTextareaComponent
-  extends TextareaDirective
-  implements OnInit
-{
-  private readonly destroyRef = inject(DestroyRef);
-
+export class GovUKTextareaComponent extends TextareaDirective {
+  /** Shows how many characters remain under `maxlength`. Defaults to false. */
   readonly showCharacterCount = input(false, { transform: booleanAttribute });
 
-  private readonly currentLength: WritableSignal<number> = signal(0);
+  private readonly baseId = injectUniqueId('ngx-govuk-textarea', () =>
+    this.commonFormInput.inputId(),
+  );
+
+  /** The id of the character count message, or `null` when none shows. */
+  readonly characterCountId = computed(() =>
+    this.showCharacterCount() && this.maxlength()
+      ? `${this.baseId()}-info`
+      : null,
+  );
+
+  /** `aria-describedby` and `aria-invalid`; the description ends with the character count message. */
+  readonly fieldAria = injectFieldAria(this.controlState, {
+    describedBy: () => this.characterCountId(),
+  });
+
+  private readonly currentLength = computed(() => {
+    const value = this.controlState.value();
+    return typeof value === 'string' ? value.length : 0;
+  });
   private readonly remainingCharacters = computed(() => {
     const maxlength = this.maxlength();
     return maxlength === null || maxlength === undefined
@@ -52,6 +64,12 @@ export class GovUKTextareaComponent
       : maxlength - this.currentLength();
   });
 
+  /** Whether the count shows and the text is longer than `maxlength`; the count never stops the user typing. */
+  protected readonly overLimit = computed(
+    () => this.showCharacterCount() && (this.remainingCharacters() ?? 0) < 0,
+  );
+
+  /** The character count message, or `null` when there is no `maxlength`. */
   readonly characterCountMessage = computed(() => {
     const remaining = this.remainingCharacters();
 
@@ -70,10 +88,4 @@ export class GovUKTextareaComponent
 
     return `You have ${remaining} ${remaining === 1 ? 'character' : 'characters'} remaining`;
   });
-
-  ngOnInit(): void {
-    this.ngControl.valueChanges
-      ?.pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((value) => this.currentLength.set(value.length));
-  }
 }

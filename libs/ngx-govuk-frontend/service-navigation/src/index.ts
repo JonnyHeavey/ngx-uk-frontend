@@ -1,2 +1,2 @@
-export * from './lib/item/navigation-item.directive';
-export * from './lib/navigation.component';
+export { GovUKServiceNavigationItemDirective } from './lib/item/navigation-item.directive';
+export { GovUKServiceNavigationComponent } from './lib/navigation.component';

@@ -1,1 +1,4 @@
-export { GovUKNotificationBannerComponent } from './lib/notification-banner.component';
+export {
+  GovUKNotificationBannerComponent,
+  GovUKNotificationBannerType,
+} from './lib/notification-banner.component';
