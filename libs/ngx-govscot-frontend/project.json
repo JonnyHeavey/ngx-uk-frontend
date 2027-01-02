@@ -15,7 +15,33 @@
   ],
   "targets": {
     "build": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["production", "^production", "{workspaceRoot}/LICENSE"],
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "parallel": false,
+        "cwd": "{workspaceRoot}"
+      },
+      "configurations": {
+        "production": {
+          "commands": [
+            "nx run ngx-govscot-frontend:package:production",
+            "cp LICENSE dist/libs/ngx-govscot-frontend/"
+          ]
+        },
+        "development": {
+          "commands": [
+            "nx run ngx-govscot-frontend:package:development",
+            "cp LICENSE dist/libs/ngx-govscot-frontend/"
+          ]
+        }
+      }
+    },
+    "package": {
       "executor": "@nx/angular:package",
+      "dependsOn": [],
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
       "defaultConfiguration": "production",
       "options": {

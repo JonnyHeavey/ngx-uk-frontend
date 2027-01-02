@@ -4,5 +4,12 @@
   "lib": {
     "entryFile": "src/index.ts"
   },
-  "allowedNonPeerDependencies": ["@ngx-uk-frontend/core"]
+  "allowedNonPeerDependencies": ["@ngx-uk-frontend/core"],
+  "assets": [
+    {
+      "input": ".",
+      "glob": "CHANGELOG.md",
+      "output": "."
+    }
+  ]
 }

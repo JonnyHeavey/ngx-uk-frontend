@@ -12,7 +12,8 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/JonnyHeavey/ngx-uk-frontend.git"
+    "url": "git+https://github.com/JonnyHeavey/ngx-uk-frontend.git",
+    "directory": "libs/core"
   },
   "publishConfig": {
     "access": "public"
@@ -22,5 +23,9 @@
     "@angular/forms": "^22.0.0",
     "@angular/router": "^22.0.0"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "homepage": "https://github.com/JonnyHeavey/ngx-uk-frontend/tree/main/libs/core#readme",
+  "bugs": {
+    "url": "https://github.com/JonnyHeavey/ngx-uk-frontend/issues"
+  }
 }

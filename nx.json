@@ -160,6 +160,7 @@
     },
     "version": {
       "manifestRootsToUpdate": ["{projectRoot}"],
+      "updateDependents": "never",
       "preserveMatchingDependencyRanges": false
     },
     "changelog": {

@@ -3,5 +3,12 @@
   "dest": "../../dist/libs/ngx-govuk-frontend",
   "lib": {
     "entryFile": "src/index.ts"
-  }
+  },
+  "assets": [
+    {
+      "input": ".",
+      "glob": "CHANGELOG.md",
+      "output": "."
+    }
+  ]
 }
